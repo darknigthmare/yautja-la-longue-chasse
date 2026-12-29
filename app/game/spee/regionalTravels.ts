@@ -4,6 +4,10 @@ import {
   normalizeRegionFieldEventV68,isHomeworldRegionWalkableV68,
   type HomeworldRegionStateV68 as Run,type RegionFieldActionV68 as Field,
 } from '../systems/homeworldRegionsV68';
+import {
+  HOMEWORLD_ALL_CONTRACTS_V69,bindContractsVillageRunV68,recordContractsFieldEventV68,
+  normalizeHomeworldContractsV68,isHomeworldContractsV68,contractMarksV68,type HomeworldContractsV68,
+} from '../systems/homeworldContractsV68';
 import {MARSH,checkMachine,leaveMachine} from './marshPassage';
 import type {HunterSpeeder} from '../systems/hunterSpeeder';
 import {byStation} from './regionalStations';
@@ -25,7 +29,7 @@ import {U,towns,byRegion,onEstate,nearRoads,outerM,type RegionId,type XZ,type To
 import {countryOf} from './exoReserve';
 import {HOME,HOME_ID} from './exoHome';
 import {surfaceFrame} from './exoTerrain';
-import {walkPlan,type Chamber} from './civicWalk';
+import {walkPlan,civicRecord,type Chamber} from './civicWalk';
 import type {SpeeState,Controls} from './simulation';
 import type {VillageScene} from './VillageView';
 import type {SpaceLog} from './space';
@@ -38,12 +42,14 @@ export type Travels={
   trips:Partial<Record<RegionId,Journey>>;
   routes:Partial<Record<RegionId,number>>;
   house:ResidenceStateV149;life:ResidenceLifeV150;scenes:ResidenceScenesV154;
+  contracts?:HomeworldContractsV68;contractPin?:string;
   inside?:LocalRoom;speeder?:HunterSpeeder;survey?:Survey;mark?:Destination;envoy?:Envoy;stock?:PathObjectsV158;
 };
 export function blankTravel():Travels{
   return {version:1,trips:{},routes:{},house:emptyResidenceV149(),life:emptyResidenceLifeV150(),scenes:emptyResidenceScenesV154()};
 }
 export const travelBook=(s:SpeeState)=>s.provinces??=blankTravel();
+export const offers=new Map(HOMEWORLD_ALL_CONTRACTS_V69.map(d=>[d.id,d]));
 const serialKey=(id:RegionId,n:number)=>'spee:'+id+':'+n;
 export const guided=(r:Run)=>r.greeted.includes('guide');
 export const reports=(b:Travels|undefined,id:RegionId)=>{
@@ -114,7 +120,7 @@ function unchanged(x:unknown,y:unknown):boolean{
     unchanged((x as Record<string,unknown>)[k],(y as Record<string,unknown>)[k]));
 }
 export function validTravels(s:SpeeState,b:Travels){
-  if(!allowed(b,['version','trips','routes','house','life','scenes','inside','mark','envoy','stock','survey','speeder'])||b.version!==1||
+  if(!allowed(b,['version','trips','routes','house','life','scenes','inside','mark','envoy','stock','survey','speeder','contracts','contractPin'])||b.version!==1||
     !allowed(b.trips,towns.map(t=>t.id))||!allowed(b.routes,towns.map(t=>t.id))||
     !b.house||!unchanged(b.house,normalizeResidenceV149(b.house))||
     !b.life||!unchanged(b.life,normalizeResidenceLifeV150(b.life))||
@@ -142,7 +148,7 @@ export function validTravels(s:SpeeState,b:Travels){
   if((b.trips['forbidden-reserve']||b.mark?.region==='forbidden-reserve')&&!allowedIn(b,'forbidden-reserve'))return false;
   if(b.survey&&!allowedIn(b,'forbidden-reserve')&&[...b.survey.filed,...b.survey.current].some(k=>
     byStation.get(k)?.site.region==='forbidden-reserve'))return false;
-  if(!validHouse(b)||!validVisitors(b)||!validStock(b))return false;
+  if(!validCommissions(s,b)||!validHouse(b)||!validVisitors(b)||!validStock(b))return false;
   if(!indoor)return b.inside===undefined;
   const q=b.inside,at=localJourney(s);
   if(!q||!allowed(q,['id','yaw','pitch'])||q.id!==indoor.regionId||!Number.isFinite(q.yaw)||!Number.isFinite(q.pitch)||
@@ -186,6 +192,59 @@ function validHouse(b:Travels){
   }
   return true;
 }
+/** Only a new departure can bind a contract. Reopening a saved visit or
+ * accepting a request in the middle of an old patrol must not backdate it. */
+function depart(b:Travels,r:Run){
+  if(!b.contracts)return;
+  const change=bindContractsVillageRunV68(b.contracts,r.regionId,r.runId);
+  if(change.changed)b.contracts=change.state;
+}
+export function contractLeg(b:Travels|undefined,id=b?.contractPin){
+  if(!id)return;
+  const entry=b?.contracts?.entries.find(v=>v.id===id&&v.status==='active');
+  const definition=entry&&offers.get(id);
+  if(!entry||!definition)return;
+  const i=entry.stages.findIndex(v=>v.reportTick===null),step=entry.stages[i];
+  if(!step)return {definition};
+  const locked=!allowedIn(b,step.regionId);
+  return {definition,step,action:definition.objectives[i].action,locked,
+    target:{region:locked?'glass-desert' as const:step.regionId,goal:'trail'}};
+}
+export function followContract(s:SpeeState,id:string){
+  const b=s.provinces,leg=contractLeg(b,id);
+  if(!b||!leg)return false;
+  if(leg.target){
+    b.mark=leg.target;b.contractPin=id;
+    if(s.civic)delete s.civic.way;
+  }else{
+    delete b.mark;delete b.contractPin;
+    civicRecord(s).way=leg.definition.buildingId;
+  }
+  return true;
+}
+function validCommissions(s:SpeeState,b:Travels){
+  if(b.contractPin!==undefined){
+    if(typeof b.contractPin!=='string'||s.civic?.way||!b.mark)return false;
+    const dest=isHomeworldContractsV68(b.contracts)&&contractLeg(b)?.target;
+    if(!dest||!unchanged(b.mark,dest))return false;
+  }
+  const q=b.contracts;
+  if(q===undefined)return true;
+  if(!isHomeworldContractsV68(q)||!unchanged(q,normalizeHomeworldContractsV68(q)))return false;
+  for(const entry of q.entries)for(const stage of entry.stages){
+    if(!stage.runId)continue;
+    const trip=b.trips[stage.regionId],n=Number(stage.runId.split(':').at(-1));
+    if(!trip||!Number.isSafeInteger(n)||n<1||n>trip.serial||stage.runId!==serialKey(stage.regionId,n))return false;
+    if(n<trip.serial){
+      if(entry.status==='active'&&stage.reportTick===null)return false;
+      continue;
+    }
+    const r=trip.run,p=stage.proof;
+    if(p&&(!r.eventReceipts.includes(p.action)||p.tick>r.tick||p.walked>r.walked))return false;
+    if(stage.reportTick!==null&&(!r.reported||stage.reportTick>r.tick))return false;
+  }
+  return true;
+}
 /** The amount available is derived, never saved separately. A verified
  * patrol finances one purchase at a local V158 atelier, even if the
  * player goes back to the same guide several times. */
@@ -195,7 +254,7 @@ export function clanMarks(b:Travels){
   let spent=0;
   for(const [id,q] of Object.entries(b.scenes.scenes))if(q.choice!==null)
     spent+=sceneMaterialNeedsV158(id,q.choice).reduce((n,item)=>n+item.quantity,0);
-  return MATERIAL_PRICE_V158*(issued-items-spent);
+  return MATERIAL_PRICE_V158*(issued-items-spent)+(b.contracts?contractMarksV68(b.contracts):0);
 }
 function validStock(b:Travels){
   const p=b.stock===undefined?emptyPathObjectsV158():b.stock;
@@ -213,6 +272,12 @@ function record(b:Travels,next:Run){
   // while a newly satisfied house mission still needs its witnesses.
   if(event.action==='report'||!next.eventReceipts.includes(event.action)){
     b.house=recordResidenceFieldEventV149(b.house,event).state;
+  }
+  if(b.contracts){
+    const change=recordContractsFieldEventV68(b.contracts,event,{
+      regionId:next.regionId,runId:next.runId,reportAt:guide?.inside?null:guide,
+    });
+    if(change.changed)b.contracts=change.state;
   }
   return acknowledgeHomeworldRegionEventV68(next);
 }
@@ -236,7 +301,7 @@ export function newPatrol(s:SpeeState){
     q.at.trip.serial>=1e8)return false;
   const trip=q.at.trip,serial=++trip.serial;
   const r=sync(q.at,runFor(q.at.t,serial,q.run));
-  r.greeted=['guide'];trip.run=r;
+  r.greeted=['guide'];trip.run=r;depart(b,r);
   settle(b,r);return true;
 }
 export function clearRoom(s:SpeeState){
@@ -293,6 +358,7 @@ export function greetLocal(s:SpeeState){
     e.heading=Math.atan2(-k.b,-k.a);e.pitch=-.073;
   }
   trip.run=confirmed;
+  if(b.contractPin&&action==='report')followContract(s,b.contractPin);
   settle(b,confirmed);
   const message=regionInteractionDialogueV68(confirmed,a).replaceAll(' ; ','. ');
   return {a,k,message,action};
@@ -319,7 +385,12 @@ export function stepVillage(s:SpeeState){
   const t=onEstate(p.x,p.z);if(!t||!allowedIn(s.provinces,t.id))return;
   const walk=t.village(p.x,p.z);
   if(!isHomeworldRegionWalkableV68(t.id,'village',walk))return;
-  const b=travelBook(s),entry=b.trips[t.id]??={serial:1,run:runFor(t)};
+  const b=travelBook(s);
+  let entry=b.trips[t.id];
+  if(!entry){
+    entry=b.trips[t.id]={serial:1,run:runFor(t)};
+    depart(b,entry.run);
+  }
   const r=sync({t,p,walk,trip:entry},entry.run);
   const distance=Math.hypot(walk.x-entry.run.actor.x,walk.y-entry.run.actor.y);
   if(distance<=HOMEWORLD_ACTOR.walkSpeed/60+.001&&s.space!.exo!.motion>0)r.walked+=distance;

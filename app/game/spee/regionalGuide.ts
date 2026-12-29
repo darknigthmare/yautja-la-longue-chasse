@@ -12,8 +12,9 @@ import {postAt} from './regionalSurvey';
 import {byStation} from './regionalStations';
 import {MILE_ZERO,U,towns,byRegion,onEstate,type XZ,type Town} from './regionalLand';
 import {
-  guided,allowedIn,approachOf,homeGround,guestList,type Travels,type Destination,
+  guided,allowedIn,contractLeg,approachOf,homeGround,guestList,type Travels,type Destination,
 } from './regionalTravels';
+import {byDoor} from './civicDoors';
 import {facing} from './civicWalk';
 import type {SpeeState} from './simulation';
 
@@ -42,7 +43,7 @@ export function risk(t:Town,r:Run){
     label:part==='warning'?'Alerte':part==='active'?'Danger':'Accalmie'};
 }
 const coffret={x:7720,y:2220} as const;
-function aimField(t:Town,r:Run,needsBox:boolean):Target|undefined{
+function aimField(t:Town,r:Run,needsBox:boolean,objective?:Run['eventReceipts'][number]):Target|undefined{
   const at=t.at;
   const f=r.fauna,h=risk(t,r),n=t.id,tall=r.eventReceipts;
   const active=f.phase!=='retreated'&&f.phase!=='quiet';
@@ -53,7 +54,7 @@ function aimField(t:Town,r:Run,needsBox:boolean):Target|undefined{
       d<210?'Recule à plus de 4,83 m.':d>550?'Observe entre 4,83 et 12,65 m.':
       'À bonne distance · '+Math.floor(100*r.observedTicks/90)+' %'};
   }
-  if(charges.includes(n)&&(active||!tall.includes('challenge')&&!r.recovered)){
+  if(charges.includes(n)&&(active||!tall.includes('challenge')&&(!r.recovered||objective==='challenge'))){
     const total=f.phase==='warning'?70:f.phase==='charge'?85:160;
     const time=(Math.max(0,total-f.ticks)/60).toFixed(1).replace('.',',')+' s';
     return {at:at(f),name:f.phase==='quiet'?'Épreuve de maîtrise':
@@ -62,12 +63,12 @@ function aimField(t:Town,r:Run,needsBox:boolean):Target|undefined{
       f.phase==='recovery'?f.touchedThisRecovery?'Touche inscrite · Écarte-toi':'Approche à 3,68 m · '+time:
       'Démarre la maîtrise ou rends ton rapport.'};
   }
-  if(wards.includes(n)&&!tall.includes('ward')&&r.protectedPosts.length<2&&!r.recovered){
+  if(wards.includes(n)&&!tall.includes('ward')&&r.protectedPosts.length<2&&(!r.recovered||objective==='ward')){
     const post=posts.find(p=>!r.protectedPosts.includes(p.id))!;
     return {at:at(post),name:'Balise '+(r.protectedPosts.length+1)+' sur 2',
       hint:h.part==='warning'?'Fixe la balise avant la fin du signal.':'Attends le signal près de la balise.',critical:h.part==='warning'};
   }
-  if(r.recovered||!needsBox&&(tall.includes('ward')||tall.includes('challenge')))return;
+  if(r.recovered&&objective!=='ward'||!needsBox&&(tall.includes('ward')||tall.includes('challenge')))return;
   if(!r.evaded){
     if(h.part==='warning'&&(r.hazardArmed||h.inside)){
       const west=r.actor.x<danger.x;
@@ -88,8 +89,19 @@ export function errand(t:Town,b?:Travels):Target{
   if(!r||!guided(r))return {...guide,hint:'Écoute le pisteur sur la place.'};
   const trace=traces[r.traces.length];
   if(trace)return {at:t.at(trace),name:trace.label+' sur 3',hint:'Suis les bornes. Inspecte chaque trace.'};
-  const wantsBox=!!b&&homes.some(h=>h.regionId===t.id&&b.house.missions[h.id]?.status==='active');
-  const field=aimField(t,r,wantsBox);
+  const leg=contractLeg(b);
+  const pinned=leg?.target?.region===t.id?leg:undefined;
+  const goal=pinned?.locked?undefined:pinned?.action;
+  // No contract may bypass the first report unlocking the Reserve or
+  // retroactively claim a patrol that was in progress when it was signed.
+  if(pinned&&(r.fauna.phase==='quiet'||r.fauna.phase==='retreated')){
+    if(pinned.locked&&r.eventReceipts.length)return {...guide,hint:'Remets ce rapport pour ouvrir la Réserve.'};
+    if(!pinned.step?.runId&&r.eventReceipts.length)return {...guide,hint:r.reported?
+      'Demande une nouvelle sortie au pisteur.':'Termine cette patrouille puis demande une nouvelle sortie.'};
+    if(pinned.step?.proof)return {...guide,hint:'Fais confirmer le retour · '+pinned.definition.title};
+  }
+  const wantsBox=goal==='recover'||!!b&&homes.some(h=>h.regionId===t.id&&b.house.missions[h.id]?.status==='active');
+  const field=aimField(t,r,wantsBox,goal);
   if(field)return field;
   return r.reported&&!wantsBox?{...guide,hint:'Rapport remis · Nouvelle sortie disponible.'}:{...guide,hint:'Rends compte au pisteur.'};
 }
@@ -147,7 +159,8 @@ export function roadBrief(s:SpeeState,p:Spot,note?:string){
   const locked=!allowedIn(b,t.id);
   const gate={region:t.id,goal:'gate'};
   const toward=locked?{region:'glass-desert' as const,goal:'trail'}:mark??(r?{region:t.id,goal:'trail'}:gate);
-  const ideal=targetFor(toward,b);
+  const home=!locked&&!mark&&s.civic?.way&&byDoor.get(s.civic.way);
+  const ideal:Target=home?{at:home,name:home.name,hint:'La première cité · '+home.district}:targetFor(toward,b);
   const ep=r&&local&&local.x>4060?errand(t,b):undefined;
   const hazard=trouble(p.x,p.z);
   const dst=ep?.critical?ep:ideal;

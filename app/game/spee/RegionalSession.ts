@@ -97,14 +97,18 @@ export class RegionalSession{
     if(o==='mark'){
       const q=request.target;
       if(!validDestination(q)||!allowedIn(s.provinces,q.region))return false;
-      travelBook(s).mark={...q};
+      const b=travelBook(s);b.mark={...q};delete b.contractPin;
       if(s.civic)delete s.civic.way;
     }else if(o==='forget'){
       if(!this.sheet)return false;
-      if(s.provinces)delete s.provinces.mark;
+      if(s.provinces){delete s.provinces.mark;delete s.provinces.contractPin;}
     }else if(o==='again'){
       if(!v?.again||!newPatrol(s))return false;
-      travelBook(s).mark={region:v.region,goal:'trail'};
+      const b=travelBook(s);
+      if(!b.contractPin){
+        b.mark={region:v.region,goal:'trail'};
+        if(s.civic)delete s.civic.way;
+      }
     }else if(o==='service'){
       const q=approachOf(s);
       if(!q||!v?.service||v.region!==q.at.t.id||q.a.kind!=='service'||q.a.id!==v.id||

@@ -3,6 +3,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {alignFrame, type ExoChart} from './ExoGround';
 import {figures} from './FigureStream';
 import {VillageView,humanFromFar} from './VillageView';
+import {approaching} from './civicCast';
 import {CitySeals} from './CivicGates';
 import {fire} from './ArenaView';
 import {upright} from './ExoCampView';
@@ -104,6 +105,7 @@ export class HomeView {
     if(!this.flames.length)this.build();
     else if(this.wait<=0&&this.jobs.length&&this.jobs[0]()!==false){this.jobs.shift();this.wait=.1;}
     if(this.fallback)this.fallback.count=0;
+    if(s.boots)approaching(s.boots,s.selected,(role,cost)=>figures.request({role},cost));
     this.doors?.update(s.selected,this.ground);
     this.wait -= v.dt; this.time.value = still ? 3 : v.time;
     const k = s.country; alignFrame(k.point(0, 0), chart, frame); frame.decompose(this.still.position, this.still.quaternion, this.still.scale); this.still.position.y = v.at(k.point(0, 0)).y;

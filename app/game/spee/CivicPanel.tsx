@@ -1,5 +1,7 @@
 'use client';
 import {memo,useEffect,useRef,useState,type ReactNode} from 'react';
+import {CommissionPanel,ContractButton} from './CommissionPanel';
+import {hasOffers} from './civicContracts';
 import {RegionalPanel} from './RegionalPanel';
 import {HOME} from './exoHome';
 import {METRE} from './civicDoors';
@@ -50,6 +52,7 @@ function Guide({map,ask}:{map:Atlas;ask:Ask}){
       {([['all','Toutes les portes'],['public','Édifices'],['home','Foyers'],['story','Dossier']] as const).map(([id,t])=>
         <button key={id} onClick={()=>{show(id);if(list.current)list.current.scrollTop=0;}}
           aria-pressed={filter===id} data-civic-filter={id}>{t}</button>)}
+      <ContractButton ask={ask}/>
       <button data-regions onClick={()=>ask({do:'region',request:{order:'open'}})}>Régions</button>
     </div>
     <div className={css.split}>
@@ -159,6 +162,7 @@ function Talk({speech,ask}:{speech:Audience;ask:Ask}){
           <button data-civic-confirm className={css.do} onClick={()=>ask({do:'witness',choice:option.id})}>Confirmer la déposition</button>
         </>}
       </div>}
+      {hasOffers(speech.point)&&<ContractButton ask={ask}/>}
       {speech.service&&<button data-civic-service={speech.service} className={css.do}
         onClick={()=>ask({do:'service',point:speech.service!})}>{civicServices[speech.service]}</button>}
       <button onClick={()=>ask({do:'guide'})} data-civic-guide>Voir le dossier et le plan</button>
@@ -195,7 +199,8 @@ function Chart({hall}:{hall:Floor}){
   </div>;
 }
 export function CivicPanel({data,ask,pad}:{data:ChamberInfo;ask:Ask;pad:ReactNode}){
-  const {speech,meal,map,hall,third,district}=data;
+  const {speech,meal,map,hall,third,district,commissions}=data;
+  const ledger=!!commissions;
   const regional=district?.speech??district?.start??district?.residence?.house.id;
   const seated=!!meal;
   const panel=useRef<HTMLDivElement>(null);
@@ -214,8 +219,9 @@ export function CivicPanel({data,ask,pad}:{data:ChamberInfo;ask:Ask;pad:ReactNod
     };
     document.addEventListener('keydown',keys);
     return ()=>{document.removeEventListener('keydown',keys);if(last instanceof HTMLElement&&last.isConnected)last.focus({preventScroll:true});};
-  },[speech,map,seated,regional,ask]);
+  },[speech,map,seated,regional,ledger,ask]);
   const warmth=data.glow?.peripheralOpacity?<div aria-hidden className={css.warmth} style={{opacity:data.glow.peripheralOpacity}} data-noise={!!data.glow.bioMaskNoise||undefined}/>:null;
+  if(commissions)return <div ref={panel} className={css.scrim}><CommissionPanel page={commissions} ask={ask}/></div>;
   if(district){
     const area=<RegionalPanel data={district} ask={ask} pad={pad} third={third}/>;
     return regional?<div ref={panel} className={css.scrim} data-speech={!!district.speech||undefined}>{area}</div>:area;

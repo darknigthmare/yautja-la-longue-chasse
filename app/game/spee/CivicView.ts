@@ -11,8 +11,7 @@ import {localHall,provinceOf} from './regionalHouse';
 import {keepsakes,disposeBoard} from './regionalKeepsakes';
 import {figures} from './FigureStream';
 import {humanFromFar} from './VillageView';
-import {consul} from './civicInquiry';
-import {HOMEWORLD_NPC_ROLES_V72,type HomeworldCivilianRoleV72 as Role} from '../systems/homeworldIdentityV72';
+import {roleOf} from './civicCast';
 import {civilHeight,residentBody,setAttributePose,villageRole} from './civicCostumes';
 import {animateHunter} from './models';
 import {become,unmask,yautja} from './yautjaHunter';
@@ -22,10 +21,6 @@ import type {SpeeState} from './simulation';
 import type {ExoTake} from './exoTrophies';
 import type {HomeworldInteriorV64 as Room} from '../systems/homeworldInteriorsV64';
 
-function roleOf(id:string,role?:Role):Role{
-  const actor=consul(id);
-  return actor?HOMEWORLD_NPC_ROLES_V72[actor.id]:role??'guard';
-}
 type Actor={x:number;z:number;id:string;role:ReturnType<typeof roleOf>;pose:number;turn:number;facing:number;body?:T.Group;standIn?:T.Group};
 function inhabitants(r:Room):Actor[]{
   return roomLayout(r).people.map((p,i)=>{

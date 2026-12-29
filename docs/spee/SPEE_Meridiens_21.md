@@ -95,6 +95,28 @@ Les dix régions comprennent chacune un village, des trajets à pied, des habita
 
 Vingt foyers régionaux ont trois zones d’usage. Près d’une maison, H ouvre le foyer. Les droits, les objets déposés, l’accueil des invités, les départs et les déménagements appartiennent à cette partie. Le visiteur doit atteindre le lieu avant que sa scène puisse commencer.
 
+### Contrats des clans
+
+**P → Contrats** ouvre le journal depuis la cité ou un territoire. Chaque fiche situe le commanditaire et les villages sur le plan. Les traits lumineux suivent les routes d’approche. La distance annoncée est la somme des segments à vol d’oiseau, du seuil aux places des villages puis au seuil de départ. Le détour par les ponts ou par un passage praticable peut allonger le trajet.
+
+| Commanditaire | Lieu de signature et de remise | Contrats | Marques de clan |
+|---|---|---:|---:|
+| Artisane du marché | Halle d’équipement des délégations | 22 | 602 |
+| Soigneuse des délégations | Soins, accueil et repos | 2 | 92 |
+| Officier des quais | Contrôle, inspection et relève | 3 | 176 |
+| Conservatrice des marques | Registre des marques | 2 | 102 |
+| Maîtresse des parures | Préparation, inspection et matériaux | 3 | 170 |
+
+1. Approche du commanditaire et parle-lui avec **E**. Choisis **Contrats → Ici**. Tu peux suivre plusieurs demandes pendant une même patrouille.
+2. Pars après avoir signé. Si tu as déjà commencé la visite du village, remets ce premier rapport et demande un carnet vierge au pisteur. Le plan permet aussi de rétablir le guidage après un détour. Pour gagner la Réserve, remets d’abord un rapport au Désert de Verre.
+3. Accomplis l’action demandée. Pour une observation, suis les trois traces puis reste entre 4,83 et 12,65 m de l’animal pendant 1,5 s avant de consigner ton relevé. Pendant l’épreuve, écarte-toi de l’axe des charges et attends l’ouverture pour toucher l’animal.
+4. Retourne au guide de chaque village pour faire confirmer le rapport. Le cap passe à l’étape suivante puis revient au bâtiment du commanditaire. La rubrique **Récits** suit les huit chapitres des *Balises du retour* et de *La mesure du chasseur*. Un chapitre exige la remise du précédent.
+5. Présente les rapports en personne. Les 32 remises valent 1 142 marques au total. Chacune paie une seule fois. À ces gains s’ajoutent deux marques par patrouille rapportée, même quand aucun contrat ne la réclame.
+
+Quitter le journal conserve la demande et les preuves. Mettre la demande de côté chez le commanditaire conserve son historique, mais sa reprise exige une nouvelle sortie. Le solde se recalcule à partir des remises et des achats de la partie.
+
+### Passage des Racines
+
 Sur la chaussée des Racines, rejoins le Hunter Speeder de formation. Lis les consignes, charge le capteur, allume la machine et réussis l’essai de freinage. Prends le bon côté des racines pour atteindre le quai opposé. Remets le capteur, charge le relevé scellé et rapporte-le. V alterne le guidon et la vue arrière. La coque mesure 4,80 × 1,70 × 1,00 m suivant le modèle 6 du classeur de mobilité. Le prêt local et la propriété en campagne sont distincts.
 
 ## Contrôles de référence
@@ -117,6 +139,8 @@ Sur la chaussée des Racines, rejoins le Hunter Speeder de formation. Lis les co
 | Mémoire | 257 systèmes dans une session de navigateur, 128 sites par système, transfert, réouverture, quota et conflit d’écriture. |
 | Coque et hangar | Départ, voyage, sortie sur la Lune, récupération et amarrage dans le même contexte WebGL. |
 | Monde natal | Accès aux 43 intérieurs, visites, soins, enquête et parcours régionaux. |
+| Seuils | 430 sorties simulées sur les 43 entrées et retour progressif en vue arrière. Contrôle du dégagement de la halle du marché en jeu. |
+| Contrats | 32 remises obtenues par les gestes du jeu dans les dix régions. Dans Chromium, « Sous la cuirasse de cendre » rapporte 2 + 18 marques. Le paiement survit à la copie de la partie. Les essais repositionnent le personnage entre des points de contrôle. |
 | Speeder | Gabarit de la coque et des bras sur 31 positions, quatre appuis du pilote, fret, aller-retour et reprise. |
 
 Les compteurs de [progression](../progression.json) portent sur des écarts définis à l’avance. La couverture exhaustive des variantes, arènes et cages reste à contrôler. Les mesures de rendu logiciel servent à repérer des défauts. Une fréquence d’images sur machine de jeu exige une mesure sur ce matériel.

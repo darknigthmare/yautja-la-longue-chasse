@@ -1,3 +1,4 @@
+import {commissionList,hasOffers,pinCommission,signContract,type CommissionList,type CommissionOrder} from './civicContracts';
 import {RegionalSession,type RegionOrder} from './RegionalSession';
 import {cockpit,operateMachine,type Cockpit} from './marshPassage';
 import {homeGround,travelBook} from './regionalTravels';
@@ -8,7 +9,7 @@ import {METRE,byDoor,doorHere,cityDoors} from './civicDoors';
 import {blankCivic,civicRecord,enterRoom,leaveRoom,directions,facing,focusRoom,type Witness} from './civicWalk';
 import {contact,pointHere,pointName,lead,investigation,type Audience,type ProofContext,type ServicePoint} from './civicInquiry';
 
-export type ChamberOrder={do:'speeder';cargo:boolean}|{do:'region';request:RegionOrder}|{do:'cup';request:CupRequest}|{do:'guide'|'close'|'view'|'act'}|{do:'way';id:string}|{do:'witness';choice:Witness}|{do:'service';point:ServicePoint};
+export type ChamberOrder={do:'contracts';request:CommissionOrder}|{do:'speeder';cargo:boolean}|{do:'region';request:RegionOrder}|{do:'cup';request:CupRequest}|{do:'guide'|'close'|'view'|'act'}|{do:'way';id:string}|{do:'witness';choice:Witness}|{do:'service';point:ServicePoint};
 export type Street=NonNullable<ReturnType<typeof directions>>&{machine?:Cockpit;road?:ReturnType<RegionalSession['directions']>};
 function floorNotes(s:SpeeState){
   const b=s.civic,p=b?.inside;
@@ -45,8 +46,10 @@ export class CivicSession{
   meal?:TableTalk;
   private carry=0;
   map?:Atlas;
+  commissions?:CommissionList;
+  private ledgerId=0;
   get stopped(){return this.region.stopped||!!this.map||!!this.speech||!!this.meal;}
-  close(){this.region.close();this.speech=this.map=this.meal=undefined;this.carry=0;}
+  close(){this.region.close();this.commissions=undefined;this.speech=this.map=this.meal=undefined;this.carry=0;}
   /** Keep a reserved portion even when saving in the middle of the pour. */
   recover(s:SpeeState,rank:ProofContext){
     if(!this.stopped&&s.civic?.meal?.state.pending)this.meal=atTable(s,rank);
@@ -65,7 +68,7 @@ export class CivicSession{
     const p=s.phase==='space'&&homeGround(s.space);
     if(!p)return;
     const street:Street={...directions(s,p)!,road:this.region.directions(s,p),machine:cockpit(s.provinces,p)};
-    return {district:this.region.read(s,p),third:this.third,street,glow:warmth(s,false),hall:floorNotes(s),speech:this.speech,map:this.map,meal:this.meal};
+    return {commissions:this.commissions,district:this.region.read(s,p),third:this.third,street,glow:warmth(s,false),hall:floorNotes(s),speech:this.speech,map:this.map,meal:this.meal};
   }
   enter(s:SpeeState){
     const d=doorHere(s.space);
@@ -80,7 +83,7 @@ export class CivicSession{
       if(this.stopped||!cockpit(s.provinces,pos))return false;
       return operateMachine(s,travelBook(s),pos,a.cargo);
     }
-    if(s.provinces?.speeder?.mounted&&a.do!=='close'&&a.do!=='guide'&&a.do!=='region'&&a.do!=='way')return false;
+    if(s.provinces?.speeder?.mounted&&a.do!=='contracts'&&a.do!=='close'&&a.do!=='guide'&&a.do!=='region'&&a.do!=='way')return false;
     if(this.meal&&a.do==='cup'){
       const out=cup(s,context,a.request);
       if(!out)return false;
@@ -94,6 +97,26 @@ export class CivicSession{
       }
       this.close();return true;
     }
+    if(a.do==='contracts'){
+      const v=a.request,page=this.commissions,who=this.speech?.point;
+      if(v.order==='open'){
+        if(page||!(this.map||this.region.sheet||this.region.speech||
+          who&&pointHere(b)===who&&hasOffers(who)))return false;
+        this.commissions=commissionList(s,++this.ledgerId,who);
+      }else if(!page)return false;
+      else if(v.order==='back')this.commissions=undefined;
+      else if(!('revision' in v)||v.revision!==page.revision)return false;
+      else if(v.order==='pin'){
+        if(!pinCommission(s,v.id))return false;
+        this.close();
+      }else{
+        const note=signContract(s,v.action,who);
+        if(!note)return false;
+        this.commissions=commissionList(s,++this.ledgerId,who,note);
+      }
+      return true;
+    }
+    if(this.commissions&&a.do!=='guide')return false;
     if(a.do==='region'){
       if(a.request.order==='city'&&this.region.sheet){
         this.close();this.map=atlas(s);return true;
@@ -114,7 +137,7 @@ export class CivicSession{
       if(a.do!=='way'||(a.id&&!byDoor.has(a.id)))return false;
       if(a.id){
         civicRecord(s).way=a.id;
-        if(s.provinces)delete s.provinces.mark;
+        if(s.provinces){delete s.provinces.mark;delete s.provinces.contractPin;}
       }
       else if(b)delete b.way;
       this.close();return true;

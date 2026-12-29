@@ -6,6 +6,8 @@ import {build} from 'esbuild';
 const {outputFiles}=await build({
   stdin:{resolveDir:fileURLToPath(new URL('../app/game/spee/',import.meta.url)),contents:`
     export * from './civicDoors';
+    export * from './civicCast';
+    export * from './StreetCamera';
     export * from './civicHospitality';
     export {setting,raiseCup} from './civicCup';
     export {residentBody,civilHeight,setAttributePose} from './civicCostumes';
@@ -27,7 +29,7 @@ const {outputFiles}=await build({
     export {starLanding} from './starflight';
     export {createSpeeStore} from './storage';
     export {createSpeeState,isSpeeState,step,act,neutral} from './simulation';
-    export {Group} from 'three';
+    export {Group,Vector3} from 'three';
   `},bundle:true,format:'esm',platform:'node',write:false,
   footer:{js:'//# sourceURL=spee-civic.test.mjs'},
 });
@@ -42,6 +44,58 @@ const threshold=(s,d)=>{
   const e=s.space.exo;Object.assign(e,k.point(d.x,d.z));e.floor=land.footing(e);
   assert.equal(doorHere(s.space)?.id,d.id);assert.ok(isSpeeState(s));return e;
 };
+test('Cité · les silhouettes attendues au seuil sont préparées autour du marcheur, même de dos',()=>{
+  const casts=(p,way)=>{
+    const seen=new Set();
+    w.approaching(p,way,(role,cost)=>{assert.ok(Number.isFinite(cost));seen.add(role);});
+    return seen;
+  };
+  let total=0;
+  for(const d of cityDoors){
+    const visible=new Set(w.roomLayout(d.room).people.map(p=>w.roleOf(p.id,p.role)));
+    total+=visible.size;
+    assert.deepEqual(casts(d),visible);
+    const far={x:d.x+57,z:d.z};
+    const warm=casts(far,d.id);
+    for(const role of visible)assert.ok(warm.has(role),d.id+' '+role);
+    assert.equal(casts({x:d.x+2200,z:d.z},d.id).size,0);
+  }
+  assert.equal(total,17);
+});
+test('Cité · le recul au départ des 43 portes s’arrête devant le linteau, même en diagonale',()=>{
+  let covered=0;
+  assert.equal(cityDoors.length,43);
+  for(const d of cityDoors){
+    for(const turn of [-1.23,0,.03,.85,2.4]){
+      const viewer=new w.StreetCamera(),yaw=d.angle+turn;
+      const back=(a,b)=>new w.Vector3(-Math.sin(yaw)*a+Math.cos(yaw)*b,2.4,Math.cos(yaw)*a+Math.sin(yaw)*b);
+      for(const side of [1,-1]){
+        const v=back(4.7,1.55*side);
+        const limit=w.streetLimit(d,v,turn,0);
+        assert.ok(limit>0&&limit<.14,d.id+'/'+turn+'/'+limit);
+        assert.equal(viewer.clip(d,v,turn,0,1/60),true);
+        assert.deepEqual(v.toArray(),[0,1.88,0]);
+        covered++;
+      }
+      assert.equal(w.streetLimit(d,back(-4.7,.3),turn,0),1,d.id);
+      assert.equal(w.streetLimit(d,back(5,0),turn,7),1);
+      const outside={x:d.x+Math.sin(d.angle)*12,z:d.z-Math.cos(d.angle)*12};
+      let older=0;
+      for(let j=0;j<90;j++){
+        const c=back(4.7,0);
+        viewer.clip(outside,c,turn,0,1/60);
+        const reach=Math.hypot(c.x,c.z);
+        assert.ok(reach>=older-1e-8,d.id);older=reach;
+      }
+      assert.ok(older>4.69,d.id);
+    }
+  }
+  assert.equal(covered,430);
+  const d=byDoor.get('market-armory'),c=Math.cos(d.angle),s=Math.sin(d.angle);
+  const p={x:d.x-5*c,z:d.z-5*s},diag=new w.Vector3(10*c-.96*s,1.82,10*s+.96*c);
+  const t=w.streetLimit(p,diag,0,0);
+  assert.ok(t>.2&&t<.8);
+});
 const pathCache=new Map();
 function paths(d){
   const before=pathCache.get(d.id);if(before)return before;

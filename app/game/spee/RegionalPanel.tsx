@@ -9,6 +9,7 @@ import {knowledgeOf,cacheMaterial,contents} from './regionalSurvey';
 import {byRegion,openPoint,paths,towns,provinces,U,MILE_ZERO,type RegionId,type XZ,type Town} from './regionalLand';
 import {targetFor,errand} from './regionalGuide';
 import {reports,allowedIn,fieldTitle,guestList,type Destination} from './regionalTravels';
+import {ContractButton} from './CommissionPanel';
 import {ResidencePanel} from './ResidencePanel';
 import {floorNames} from './regionalResidence';
 import {civicServices} from './civicInquiry';
@@ -176,6 +177,7 @@ function MapSheet({data,ask}:Props){
       <button onClick={()=>ask({do:'region',request:{order:'city'}})} data-village="city">Cité</button>
       {([['world','Régions'],['village','Village'],['sites','Sites'],['reports','Mission']] as const).map(([v,n])=>
         <button key={v} data-village={v} aria-pressed={tab===v} onClick={()=>{set(v);if(ref.current)ref.current.scrollTop=0;}}>{n}</button>)}
+      <ContractButton ask={ask}/>
       {book?.mark&&<button data-village="forget" onClick={()=>ask({do:'region',request:{order:'forget'}})}>Effacer</button>}
     </div>
     <div className={css.split}>
@@ -256,6 +258,7 @@ function Welcome({data,ask}:Props){
       </>}
       {data.hall?.place&&<button className={css.do} data-house onClick={()=>ask({do:'region',request:{order:'house'}})}>Registre du foyer</button>}
       {q.service&&<button className={css.do} data-patrol="service" onClick={()=>ask({do:'region',request:{order:'service'}})}>{civicServices[q.service]}</button>}
+      {q.guide&&<ContractButton ask={ask}/>}
       <button data-patrol="map" onClick={()=>ask({do:'region',request:{order:'open'}})}>Plan des territoires</button>
     </div>
   </section>;

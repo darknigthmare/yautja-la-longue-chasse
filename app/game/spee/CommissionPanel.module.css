@@ -1,0 +1,90 @@
+.ledger{
+  width:min(1090px,100%);height:min(778px,100%);display:flex;flex-direction:column;
+  background:linear-gradient(140deg,#142f31,#081820 70%);color:#e1f3eb;
+  border:1px solid #728778;border-top:2px solid #f1bd76;box-shadow:0 12px 60px #0105079c;
+  isolation:isolate;border-radius:4px;line-height:1.43;overflow:hidden;font-size:15px
+}
+.ledger small{font-size:.875em;color:#aecdc4}
+.ledger .balance{text-align:right;margin-left:auto;line-height:1.1}
+.balance b{font-size:22px;color:#ffcc83}
+.balance small{display:block;color:#a6c1af;letter-spacing:0;margin-top:3px}
+.tabs,.head,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tabs{padding:10px 14px}
+.tabs button small{color:inherit;opacity:.86}
+.ledger .tabs button[aria-pressed=true]{color:#ffe8b1;background:#52371b;border-color:#ffc780}
+.main{min-height:0;flex:1;display:grid;grid-template-columns:38% minmax(0,1fr);gap:14px;padding:0 14px 14px}
+.jobs,.story{overflow:auto;scrollbar-color:#80aa96 #0a1a1f;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable}
+.ledger .jobs button{
+  display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px 9px;width:calc(100% - 6px);margin:0 2px 6px;
+  padding:12px 14px;text-align:left;background:#06141999;border:1px solid #5b807d73;
+  border-left:3px solid #5a8683;border-radius:3px;color:#ebfaf5;white-space:normal;
+}
+.ledger .jobs b,.head b{color:#ffd69b;font-weight:600;white-space:nowrap}
+.jobs b,.jobs small:last-child{text-align:right}
+.ledger small[data-ready],.legs li[data-progress=confirmed] small:last-child{color:#90f4c8}
+.ledger .jobs button[aria-pressed=true]{background:linear-gradient(90deg,#4b371f,#1e2822);border-color:#fabf73}
+.ledger .jobs button:hover,.ledger .jobs button:focus-visible{border-color:#f8eab9}
+.detail{display:flex;flex-direction:column;min-height:0;background:#06161bc2;border:1px solid #6f918e66;isolation:isolate}
+.story{flex:1;padding:20px 21px}
+.story h3{margin:8px 0;font:600 clamp(18px,2.1vw,25px)/1.2 system-ui;color:#fff4d8}
+.head{justify-content:space-between}
+.story p{margin:11px 0}
+.story .law{color:#f2d6ae;border-inline-start:2px solid #efb86e;padding-left:12px}
+.chain{margin:13px 0;padding:10px 12px;background:#1a3436}
+.chain p{margin:5px 0 11px}
+.chain>div{display:flex;gap:4px}
+.chain i{flex:1;background:#3e595a;height:3px}
+.chain i[data-now]{background:#e8bc78}
+.chain i[data-done]{background:#7dd6b6}
+.legs{padding:0;margin:17px 0;list-style:none}
+.legs li{display:flex;align-items:center;gap:10px;border-top:1px solid #345455;padding:8px 0}
+.legs li:last-child{border-bottom:1px solid #345455}
+.legs li b{font-weight:500;display:grid;place-items:center;width:25px;height:25px;color:#ffd69b;border:1px solid #bb8e54}
+.legs li span{flex:1}
+.legs li small{display:block}
+.legs li>small:last-child{text-align:right;max-width:29%}
+.note{padding:10px 12px;background:#132f27;color:#a4f6c6}
+.prior{color:#ffdcab}
+.detail .actions{padding:11px;border-top:1px solid #496770;justify-content:flex-end}
+.actions span{flex:1;min-width:100px}
+.detail .actions button,.tabs button{min-height:39px}
+.detail .go{color:#231b0d;background:#ffca80;border-color:#ffdaa4}
+.detail .go:hover{background:#ffdfaa;color:#422605}
+.empty{padding:25px;text-align:center}
+@media (max-width:820px),(max-height:560px){
+  .ledger{font-size:13px}
+  .tabs{padding:6px 9px;gap:5px}
+  .ledger .jobs button,.ledger button,.story{padding:8px}
+  .ledger .jobs button,.ledger button{font-size:13px}
+  .main{gap:7px;padding:0 7px 7px;grid-template-columns:40% minmax(0,1fr)}
+  .detail .actions{padding:5px}
+  .detail .actions button,.tabs button{min-height:34px}
+  .story p{margin:8px 0}
+}
+@media (max-width:620px){
+  .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,32%) minmax(0,1fr)}
+  .tabs{gap:4px;padding:6px}
+  .ledger .tabs button{font-size:12px;flex:auto;padding:5px}
+  .ledger .tabs button small,.ledger .balance small{display:none}
+  .ledger .balance b{font-size:17px;display:block}
+  .balance{font-size:12px}
+  .head{gap:4px}
+  .detail .actions{gap:5px}
+  .ledger .actions button{flex:auto;padding:6px}
+  .ledger .jobs button{gap:3px 6px;margin-bottom:4px}
+}
+@media (max-height:420px) and (min-width:520px){
+  .main{grid-template-columns:40% minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .ledger header,.tabs{padding:4px 8px}
+  .ledger .jobs button{font-size:12px}
+  .ledger .balance small{display:none}
+  .detail .actions button,.tabs button{min-height:31px;padding:5px 8px}
+}
+.trip{display:flex;align-items:center;margin:15px 0 11px;background:linear-gradient(90deg,#0f262c,#09202860);border:1px solid #31534f}
+.trip svg{display:block;width:45%;max-height:174px;background:radial-gradient(ellipse,#163739,#0d2429)}
+.trip figcaption{display:grid;gap:3px;padding:8px 13px;width:55%}
+.trip strong{color:#ffdc9b;font:600 19px/1.26 system-ui}
+@media (max-width:660px){
+  .trip figcaption{padding:6px}
+  .trip strong{font-size:15px}
+}

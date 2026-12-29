@@ -15,6 +15,7 @@ import {PilotSeat} from './PilotSeat';
 import {PlanetConsole} from './PlanetOptics';
 import {Spray} from './Spray';
 import {Deployment} from './Deployment';
+import {StreetCamera} from './StreetCamera';
 import {LandingCamera} from './LandingCamera';
 import {RaceView} from './RaceView';
 import {ExoGround,palette,type ExoChart} from './ExoGround';
@@ -125,6 +126,7 @@ export class ExoView{
   private readonly tech=new ExoTechView();
   private readonly banned=new ExoBannedView();
   private readonly party=new ExoPartyView();
+  private readonly street=new StreetCamera();
   private readonly mooring=new LandingCamera();
   private readonly race=new RaceView();
   private readonly speeder=new SpeederView();
@@ -422,6 +424,10 @@ export class ExoView{
       if(short>0){c.position.y+=short;c.rotation.x-=Math.min(.75,Math.atan2(short,Math.max(1.2,Math.hypot(c.position.x,c.position.z)))*.85);}
     }
     if(airdrop&&chute&&third)c.position.y+=1.46*released;
+    const boots=hunt?.home?.boots;
+    if(foot&&chart&&boots&&country&&third&&!e.underground&&!airdrop&&!bike&&!seat&&!hang&&!at&&!this.world.firstPerson){
+      this.world.firstPerson=this.street.clip(boots,c.position,chart.yaw(country.point(0,0),0),h,dt,this.world.still.matches);
+    }else this.street.release();
     if(chart&&foot&&third&&e.ship&&!airdrop&&!at&&!this.world.firstPerson){
       this.world.firstPerson=this.mooring.clip(c.position,cameraTarget,chart.position(e.ship),
         chart.yaw(e.ship,e.ship.heading),this.craft,dt,this.world.still.matches);

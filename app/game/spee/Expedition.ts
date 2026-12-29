@@ -1956,7 +1956,7 @@ export class Expedition {
         ok==='memory-service'?'species':'wall');
     }
     this.last=this.accumulator=0;this.sound.toggled(true);this.refresh();
-    if(pending||order.do==='speeder'||order.do==='region'||order.do==='cup'||order.do==='way'||order.do==='witness'||order.do==='act'||order.do==='service')void this.save();
+    if(pending||order.do==='contracts'||order.do==='speeder'||order.do==='region'||order.do==='cup'||order.do==='way'||order.do==='witness'||order.do==='act'||order.do==='service')void this.save();
     return true;
   };
   private get atForge(){

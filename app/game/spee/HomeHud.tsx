@@ -39,6 +39,7 @@ export function HomePanel({r,act,street,guide,load}:{r:HomeReadout;load?:()=>voi
     {r.said ? <p role="status" data-home-said>{r.said.who} · {r.said.text}</p> : !door && r.note && <p>{r.note}</p>}
     {(door||r.key)&&<button className={css.ask} data-home-act data-civic-door={door?.id} onClick={act}><kbd>E</kbd> {door?'Entrer · '+door.name:r.key}</button>}
     {street&&guide&&<button className={css.ask} data-civic-guide onClick={guide}><kbd>P</kbd> Plan et enquête</button>}
-    {lines.map(n => <p key={n.id} data-home-way={n.id}><b className={base.arrow} style={{transform: `rotate(${n.turn}rad)`}} aria-hidden="true">↑</b> {n===target?(street?.chosen?'◆ ':'Porte · '):''}{n.name} · {metres(n.distance)}</p>)}
+    {road?.central?<p data-region-bearing><b className={base.arrow} style={{transform:'rotate('+road.target.turn+'rad)'}} aria-hidden>↑</b>
+      {' '}{road.name} · {metres(road.target.distance)}</p>:lines.map(n => <p key={n.id} data-home-way={n.id}><b className={base.arrow} style={{transform: `rotate(${n.turn}rad)`}} aria-hidden="true">↑</b> {n===target?(street?.chosen?'◆ ':'Porte · '):''}{n.name} · {metres(n.distance)}</p>)}
   </div>;
 }

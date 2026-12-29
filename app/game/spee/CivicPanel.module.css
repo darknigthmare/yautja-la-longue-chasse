@@ -15,7 +15,7 @@
 .scrim header button,.line b{flex:none}
 .scrim header h2{color:#fff7e2;font:600 clamp(18px,2.1vw,25px)/1.32 system-ui}
 .scrim header small,.case small,.talk small{color:#ffcb86;letter-spacing:.055em}
-.map .selector{display:flex;gap:6px;padding:10px 14px}
+.map .selector{display:flex;gap:6px;padding:10px 14px;flex-wrap:wrap}
 .split{min-height:0;display:grid;grid-template-columns:1.75fr 1fr;gap:14px;padding:0 14px 14px;flex:auto}
 .column{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}
 .chart{

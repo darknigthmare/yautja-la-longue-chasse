@@ -28,6 +28,9 @@ const {outputFiles}=await build({
     export {RESIDENCE_HOUSES_V149 as homes,houseBuildingIdV149 as buildingFor,
       TRAVEL_CONTAINER_ID_V149 as container,CM07_LAMP_ID_V149 as lamp,
       RESIDENCE_SLOTS_V149 as supports} from '../systems/residenceV149';
+    export {commissionList} from './civicContracts';
+    export {byDoor,METRE} from './civicDoors';
+    export {walkable,focusRoom} from './civicWalk';
     export {CivicSession} from './CivicSession';
     export {standing} from './civicInquiry';
     export {roomLayout} from './civicFixtures';
@@ -253,6 +256,182 @@ test('Villages · les 120 seuils, supports en mètres, accès à pied, sortie et
     assert.ok(w.isSpeeState(s));
   }
   assert.equal(entries,120);
+});
+// The same thresholds, dialogue session and field reducers run here as on
+// screen. Reposition between fixtures, never write a contract or field proof.
+function issuer(v,d){
+  const {s,session,order}=v,door=w.byDoor.get(d.buildingId);
+  at(s,door,door.front);s.space.exo.motion=0;
+  assert.ok(session.enter(s),door.id);
+  const p=s.civic.inside,r=door.room;
+  const point=r.points.find(n=>n.pointId===d.pointId);
+  let found=false;
+  for(let n=0;n<2000;n++){
+    const a=2*Math.PI*(n%80)/80,u=6+Math.floor(n/80)*5;
+    p.x=w.METRE*(point.x+Math.cos(a)*u);p.z=w.METRE*(point.y+Math.sin(a)*u);
+    if(w.walkable(r,p.x,p.z)&&w.focusRoom(p)?.pointId===d.pointId){found=true;break;}
+  }
+  assert.ok(found,d.pointId);
+  assert.ok(order());assert.equal(session.speech.point,d.pointId);
+  const menu=q=>order({do:'contracts',request:q});
+  assert.ok(menu({order:'open'}));
+  const read=()=>session.read(s).commissions;
+  const act=(kind,id=d.id,revision=read().revision)=>menu({order:'sign',action:{contractId:id,kind},revision});
+  const leave=()=>{
+    if(session.stopped)assert.ok(order('close'));
+    p.x=r.exit.x*w.METRE;p.z=r.exit.y*w.METRE;assert.ok(order(),d.buildingId);
+    assert.ok(!s.civic.inside);assert.ok(w.isSpeeState(s));
+  };
+  return {act,menu,read,leave};
+}
+function contractSortie(v,t){
+  const {s,session,run,begin,order,route,listen,observe,walk,advance,interact}=v;
+  if(s.provinces.trips[t.id]){
+    assert.ok(run(t).reported);
+    const n=t.r.residents[0];
+    walk(t,n.x,n.y+79);assert.ok(order());assert.ok(session.region.speech.again);
+    assert.ok(route({order:'again'}));
+  }
+  begin(t);
+  if(w.tracks.includes(t.id))observe(t);
+  if(w.charges.includes(t.id)){
+    assert.ok(order());
+    for(let i=0;i<3;i++){
+      const n=run(t).fauna;
+      walk(t,7020,n.targetY<2020?2170:1810);advance(164);
+      interact(t,7021,run(t).fauna.y,'fauna');
+      if(i<2)advance(160-run(t).fauna.ticks);
+    }
+    assert.ok(run(t).eventReceipts.includes('challenge'));
+  }else{
+    const when=n=>advance((n+360-run(t).tick%360)%360);
+    if(w.wards.includes(t.id))for(const post of w.posts){when(16);interact(t,post.x,post.y+74,'ward');}
+    when(18);walk(t,7490,2100);when(60);walk(t,7150,2050);when(86);
+    if(w.wards.includes(t.id))assert.ok(run(t).eventReceipts.includes('ward'));
+    else {when(181);interact(t,7720,2220,'cache');assert.ok(run(t).eventReceipts.includes('recover'));}
+  }
+  listen(t);assert.ok(run(t).reported);
+}
+test('Contrats · 32 demandes, cinq commanditaires et les deux récits passent par leurs patrouilles 3D',()=>{
+  let v=visitor(),runs=0,earnings=0;
+  const requests=[...w.offers.values()];
+  assert.equal(requests.length,32);
+  assert.equal(new Set(requests.map(a=>a.pointId)).size,5);
+  for(let round=0;round<12;round++){
+    const rows=w.commissionList(v.s,1).rows;
+    if(rows.every(r=>r.status==='completed'))break;
+    const available=rows.filter(r=>!r.status&&!r.missing.length);
+    for(const {d} of available){
+      const {read,act,leave}=issuer(v,d);
+      assert.ok(read().rows.find(r=>r.d.id===d.id).present);
+      assert.ok(act('accept'));assert.ok(read().rows.find(r=>r.d.id===d.id).active,d.id);
+      leave();
+    }
+    const b=v.s.provinces,stages=new Set(b.contracts.entries.filter(e=>e.status==='active')
+      .map(e=>e.stages.find(n=>n.reportTick===null)?.regionId).filter(Boolean));
+    for(const t of towns)if(stages.has(t.id)){
+      contractSortie(v,t);runs++;
+      assert.ok(w.isSpeeState(JSON.parse(JSON.stringify(v.s))),t.id);
+    }
+    const paid=w.commissionList(v.s,2).rows.filter(r=>r.active?.ready);
+    assert.ok(paid.length||stages.size);
+    for(const {d} of paid){
+      const {read,act,leave}=issuer(v,d);
+      const old=read().total;
+      assert.ok(act('deliver'));
+      assert.equal(read().total,old+d.rewardMarks,d.id);earnings+=d.rewardMarks;
+      assert.ok(act('deliver'));assert.equal(read().total,old+d.rewardMarks);
+      leave();
+    }
+    v=visitor(JSON.parse(JSON.stringify(v.s)));
+  }
+  const done=w.commissionList(v.s,3);
+  assert.equal(done.completed,32);assert.equal(done.active,0);assert.equal(earnings,1142);
+  assert.ok(done.chains.length===2&&done.chains.every(c=>c.completed===c.total));
+  assert.equal(done.earned,1142);assert.equal(done.total,1142+2*runs);
+  assert.equal(v.s.provinces.contractPin,undefined);
+  assert.ok(w.isSpeeState(v.s));
+});
+test('Contrats · une carte ne signe rien, le même geste ne passe jamais deux fois',()=>{
+  const v=visitor(),{s,order}=v,d=w.offers.get('ash-marches-track');
+  const menu=request=>order({do:'contracts',request});
+  assert.equal(menu({order:'open'}),false);
+  assert.ok(order('guide'));assert.ok(menu({order:'open'}));
+  const map=v.session.read(s).commissions;
+  assert.equal(map.rows.some(q=>q.present),false);
+  assert.equal(menu({order:'sign',revision:map.revision,action:{contractId:d.id,kind:'accept'}}),false);
+  assert.equal(order({do:'way',id:d.buildingId}),false);
+  assert.equal(s.provinces,undefined);
+  assert.ok(menu({order:'pin',id:d.id,revision:map.revision}));
+  assert.equal(s.civic.way,d.buildingId);assert.equal(v.session.stopped,false);
+  const a=issuer(v,d),rev=a.read().revision;
+  const other=a.read().rows.find(x=>x.d.giverNpcId!==d.giverNpcId).d;
+  assert.equal(a.act('accept',other.id),false);
+  assert.ok(a.act('accept'));assert.equal(a.act('abandon',d.id,rev),false);
+  assert.ok(a.act('deliver'));assert.equal(a.read().earned,0);
+  assert.equal(s.provinces.contractPin,d.id);
+  assert.ok(a.act('abandon'));assert.equal(s.provinces.contractPin,undefined);
+  assert.ok(a.act('resume'));assert.equal(s.provinces.contracts.serial,2);
+  assert.equal(a.act('abandon',d.id,rev),false);
+  a.leave();
+  assert.ok(order('guide'));assert.ok(v.route({order:'forget'}));
+  assert.equal(s.provinces.contractPin,undefined);
+  assert.equal(s.provinces.contracts.entries[0].status,'active');
+  assert.ok(w.isSpeeState(s));
+  const locked=w.commissionList(s,2).rows.find(q=>q.missing.length).d;
+  const c=issuer(v,locked);
+  assert.ok(c.act('accept'));assert.equal(s.provinces.contracts.entries.length,1);c.leave();
+});
+test('Contrats · la patrouille d’avant la signature reste antérieure, même après import',()=>{
+  let v=visitor();
+  const t=byRegion.get('ash-marches'),d=w.offers.get('ash-marches-track');
+  v.begin(t);v.observe(t);
+  const a=issuer(v,d);assert.ok(a.act('accept'));a.leave();
+  v=visitor(JSON.parse(JSON.stringify(v.s)));
+  const {s,run,listen,order,route}=v;
+  const b=s.provinces,first=()=>b.contracts.entries[0].stages[0];
+  assert.equal(first().runId,null);
+  listen(t);
+  assert.ok(run(t).reported);assert.equal(first().proof,null);
+  assert.equal(w.clanMarks(b),2);
+  assert.match(w.errand(t,b).hint,/nouvelle sortie/);
+  assert.ok(order());assert.ok(route({order:'again'}));
+  assert.equal(first().runId,'spee:ash-marches:2');assert.equal(b.contractPin,d.id);
+  v.begin(t);v.observe(t);
+  assert.equal(first().proof.action,'track');assert.equal(first().reportTick,null);
+  assert.match(w.errand(t,b).hint,/confirmer/);
+  assert.ok(w.isSpeeState(s));
+  const forged=patch=>{
+    const f=structuredClone(s),q=f.provinces.contracts.entries[0],x=q.stages[0];
+    patch(q,x,f.provinces);assert.equal(w.isSpeeState(f),false);
+  };
+  forged(q=>q.status='completed');
+  forged((q,x)=>x.reportTick=x.proof.tick+1);
+  forged((q,x)=>x.runId=x.proof.runId='spee:ash-marches:3');
+  forged((q,x)=>x.runId=x.proof.runId='spee:ash-marches:1');
+  forged((q,x)=>x.proof.tick+=60);
+  forged((q,x)=>x.proof.walked+=5);
+  forged((q,x,b)=>b.contractPin='x');
+  forged((q,x,b)=>b.contracts.extra=20);
+  listen(t);
+  assert.ok(first().reportTick>first().proof.tick);assert.equal(w.clanMarks(b),4);
+  assert.equal(s.civic.way,d.buildingId);assert.equal(b.contractPin,undefined);
+  const path=w.roadBrief(s,w.homeGround(s.space));
+  assert.equal(path.target.name,w.byDoor.get(d.buildingId).name);
+  const pay=issuer(v,d);
+  assert.ok(pay.act('deliver'));assert.equal(w.clanMarks(b),4+d.rewardMarks);pay.leave();
+  assert.ok(w.isSpeeState(s));
+});
+test('Contrats · le balisage de la Réserve garde le contrôle du Désert de Verre',()=>{
+  const v=visitor(),d=[...w.offers.values()].find(d=>d.objectives[0].regionId==='forbidden-reserve');
+  const a=issuer(v,d);assert.ok(a.act('accept'));a.leave();
+  const {s}=v;
+  assert.equal(s.provinces.mark.region,'glass-desert');
+  const t=byRegion.get('glass-desert');
+  v.begin(t);v.observe(t);assert.match(w.errand(t,s.provinces).hint,/Réserve/);
+  v.listen(t);
+  assert.equal(s.provinces.mark.region,'forbidden-reserve');
+  assert.equal(s.provinces.contractPin,d.id);assert.ok(w.isSpeeState(s));
 });
 test('Patrouille · les traces exigent la parole du guide, 9,20 m à pied et la distance réelle d’observation',()=>{
   const {s,run,walk,interact,listen,order,advance,c}=visitor();
