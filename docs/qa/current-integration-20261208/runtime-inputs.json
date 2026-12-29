@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 10298,
-  "bytes": 3695223631,
+  "files": 10301,
+  "bytes": 3695238821,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11200,8 +11200,8 @@
     },
     {
       "path": "app/game/spee/Archives.tsx",
-      "bytes": 13777,
-      "sha256": "99343157b64dcd063b37d2c8c0922791c323e6f4e33f10c46a79878c87a6e5c8"
+      "bytes": 14317,
+      "sha256": "60e1d4ac35b5369ace79528f788e9f13429700fe3c26730e80aca89f6c9104c6"
     },
     {
       "path": "app/game/spee/ArenaHud.module.css",
@@ -11450,8 +11450,8 @@
     },
     {
       "path": "app/game/spee/ExoArmory.tsx",
-      "bytes": 5968,
-      "sha256": "b3795fe20c65c0c0da97f22e567f2d97f015c2912442c3474fba8e7def0b1fad"
+      "bytes": 5863,
+      "sha256": "a73cb8b32996b337427905f7e350df4736a42b57b5750de22f6fa3df5dc90378"
     },
     {
       "path": "app/game/spee/ExoArsenalModels.ts",
@@ -11460,8 +11460,8 @@
     },
     {
       "path": "app/game/spee/ExoArsenalPortraits.ts",
-      "bytes": 3044,
-      "sha256": "99989d763edc3cc06c4e15d7cedcaa5473b8def2b7d72373d995ed7bf115fc7a"
+      "bytes": 3108,
+      "sha256": "03a9d30ac2ebc2c7ffd281ffc5fe1ed2851ed75d5254cde3359909e14a8b0358"
     },
     {
       "path": "app/game/spee/ExoAtmosphere.ts",
@@ -11845,8 +11845,8 @@
     },
     {
       "path": "app/game/spee/Expedition.ts",
-      "bytes": 160394,
-      "sha256": "fdcb6addbc551a905dded7ecfa307b861e767f1aa8a7d36333bf4ceddb327233"
+      "bytes": 162387,
+      "sha256": "d860f3302e934546dc4ad267b2c433de05198e6e5c9a5b7aba506096bcacc065"
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.module.css",
@@ -12420,8 +12420,8 @@
     },
     {
       "path": "app/game/spee/SpeeMode.tsx",
-      "bytes": 47578,
-      "sha256": "298246d5ffceafcbea6684d6569dc7452e867bf4390b8f8d9cc905e225a55c7e"
+      "bytes": 47685,
+      "sha256": "da07ab9ba6b825b23f7c37879d87631092fe6f251f334198b4890545f5fcc81a"
     },
     {
       "path": "app/game/spee/SpeedDisplay.tsx",
@@ -12709,6 +12709,11 @@
       "sha256": "8a9271174de4cef3c3335f56a0b597de82f32aa2ae30a41ac8d4be218286a3b6"
     },
     {
+      "path": "app/game/spee/armorySheets.ts",
+      "bytes": 2519,
+      "sha256": "e5ce5be8f9dc11c3a17641ca40355a36e14737110acdd1b649f2d81f5609cbef"
+    },
+    {
       "path": "app/game/spee/bayPilot.ts",
       "bytes": 5556,
       "sha256": "5edc6af6ddaafbd395977fec8c3b1895190583054ba9efb13d0439dfe34566ae"
@@ -12907,6 +12912,11 @@
       "path": "app/game/spee/data/airLayers.json",
       "bytes": 661,
       "sha256": "7ec3e67b3779297844c1e80d0064803da2ef9b0afa0dc149694e8ecb34137c30"
+    },
+    {
+      "path": "app/game/spee/data/armorySheets.json",
+      "bytes": 3210,
+      "sha256": "abe7a4f5ada49ebdf95424d80ff7f4bd1579b61e774e56781aa691db3e93ffb0"
     },
     {
       "path": "app/game/spee/data/basinDirectory.json",
@@ -13760,8 +13770,8 @@
     },
     {
       "path": "app/game/spee/exoHuntSession.ts",
-      "bytes": 37588,
-      "sha256": "692776b7bcb6749aff55bcd983e3dd95db476676f1a26457e8ab012c8a220e98"
+      "bytes": 37765,
+      "sha256": "562262c324555d6c5ae080709184b815c1625112a8c13a3e0689a0fef075a0b7"
     },
     {
       "path": "app/game/spee/exoHuntState.ts",
@@ -14419,6 +14429,11 @@
       "sha256": "468996eefe24d85aa9eb9e01c699016e4c820c5cdad953b0ff5b1cbbc8d53e25"
     },
     {
+      "path": "app/game/spee/personalRecords.ts",
+      "bytes": 6164,
+      "sha256": "4ad0ae0f52070f0f0134175c286e9e6566612ff5931b60cec8c5c509c3cd4f8b"
+    },
+    {
       "path": "app/game/spee/physics.ts",
       "bytes": 5827,
       "sha256": "28896da5ba8bd0f7f3c8d2c5041e560480ba05df03677f75a31114b109be04ed"
@@ -14860,8 +14875,8 @@
     },
     {
       "path": "app/game/spee/simulation.ts",
-      "bytes": 60508,
-      "sha256": "d994bb81e97cb62f842e68a1da484e74e95c8c9f52b960ecdfc41ff320dd1e55"
+      "bytes": 60688,
+      "sha256": "83b3273ae6f4ecf4d24dad17165c94a2d9c50a50caffb422909584a354fced71"
     },
     {
       "path": "app/game/spee/skyline.ts",
@@ -15015,8 +15030,8 @@
     },
     {
       "path": "app/game/spee/storage.ts",
-      "bytes": 22184,
-      "sha256": "4d621a3c713df794ac1c8008ef12186d874e955dc4639546250b67495daa62d0"
+      "bytes": 22525,
+      "sha256": "9c0869d853183f968c75508f94f659eeebe381bcba3e2b0458a62a952d02d6cd"
     },
     {
       "path": "app/game/spee/storeys.ts",
