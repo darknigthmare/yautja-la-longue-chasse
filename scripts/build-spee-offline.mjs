@@ -52,7 +52,10 @@ for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseF
     }
   }else files[file]='data:'+type+';base64,'+data.toString('base64');
 }
-files['roster.webp']='data:image/webp;base64,'+(await readFile('public/game/spee/hunters/roster.webp')).toString('base64');
+const armory=JSON.parse(await readFile('app/game/spee/data/armorySheets.json','utf8'));
+for(const file of ['roster.webp',...armory.sheets.map(s=>s.file)]){
+  files[file]='data:image/webp;base64,'+(await readFile('public/game/spee/hunters/'+file)).toString('base64');
+}
 // The thirty small portrait plates are shared by the council and the 3D cube.
 for(const {id} of arena.rivals){
   const file='/game/the-pit/campaign-rivals/'+id+'/portrait.webp';

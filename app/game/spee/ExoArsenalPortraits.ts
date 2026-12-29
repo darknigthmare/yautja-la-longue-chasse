@@ -26,10 +26,10 @@ export function portraits(keys: readonly string[], show: (all: ReadonlyMap<strin
   return end;
 }
 
-function studio() {
+export function studio(scale = 1) {
   const canvas = document.createElement('canvas'), scene = new T.Scene(), key = new T.DirectionalLight(0xffffff, 4), rim = new T.DirectionalLight(0x9fd8ff, 2);
   const renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true, preserveDrawingBuffer: true});
-  renderer.setPixelRatio(1); renderer.setSize(WIDTH, HEIGHT, false); renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.setPixelRatio(scale); renderer.setSize(WIDTH, HEIGHT, false); renderer.toneMapping = T.ACESFilmicToneMapping;
   key.position.set(3, 4, -1); rim.position.set(2, -1.5, 3); scene.add(new T.HemisphereLight(0xcfd8e6, 0x30343c, 2.4), key, rim);
   return {
     draw(name: string) {
@@ -40,7 +40,7 @@ function studio() {
       const camera = new T.OrthographicCamera(-half * wide, half * wide, half, -half, .01, 20);
       camera.position.set(Math.cos(yaw), .22, Math.sin(yaw)).multiplyScalar(6).add(mid); camera.lookAt(mid);
       renderer.render(scene, camera);
-      const url = canvas.toDataURL('image/webp', .86);
+      const url = scale===1 ? canvas.toDataURL('image/webp', .86) : canvas.toDataURL('image/png');
       model.removeFromParent();
       model.traverse(o => { if (o instanceof T.Mesh || o instanceof T.Line) { o.geometry.dispose(); (o.material as T.Material).dispose(); if (o instanceof T.InstancedMesh) o.dispose(); } });
       return url;

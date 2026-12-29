@@ -3,7 +3,7 @@ import tuning from './data/exoHuntTuning.json';
 import {armProfile,kitOf,mains,wrists,type ArmProfile,type ArmSlot,type Loadout,type MainWeapon,type SwingStyle} from './exoArsenal';
 import {casters,rangeds,type Launcher} from './exoLaunchers';
 import {farSecond,mainSecond} from './exoSecond';
-import {portraits} from './ExoArsenalPortraits';
+import {openRack,rackStyle,type Rack} from './armorySheets';
 import css from './ExoArmory.module.css';
 
 export type ArmsBook={loadout:Loadout;warning:string;busy:string};
@@ -23,12 +23,12 @@ const talents=(w:Launcher)=>[worn[w.mount],w.volley&&'Rafale de '+w.volley[0],w.
 const second=(s?:{name:string;text:string})=>s&&<small data-second><b>Second usage · {s.name}</b> {s.text}</small>;
 /** The rack of weapons. Every picture is the model that the hunt will show. */
 export function ExoArmory({book,arm}:{book:ArmsBook;arm:(slot:ArmSlot,id:string)=>void}){
-  const [pictures,setPictures]=useState<ReadonlyMap<string,string>>(()=>new Map());
-  useEffect(()=>portraits([...mains.map(m=>'main/'+m.id),...wrists.map(w=>'wrist/'+w.id),...[...casters,...rangeds].map(w=>'shot/'+w.id)],setPictures),[]);
+  const [pictures,setPictures]=useState<Rack>(()=>new Map());
+  useEffect(()=>openRack([...mains.map(m=>'main/'+m.id),...wrists.map(w=>'wrist/'+w.id),...[...casters,...rangeds].map(w=>'shot/'+w.id)],setPictures),[]);
   const card=(slot:ArmSlot,id:string,name:string,text:string,p:ArmProfile,more='')=>{
     const worn=book.loadout[slot]===id,src=pictures.get(slot+'/'+id);
     return <li key={id}><button data-arm={id} data-worn={worn||undefined} aria-pressed={worn} disabled={!!book.busy&&!worn} onClick={()=>arm(slot,id)}>
-      <span className={css.view} aria-hidden="true" style={src?{backgroundImage:'url('+src+'), var(--rack)'}:undefined}/>
+      <span className={css.view} aria-hidden="true" style={src}/>
       <strong>{name}{worn&&<em>Portée</em>}</strong><span className={css.text}>{text}</span>
       <span className={css.stats}><span><b>{p.damage}</b> dégâts</span><span><b>{metres(p.range)}</b> portée</span><span><b>{seconds(p)}</b> geste</span><span><b>{p.cost}</b> souffle</span></span>
       {more&&<small>{more}</small>}{second(slot==='main'?mainSecond(mains.find(m=>m.id===id)!):undefined)}</button></li>;
@@ -36,13 +36,13 @@ export function ExoArmory({book,arm}:{book:ArmsBook;arm:(slot:ArmSlot,id:string)
   const gun=(slot:'caster'|'ranged',w:Launcher)=>{
     const on=book.loadout[slot]===w.id,src=pictures.get('shot/'+w.id),more=talents(w);
     return <li key={w.id}><button data-arm={w.id} data-worn={on||undefined} aria-pressed={on} disabled={!!book.busy&&!on} onClick={()=>arm(slot,w.id)}>
-      <span className={css.view} aria-hidden="true" style={src?{backgroundImage:'url('+src+'), var(--rack)'}:undefined}/>
+      <span className={css.view} aria-hidden="true" style={src}/>
       <strong>{w.name}{on&&<em>Portée</em>}</strong><span className={css.text}>{w.text}</span>
       <span className={css.stats}><span><b>{w.damage}{w.volley?' × '+w.volley[0]:''}</b> dégâts</span><span><b>{metres(w.range)}</b> portée</span>
         {w.charge?<span><b>{w.charge}</b> charge</span>:w.cost?<span><b>{w.cost}</b> souffle</span>:null}{w.carry&&<span><b>{w.carry}</b> {w.chain?'arme':'coups'}</span>}</span>
       {more&&<small>{more}</small>}{second(farSecond(w))}</button></li>;
   };
-  return <div className={css.armory} data-armory={pictures.size}>
+  return <div className={css.armory} style={rackStyle} data-armory={pictures.size}>
     {(book.busy||book.warning)&&<p role="alert" className={css.warn}>{book.busy||book.warning}</p>}
     <section aria-label="Arme tenue"><h3>Arme tenue<span>{mains.length}</span></h3>
       {order.map(s=><div key={s} role="group" aria-label={styles[s]}><h4>{styles[s]}</h4><ul>{mains.filter(m=>m.style===s).map(m=>card('main',m.id,m.name,m.text,m,traits(m)))}</ul></div>)}</section>
