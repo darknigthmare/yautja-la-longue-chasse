@@ -15,6 +15,8 @@ const capacity=1500,near=17;
 
 /** Nothing grows under the roofs of a country. */
 const indoors=(t:ExoTerrain,q:{x:number;y:number;z:number})=>{
+  const field=t.fields?.at(q.x,q.y,q.z);
+  if(field&&(field.site.under(field.x,field.z)||Math.abs(field.z)<8||field.x<17))return true;
   const k=t.country;if(!k)return false;
   const l=k.local(q.x,q.y,q.z);
   if(l.far<k.edge&&k.world.settled&&(onEstate(l.x,l.z,2)||pavedAt(l.x,l.z)>.03))return true;

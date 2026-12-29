@@ -49,6 +49,10 @@ export class FigureStream{
   }
   /** A signed reservation can prepare its static environment while the
    * player is still walking there. Never run the fallback at the desk. */
+  prepareSite(layout:import('./fieldLayout').FieldLayout){
+    const target:Statue={cast:layout.id,style:'site',layout},uid=id(target);
+    if(!this.disabled&&!this.returned.has(uid)&&!this.failed.has(uid))this.ask(target,265**2);
+  }
   prepareDepot(route?:MobilityRoute){
     const target:Statue={cast:route??'practice',style:'depot'},uid=id(target);
     if(!this.disabled&&!this.returned.has(uid)&&!this.failed.has(uid))this.ask(target,374**2);
@@ -97,10 +101,11 @@ export class FigureStream{
       if('cast' in s?'rig' in entity:'stone' in entity||id(entity.rig)!==q.uid)throw Error();
       const assets=receive(entity);
       if(assets){
-        // Keep at most one unused yard even if the hunter changes orders
-        // at the counter. Installed meshes are owned by the active view.
-        if(q.uid.startsWith('depot/'))for(const [uid,parts] of this.returned){
-          if(!uid.startsWith('depot/'))continue;
+        // One unused yard and one unused expedition site at most.
+        // Installed meshes are owned by their active view.
+        const group=q.uid.startsWith('depot/')?'depot/':q.uid.startsWith('site/')?'site/':null;
+        if(group)for(const [uid,parts] of this.returned){
+          if(!uid.startsWith(group))continue;
           for(const g of parts)g.dispose();
           this.returned.delete(uid);
         }

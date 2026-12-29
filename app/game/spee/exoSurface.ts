@@ -52,6 +52,7 @@ function arrive(f:StarFlight,b:StarNode,digs?:ExoDig[]):ExoSurface{
   const p=surfacePoint(rotateBody(unit(f.position),b,f.time,true)),frame=surfaceFrame(p);
   const nose=rotateBody(f.forward,b,f.time,true);
   const heading=Math.abs(dot(nose,frame.up))>.99999?0:Math.atan2(dot(nose,frame.east),dot(nose,frame.north));
+  delete f.synchronous;
   f.velocity=V();f.warning='';f.mode='coast';
   const floor=makeTerrain(b,digs,f.systemId).sample(p);
   const altitude=Math.max(2,norm(f.position)-b.radius-floor);
@@ -150,6 +151,9 @@ export function exoCommand(log:SpaceLog,action:ExoAction,cold?:SystemPage,protec
     const u=surfaceFrame(e).up,p=terrain.country.local(u.x*b.radius,u.y*b.radius,u.z*b.radius);
     if(apron(p.x,p.z)<16)return block('Aire des convois sous la navette. Posez-vous au-delà des balises.');
   }
+  const field=terrain.fields?.locate(e,16);
+  if(field&&!field.site.berth(field.x,field.z))
+    return block('Site au sol · Posez-vous sur l’aire de départ ou à l’extérieur du site.');
   if(terrain.builtOver(e,130))return block('Espace aérien de la cité. Posez-vous hors de ses murs.');
   if(remains())return block('Vestiges sous la zone de pose. Décalez la navette.');
   if(!clearOfGalleries(terrain,e))return block('Galerie sous la zone de pose. Décalez la navette.');
@@ -192,7 +196,13 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number,guest?:Visit|null,ind
     }
   }
   // Towers rise under the hull: the pilot assistance climbs over them.
-  const clear=()=>{if(!e.onFoot&&e.phase!=='landed')e.altitude=Math.max(e.altitude,citySky(makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries).cityAt(e)));};
+  const clear=()=>{
+    if(e.onFoot||e.phase==='landed')return;
+    const ground=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries);
+    const q=ground.fields?.locate(e,17);
+    const clearance=q?q.site.clearance(q.x,q.z):0;
+    e.altitude=Math.max(e.altitude,citySky(ground.cityAt(e)),clearance);
+  };
   clear();
   const input=Math.min(1,Math.hypot(c.right,c.forward));
   const top=e.onFoot?(c.sprint?7.4:3.85)*(c.stride??1):(c.sprint?3:1)*Math.min(45000,32+.56*e.altitude),{ride}=c;
@@ -297,7 +307,7 @@ export function validExo(log:SpaceLog):boolean{
   if(!validWorks(log))return false;
   if(e===undefined)return true;
   const b=f&&starLanding(f);
-  if(!b||!f||log.interior||log.boarding||f.mode!=='coast'||norm(f.velocity)!==0||!record(e,e?.underground===undefined?12:13)||!point(e)||b.id!==e.body||
+  if(!b||!f||f.synchronous||log.interior||log.boarding||f.mode!=='coast'||norm(f.velocity)!==0||!record(e,e?.underground===undefined?12:13)||!point(e)||b.id!==e.body||
     !['approach','ascent','flight','landed','foot'].includes(e.phase)||!finite(e.heading,-pi,pi)||
     !finite(e.pitch,-1.28,1.26)||!finite(e.alert,0,6)||!finite(e.altitude,0,b.radius*2+1000)||
     !finite(e.floor,-relief.floorLimit,relief.floorLimit)||!validFloor(log,b)||

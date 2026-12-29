@@ -52,6 +52,8 @@ export class ExoClimateSession {
     if (fires.some(f => rangeTo(e, f, radius).distance <= near.fireM)) return {kind: 'camp', share: 0};
     const country = countryOf(body.id); if (country) { const up = surfaceFrame(e).up, l = country.local(up.x * radius, up.y * radius, up.z * radius); if (l.far < country.reach && country.roof(l.x, l.z) >= 1) return {kind: 'roof', share: 0}; }
     const terrain = makeTerrain(body, log.exoDigs, world.system, log.exoGalleries);
+    const q=terrain.fields?.locate(e);
+    if(q?.site.under(q.x,q.z))return {kind:'roof',share:0};
     if (terrain.builtOver(e, 2)) return {kind: 'street', share: near.street};
     const rock = behindRock(climate);
     if (!rock) return null;

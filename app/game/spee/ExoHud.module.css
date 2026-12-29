@@ -43,3 +43,17 @@
   .place[data-civic-strip],.telemetry[data-civic-strip]{display:none}
 }
 .place[data-region-walk]{display:none}
+
+.field {color:#ebfffd;font-size:14px;max-width:min(26vw,295px);line-height:1.28;margin-top:8px;overflow-wrap:anywhere}
+.field>div:first-child,.field em{display:block;color:var(--mint);font:500 13px ui-monospace,monospace}
+.field b {display:inline-block;font-size:20px;line-height:1}
+.field em {color:#b4d7d2;margin:5px 0;font-size:12px}
+.field[data-warning] em {color:#ffb561;font-weight:700}
+.field progress {display:block;max-width:100%;accent-color:var(--mint)}
+.place .field button {pointer-events:auto;font-size:14px;padding:5px 10px;min-height:36px;margin-top:5px;background:#082c32;border-color:#76dfcc}
+@media(max-height:650px),(max-width:740px) {
+  .field {max-width:38vw;font-size:12px;margin:2px 0}
+  .place:has(.field) :is(h2,.field em:not([data-warning] em)),.place:has(.field)>div:first-child{display:none}
+  .field>div:first-child,.field em{font-size:11px}
+  .place .field button{min-height:31px;font-size:12px}
+}

@@ -66,6 +66,8 @@ export class ExoLeapSession {
       return true;
     }
     const p = this.place(log);
+    const entry=p?.terrain.fields?.locate(p.e);
+    if(entry?.site.under(entry.x,entry.z,1.4))return false;
     if (!p || this.leap || p.e.underground || p.terrain.passage(p.e, p.e.underground) || !roomToLeap(p.e, p.e.ship, p.b.radius) || breath?.tied) return false;
     const tree = this.way === undefined && treeAhead(this.limbs, p.e, p.b.radius);
     if (tree) {
@@ -157,7 +159,11 @@ export class ExoLeapSession {
     const p = this.place(log);
     if (!p || p.e.underground) return this.reset();
     const {e, terrain, g, b, world} = p, ticks = Math.max(1, Math.round(seconds * leapTuning.hz)), near = ruinHere(world, e, terrain);
-    const blocked = (from: ExoPoint, to: ExoPoint) => !!e.ship && rangeTo(to, e.ship, b.radius).distance < leapTuning.shipM || !!near && ruinBlocks(near, from, to, b.radius) || !!terrain.passages.length && !!terrain.passage(to, false);
+    const fieldBlocked=(from:ExoPoint,to:ExoPoint)=>{
+      const q=terrain.fields?.locate(to,1);
+      return !!q&&(q.site.blocked(q.site.local(from),q)||!!q.site.under(q.x,q.z,.65));
+    };
+    const blocked = (from: ExoPoint, to: ExoPoint) => fieldBlocked(from,to) || !!e.ship && rangeTo(to, e.ship, b.radius).distance < leapTuning.shipM || !!near && ruinBlocks(near, from, to, b.radius) || !!terrain.passages.length && !!terrain.passage(to, false);
     for (let n = 0; n < ticks && this.leap; n++) {
       if (this.cable) { this.haul(e, terrain, b.radius, blocked); continue; }
       if (this.canopy) { this.crown(e, terrain, b.radius, breath); continue; }

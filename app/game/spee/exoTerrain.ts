@@ -1,56 +1,20 @@
 import {attachTies,surveyNetwork,connected,sideDistance,joinArches,linkDistance,shoulderBlocked,galleryMove,gallerySample,galleryLength,galleryLocal,GALLERY_WIDTH,RAMP,reachOf,volumeDistance,type Gallery} from './gallery';
-import {V,add,mul,sub,norm,dot,cross,unit,clamp,seedOf,type StarNode} from './starCatalog';
-import type {Vec3} from './solar';
+import {V,mul,sub,norm,dot,unit,clamp,seedOf,type StarNode} from './starCatalog';
+import {surfaceFrame,travel,type ExoPoint} from './bodyFrame';
+export {surfaceFrame,surfacePoint,rangeTo,travel,rotateBody,wrap,type ExoPoint} from './bodyFrame';
 import {makeRelief,octave,riverBed,spatialHash} from './exoRelief';
+import {fieldAtlas} from './fieldAtlas';
 import {countryOf} from './exoReserve';
 import {identityOf} from './exoIdentity';
 import {cityField,cityLocal,levelled,roofAt} from './exoCityPlan';
 export {spatialHash};
 
-export type ExoPoint={lat:number;lon:number};
 /** Ground kept free of plants: 16 m around a ruin, less around a halt. */
 export type ExoClearing=ExoPoint&{clear?:number};
 export const clearingKey=(list:readonly ExoClearing[])=>list.map(c=>c.lat+','+c.lon).join('|');
 export type ExoGallery=ExoPoint&Pick<Gallery,'heading'|'sections'|'blocked'|'volume'|'link'|'slide'|'wings'|'ties'>&{system:string;body:string};
 import {digField,type ExoDig} from './digSites';
 export {CUT_RADIUS,type ExoDig} from './digSites';
-const rad=Math.PI/180;
-export const wrap=(v:number)=>Math.atan2(Math.sin(v),Math.cos(v));
-
-/** Body-fixed east, outward normal and north. All distances are metres. */
-export function surfaceFrame(p:ExoPoint){
-  const a=p.lat*rad,b=p.lon*rad;
-  const up=V(Math.cos(a)*Math.sin(b),Math.sin(a),Math.cos(a)*Math.cos(b));
-  const east=V(Math.cos(b),0,-Math.sin(b));
-  return {east,up,north:cross(up,east)};
-}
-export const surfacePoint=(d:Vec3)=>({
-  lat:Math.atan2(d.y,Math.hypot(d.x,d.z))/rad,lon:Math.atan2(d.x,d.z)/rad,
-});
-
-/** Parallel transport avoids switching the pilot's left and right at a pole. */
-export function travel(p:ExoPoint,bearing:number,metres:number,radius:number){
-  const {up,north,east}=surfaceFrame(p),a=metres/radius;
-  const along=add(mul(north,Math.cos(bearing)),east,Math.sin(bearing));
-  const next=surfacePoint(add(mul(up,Math.cos(a)),along,Math.sin(a)));
-  const f=surfaceFrame(next),dir=add(mul(along,Math.cos(a)),up,-Math.sin(a));
-  return {...next,turn:wrap(Math.atan2(dot(dir,f.east),dot(dir,f.north))-bearing)};
-}
-export function rangeTo(origin:ExoPoint,target:ExoPoint,radius:number){
-  const frame=surfaceFrame(origin),v=surfaceFrame(target).up;
-  const d=sub(v,frame.up);
-  return {distance:2*radius*Math.asin(Math.min(1,norm(d)/2)),
-    bearing:Math.atan2(dot(d,frame.east),dot(d,frame.north))};
-}
-
-/** Rotate around the axis and tilt in the same order as the orbital globe (ZXY). */
-export function rotateBody(v:Vec3,b:StarNode,time:number,inverse=false){
-  const t=b.tilt,w=time*2*Math.PI/b.spin;
-  const x=(p:Vec3,a:number)=>V(p.x,p.y*Math.cos(a)-p.z*Math.sin(a),p.y*Math.sin(a)+p.z*Math.cos(a));
-  const y=(p:Vec3,a:number)=>V(p.x*Math.cos(a)+p.z*Math.sin(a),p.y,p.z*Math.cos(a)-p.x*Math.sin(a));
-  return inverse?y(x(v,-t),-w):x(y(v,w),t);
-}
-
 // A tunnel belongs to a geographic entrance, never to the transient render
 // chart. Projection onto that entrance's tangent plane works at both poles.
 export function galleryFrame(site:ExoGallery,radius:number,other?:ExoGallery,draw=false,all?:readonly ExoGallery[]){
@@ -90,7 +54,7 @@ export function galleryFrame(site:ExoGallery,radius:number,other?:ExoGallery,dra
 /** One continuous 3D field sampled on a sphere. No UV seam, polar cap or
  * world-size height map. Digs use short chords to retain centimetre precision. */
 export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:string,
-  galleries:readonly ExoGallery[]=[]){
+  galleries:readonly ExoGallery[]=[],datum?:'unoccupied'){
   const seed=seedOf(body.id),radius=body.radius;
   const rugged=body.biome==='volcano'?1.5:body.biome==='ice'||body.biome==='desert'?.75:1;
   const cut=digField(digs,system,body.id,radius);
@@ -120,12 +84,14 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
   // Water lies smooth: no clod shows through it.
   const calm=(s:number)=>{const d=Math.abs(s);return d>=2?1:d<=.9?.08:.08+.92*(d-.9)/1.1;};
   /** `far` leaves out what is smaller than a cell of the distant mesh. */
-  const country=countryOf(body.id);
+  const country=countryOf(body.id),fields=datum?undefined:fieldAtlas(body);
   const stream=(x:number,y:number,z:number)=>{
     if(country){const p=country.local(x,y,z);if(p.far<country.edge)return country.stream(p.x,p.z);}
+    if(fields?.at(x,y,z))return 9;
     return relief.stream(x,y,z);
   };
   function raw(x:number,y:number,z:number,far=false){
+    if(fields)return fields.blend(x,y,z,natural(x,y,z,far));
     if(!country)return natural(x,y,z,far);
     const p=country.local(x,y,z),w=country.weight(p.far);
     if(!w)return natural(x,y,z,far);
@@ -159,7 +125,7 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
   /** Ground that already belongs to someone: nothing wild settles there. */
   const taken=(p:ExoPoint,margin=0)=>{
     if(country){const v=mul(surfaceFrame(p).up,radius);if(country.local(v.x,v.y,v.z).far<country.edge+margin)return true;}
-    return builtOver(p,margin);
+    return !!fields?.locate(p,margin)||builtOver(p,margin);
   };
   const cityAt=(p:ExoPoint)=>{
     if(!cities.lived)return null;
@@ -186,9 +152,11 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
         return {allowed:move.allowed,underground:move.underground,height:sample(to)+move.floor};
       }
     }
-    return {allowed:true,underground:false,height:footing(to)};
+    const q=fields?.locate(to,1);
+    const allowed=!q||!q.site.blocked(q.site.local(from),q);
+    return {allowed,underground:false,height:footing(to)};
   }
-  return {radius,seed,base,wild:relief.wild,stream,province:relief.province,cut,sample,footing,cities,cityAt,builtOver,taken,country,passages,opening,openAt,passage,step};
+  return {radius,seed,base,wild:relief.wild,stream,province:relief.province,cut,sample,footing,cities,cityAt,builtOver,taken,country,fields,passages,opening,openAt,passage,step};
 }
 export type ExoTerrain=ReturnType<typeof makeTerrain>;
 export function plantSite(x:number,y:number,z:number,radius:number){

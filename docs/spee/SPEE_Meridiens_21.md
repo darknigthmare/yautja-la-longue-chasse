@@ -142,6 +142,29 @@ Les dimensions viennent de l’onglet `Modeles_50` du [classeur de mobilité](..
 
 Sur la chaussée des Racines, rejoins le Hunter Speeder de formation. Lis les consignes, charge le capteur, allume la machine et réussis l’essai de freinage. Prends le bon côté des racines pour atteindre le quai opposé. Remets le capteur, charge le relevé scellé et rapporte-le. V alterne le guidon et la vue arrière. La coque mesure 4,80 × 1,70 × 1,00 m suivant le modèle 6 du classeur de mobilité. Le prêt local et la propriété en campagne sont distincts.
 
+### Carnet de surface et voies des réserves
+
+Le [registre planétaire](../../app/game/systems/planetaryDestinationsV1.ts) couvre 92 destinations dans les 18 systèmes du jeu. Il distingue 40 mondes de reconnaissance, huit territoires de chasse et 44 observations orbitales. Le carnet respecte ces autorisations. Une lune visitable en vol libre conserve cette faculté. Les coordonnées des sites sur les planètes de fiction, la profondeur des voies et les deux aires de pose sont des créations du jeu.
+
+Pour une première sortie, rejoins le système d’Oseris. Découvre les corps avec le balayage, puis choisis **Oseris-II** comme destination locale. Le menu **Y** permet aussi de viser un corps du système courant. Pilote ou déclenche ton saut avec **J**. Arrivé en orbite, ouvre **1 · Carnet de surface**.
+
+1. Choisis la région et la voie. Le tracé turquoise du carnet indique le parcours choisi. Le rectangle orange correspond au danger de la voie basse. Inscris la sortie. Le vaisseau reste à sa position.
+2. Pilote jusqu’aux coordonnées du carnet ou commande le saut local de **7 %**. Sa trajectoire tient compte de la rotation et de l’inclinaison de la planète. Une nouvelle pression sur **J** ou un freinage l’interrompt. À l’arrivée, le survol suit la rotation jusqu’à une poussée du pilote.
+3. Presse **N** pour entrer dans l’atmosphère. Garde le cap ou reprends le contrôle de l’altitude. Sous 40 m, pose-toi avec **E** dans le cercle de 9 m. Presse **E** pour sortir. Une pose hors de ce périmètre laisse le relevé en attente.
+4. Suis la boussole. Reste immobile au camp pendant quatre secondes pour reconnaître l’abri, huit pour installer un kit et deux pour vérifier un camp établi. Le tracé cyan passe par les hauteurs, le tracé ambre traverse le danger périodique. Dans une galerie, franchis le même seuil en entrant puis en sortant.
+5. Avec le masque, relève l’indice puis le repère avec **X**. Pour identifier un contact vivant, tourne-toi vers lui à moins de 3,83 m, sans obstacle. Évite sa trajectoire d’attaque. Ses blessures et les observations se conservent. La reconnaissance ne distribue ni points d’honneur ni trophées de chasse.
+6. Récupère la cache et active la balise de retour avec **E**. Passe le point de retrait, remonte dans la navette avec **E** et rapporte le relevé en orbite avec **N**. La première cache extraite de chaque région donne un kit sur cette planète. Le rapport ouvre la région suivante. Une nouvelle sortie peut partir d’un camp déjà établi.
+
+Une partie garde une seule sortie en cours. Tu peux reprendre ton vol et revenir plus tard. Pour renoncer, ouvre le carnet en orbite et confirme le repli. Un camp installé et les observations subsistent. La cache doit revenir en orbite pour compter. Le registre est indépendant de la sauvegarde de campagne.
+
+#### Origine et contrôles du carnet
+
+Les [régions](../../app/game/systems/planetaryRegionsV2.ts) fournissent les huit champs de chaque profil et les prérequis. Les [rencontres](../../app/game/systems/planetaryFaunaV4.ts) fournissent les effectifs, les états, les dimensions, les identités et les conditions d’observation. Les abscisses et les hauteurs du terrain d’origine sont converties à **60 unités par mètre**. La simulation à 60 Hz utilise les volumes de la scène pour les déplacements et les lignes de vue. Les corps humains utilisent les modèles du projet dans `public/game/models/humains`. Les autres silhouettes s’appuient sur les planches communes de l’écologie V8 et les articulations du jeu.
+
+- `node scripts/spee-chart-sites.mjs --check` recalcule les ancrages de terrain, indépendamment de la visite.
+- `node --test tests/spee-field-survey.test.mjs tests/spee-field-art.test.mjs tests/spee-starflight.test.mjs` contrôle les deux voies, la géométrie, les retours, les sauvegardes et les arcs orbitaux.
+- `SPEE_V34_ALL=1 node --test tests/spee-field-survey.test.mjs tests/spee-field-art.test.mjs` parcourt physiquement les 240 voies avec un journal cumulatif et vérifie les 128 modèles de site. Les parcours pilotent la marche à partir de la boussole. Les dégâts sont comptabilisés séparément dans ce banc d’essai. Le jeu applique les dégâts au chasseur.
+
 ## Contrôles de référence
 
 | Scénario | Critère contrôlé |
@@ -168,6 +191,8 @@ Sur la chaussée des Racines, rejoins le Hunter Speeder de formation. Lis les co
 | Forges et dépôt | Aller-retour à pied au pas de 1/60 s. 39 156 points de l’aire de manœuvre au niveau du sol prévu. Gabarits fermés mesurés sur les quatre modèles. Contrôles de l’interface de 320 à 1 270 px de large. |
 | Convoi | Huit horaires de départ sur le parcours lourd. En jeu, attelage de 150 kg, virages en vue haute, retour sans collision, remise puis reprise de la sauvegarde. Les essais par navigateur placent le pilote au dépôt et rejouent les commandes. |
 | Chargement à distance | Sur la piste d’initiation, le décor et les deux porteurs passent ensemble de 28 702 à 174 triangles au loin. La cour reste prête dans toutes les directions. |
+| Registre | 120 régions, dont 40 couvertes. 152 616 sondages tous les 20 cm au plus. Contrôle de la caméra dans le passage, du seuil, des deux voies et des positions après déplacement de l’origine flottante. |
+| Oseris-II | Dans Chromium, inscription de la voie haute, survol, descente, pose, sortie à pied, sept étapes, retour à bord, rapport en orbite et ouverture de la deuxième région. |
 | Mur des trophées | Essai en soute avec 76 prises. Le passage de quatre à six alcôves coûte 120 marques. Après rechargement, les 72 supports et le porteur attribué restent disponibles. |
 
 Les compteurs de [progression](../progression.json) portent sur des écarts définis à l’avance. La couverture exhaustive des variantes, arènes et cages reste à contrôler. Les mesures de rendu logiciel servent à repérer des défauts. Une fréquence d’images sur machine de jeu exige une mesure sur ce matériel.

@@ -143,6 +143,10 @@ export class ExoHuntSession {
   /** Last animal read in the axis, refreshed with the interface. */
   sight?: ExoSight;
   private veil = false;
+  breakVeil(){
+    if(this.veil||this.hunt.cloaked)this.say('Le terrain rompt le voile','warn');
+    this.veil=false;this.hunt.cloaked=false;
+  }
   /** Postures and the mask. */
   readonly presence = new PresenceSession();
   /** Set by the expedition: the veil of this hunter holds in water. */
@@ -566,5 +570,5 @@ export class ExoHuntSession {
   }
 }
 /** What the scene consumes once per drawn frame. */
-export type HuntScene = {racetrack?:import('./mountedRace').TimeTrial;companion?:import('./BaySession').BayPose; party?: PartnerPose[]; reserve?: ReserveScene | null; arena?: ArenaScene | null; /** A battle of the clan war, and whose banners stand there. */ clash?: WarScene | null; home?: HomeScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
+export type HuntScene = {field?:ReturnType<typeof import('./fieldSurvey').surveyStatus>;racetrack?:import('./mountedRace').TimeTrial;companion?:import('./BaySession').BayPose; party?: PartnerPose[]; reserve?: ReserveScene | null; arena?: ArenaScene | null; /** A battle of the clan war, and whose banners stand there. */ clash?: WarScene | null; home?: HomeScene | null; wrath?: WrathScene | null; /** The lid of the wrist computer is up. */ wrist?: boolean; mounts?: MountScene; hounds?: HoundScene; banned?: BannedScene | null; wild?: WildScene; leap?: LeapScene | null; /** The tree the leap key would climb. */ tree?: Limb; leapt?: readonly LeapCue[]; session: ExoHuntSession; events: ExoHuntEvent[]; ruins?: RuinScene; veins?: Vein[]; camp?: CampScene; mission?: MissionScene | null; event?: EventScene | null};
 export type HuntReadout = ReturnType<ExoHuntSession['readout']>;

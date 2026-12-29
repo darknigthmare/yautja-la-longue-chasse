@@ -1,0 +1,782 @@
+{
+  "version": 1,
+  "sources": {
+    "../systems/planetaryDestinationsV1.ts": "80a9a78e63a0755a98b90ee3fddbcbffa546a326d47fd7f3d801fd081a232e9f",
+    "../systems/planetaryRegionsV2.ts": "0ee397069b839a434e2a815474946a8ed5a91dfd8c95395c22105c63043e1a6c",
+    "../systems/planetaryExpeditionV2.ts": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+    "../systems/worldBlueprints.ts": "85908c5e64d5633e67600ed8956739a422f32dd49aaec37046e8a2403f60d949",
+    "../data.ts": "b9a1f74bb0824a92f73e2d73ba10f91c0efb3d17c3932542642abb99fa1e7846",
+    "exoRelief.ts": "e95bd743e433d91505297284c111cd562f880f9e666e05c3f58bbcfc3c6fe8de",
+    "data/exoIdentity.json": "4ce9c97bb31b8ae8c686f7160c1b0ba84849320a62a55da932fd0b69d7e69a95"
+  },
+  "plots": {
+    "jungle-vey": {
+      "lat": -10.8498149,
+      "lon": -40.3906898,
+      "heading": -2.47596808,
+      "level": 29.7
+    },
+    "planet-oseris-ii-region-1": {
+      "lat": 7.23273,
+      "lon": 57.1257295,
+      "heading": 2.40753155,
+      "level": -81.89
+    },
+    "planet-oseris-ii-region-2": {
+      "lat": -12.3661607,
+      "lon": 104.9658589,
+      "heading": 1.26103179,
+      "level": -12.03
+    },
+    "planet-oseris-ii-region-3": {
+      "lat": -13.0812961,
+      "lon": 133.6494425,
+      "heading": -3.01833518,
+      "level": -144.04
+    },
+    "planet-oseris-vi-region-1": {
+      "lat": -14.6769963,
+      "lon": -58.1958697,
+      "heading": -2.28960584,
+      "level": -118.98
+    },
+    "planet-oseris-vi-region-2": {
+      "lat": 5.8503565,
+      "lon": -176.4950208,
+      "heading": -1.26991468,
+      "level": 33.67
+    },
+    "planet-oseris-vi-region-3": {
+      "lat": -21.3782867,
+      "lon": 75.4196718,
+      "heading": -0.95513222,
+      "level": 89.53
+    },
+    "ice-cryostalker": {
+      "lat": 79.7568132,
+      "lon": 25.1092624,
+      "heading": 2.72175508,
+      "level": 2.62
+    },
+    "planet-nivalis-c-region-1": {
+      "lat": 73.3762694,
+      "lon": 20.8389508,
+      "heading": -1.79381709,
+      "level": 46.52
+    },
+    "planet-nivalis-c-region-2": {
+      "lat": 73.0897642,
+      "lon": -2.726013,
+      "heading": -1.09004677,
+      "level": 70.45
+    },
+    "planet-nivalis-c-region-3": {
+      "lat": 57.9795655,
+      "lon": 75.870733,
+      "heading": 0.81077672,
+      "level": -71.96
+    },
+    "planet-nivalis-r-region-1": {
+      "lat": 70.3282131,
+      "lon": -56.7707852,
+      "heading": -1.01641641,
+      "level": -51.75
+    },
+    "planet-nivalis-r-region-2": {
+      "lat": 69.8786191,
+      "lon": -167.6301974,
+      "heading": -2.61057411,
+      "level": -234.17
+    },
+    "planet-nivalis-r-region-3": {
+      "lat": -59.6030714,
+      "lon": 19.8656947,
+      "heading": -3.10004539,
+      "level": -86.51
+    },
+    "volcano-bad-blood": {
+      "lat": 61.3142018,
+      "lon": -15.0294493,
+      "heading": 0.32101254,
+      "level": -193.24
+    },
+    "planet-ferrum-6-region-1": {
+      "lat": -30.1634178,
+      "lon": -26.4830921,
+      "heading": -0.71232203,
+      "level": -199.98
+    },
+    "planet-ferrum-6-region-2": {
+      "lat": 20.3400131,
+      "lon": -129.1648073,
+      "heading": 0.45725868,
+      "level": 10.47
+    },
+    "planet-ferrum-6-region-3": {
+      "lat": 26.3307302,
+      "lon": 28.7527248,
+      "heading": 0.73933475,
+      "level": 21.81
+    },
+    "planet-cinder-ashen-region-1": {
+      "lat": -26.6790385,
+      "lon": 8.5898174,
+      "heading": -0.74225045,
+      "level": -427.17
+    },
+    "planet-cinder-ashen-region-2": {
+      "lat": -40.1253085,
+      "lon": 158.3018195,
+      "heading": -1.43715743,
+      "level": -143.5
+    },
+    "planet-cinder-ashen-region-3": {
+      "lat": 36.5306951,
+      "lon": 92.241649,
+      "heading": -1.13356649,
+      "level": -75.07
+    },
+    "swamp-hydra": {
+      "lat": 28.9749187,
+      "lon": 0.3903676,
+      "heading": 1.70850397,
+      "level": -19.22
+    },
+    "planet-naraka-theta-region-1": {
+      "lat": 25.811025,
+      "lon": 47.9414376,
+      "heading": 1.61555312,
+      "level": -83.99
+    },
+    "planet-naraka-theta-region-2": {
+      "lat": -16.2200526,
+      "lon": 111.3508146,
+      "heading": 0.95924353,
+      "level": -86.18
+    },
+    "planet-naraka-theta-region-3": {
+      "lat": 36.4100407,
+      "lon": 170.9481267,
+      "heading": 2.84695236,
+      "level": -87.61
+    },
+    "planet-naraka-rho-region-1": {
+      "lat": 60.9292453,
+      "lon": -164.268484,
+      "heading": -2.60257355,
+      "level": 99.67
+    },
+    "planet-naraka-rho-region-2": {
+      "lat": -24.0488386,
+      "lon": 69.0262063,
+      "heading": -3.09188753,
+      "level": -9.11
+    },
+    "planet-naraka-rho-region-3": {
+      "lat": 55.4534968,
+      "lon": 136.8074283,
+      "heading": 0.73255909,
+      "level": -18.19
+    },
+    "desert-sandmaw": {
+      "lat": 23.9564639,
+      "lon": 168.780077,
+      "heading": -0.18284876,
+      "level": 29.14
+    },
+    "planet-serekh-prime-region-1": {
+      "lat": -25.1907885,
+      "lon": 157.5477097,
+      "heading": 2.82826121,
+      "level": 138.88
+    },
+    "planet-serekh-prime-region-2": {
+      "lat": -17.8762775,
+      "lon": 58.0901476,
+      "heading": 2.32412354,
+      "level": 57.91
+    },
+    "planet-serekh-prime-region-3": {
+      "lat": 36.0871376,
+      "lon": 168.5271042,
+      "heading": 0.46340795,
+      "level": 96.79
+    },
+    "planet-serekh-kyre-region-1": {
+      "lat": 29.7274458,
+      "lon": -173.9474957,
+      "heading": -2.94095755,
+      "level": 107.41
+    },
+    "planet-serekh-kyre-region-2": {
+      "lat": 24.0863457,
+      "lon": 110.0328238,
+      "heading": 1.34136722,
+      "level": -35.57
+    },
+    "planet-serekh-kyre-region-3": {
+      "lat": 15.4933841,
+      "lon": -6.5867604,
+      "heading": -2.00596425,
+      "level": -122.23
+    },
+    "ocean-leviathan": {
+      "lat": 49.532655,
+      "lon": -153.942755,
+      "heading": -1.61467659,
+      "level": -11.84
+    },
+    "planet-thalassa-8-region-1": {
+      "lat": 60.2494994,
+      "lon": 45.5434984,
+      "heading": -1.3442447,
+      "level": -108.92
+    },
+    "planet-thalassa-8-region-2": {
+      "lat": 17.2070432,
+      "lon": 35.575022,
+      "heading": 0.46268822,
+      "level": 80.22
+    },
+    "planet-thalassa-8-region-3": {
+      "lat": -34.3972219,
+      "lon": -49.7984739,
+      "heading": 1.75921173,
+      "level": -17.06
+    },
+    "planet-pelagos-n-region-1": {
+      "lat": -27.8624478,
+      "lon": 148.5942485,
+      "heading": -0.60161797,
+      "level": -113.5
+    },
+    "planet-pelagos-n-region-2": {
+      "lat": 48.4230644,
+      "lon": 86.5124671,
+      "heading": 2.07752671,
+      "level": -42.72
+    },
+    "planet-pelagos-n-region-3": {
+      "lat": -3.3248677,
+      "lon": -70.4005832,
+      "heading": -2.33287968,
+      "level": 84.62
+    },
+    "fungal-hivemind": {
+      "lat": -17.8636489,
+      "lon": -150.8958981,
+      "heading": 1.72800073,
+      "level": 212.68
+    },
+    "planet-mycora-nox-region-1": {
+      "lat": 46.8325691,
+      "lon": 166.5599533,
+      "heading": -0.77739157,
+      "level": -35.67
+    },
+    "planet-mycora-nox-region-2": {
+      "lat": -57.5235524,
+      "lon": 86.6591918,
+      "heading": 0.50024827,
+      "level": -147.41
+    },
+    "planet-mycora-nox-region-3": {
+      "lat": 60.7269019,
+      "lon": -147.9576336,
+      "heading": 0.72104623,
+      "level": -83.17
+    },
+    "planet-mycora-delta-region-1": {
+      "lat": -16.7658232,
+      "lon": -90.2736404,
+      "heading": -3.1127047,
+      "level": 37.09
+    },
+    "planet-mycora-delta-region-2": {
+      "lat": -28.6578313,
+      "lon": 123.9878154,
+      "heading": -0.67487818,
+      "level": -208.63
+    },
+    "planet-mycora-delta-region-3": {
+      "lat": 49.9424707,
+      "lon": -111.9121878,
+      "heading": 0.22253765,
+      "level": 119.65
+    },
+    "ruins-ancient-guardian": {
+      "lat": 56.3911193,
+      "lon": -147.8436492,
+      "heading": -1.33871035,
+      "level": 79.35
+    },
+    "planet-acheron-tau-region-1": {
+      "lat": 2.5577524,
+      "lon": 24.2886728,
+      "heading": -2.76370141,
+      "level": -68.83
+    },
+    "planet-acheron-tau-region-2": {
+      "lat": -36.4545684,
+      "lon": -19.7679741,
+      "heading": 1.75956402,
+      "level": -145.1
+    },
+    "planet-acheron-tau-region-3": {
+      "lat": -40.1452165,
+      "lon": -102.8606009,
+      "heading": -0.30403369,
+      "level": 121.39
+    },
+    "planet-acheron-eta-region-1": {
+      "lat": 44.4590519,
+      "lon": -61.1003051,
+      "heading": 0.50756686,
+      "level": -49.3
+    },
+    "planet-acheron-eta-region-2": {
+      "lat": 55.7665176,
+      "lon": 159.3745249,
+      "heading": -1.9885716,
+      "level": 165.59
+    },
+    "planet-acheron-eta-region-3": {
+      "lat": -43.9222609,
+      "lon": 13.7050392,
+      "heading": 1.45614151,
+      "level": -71.77
+    },
+    "planet-kaail-prime-region-1": {
+      "lat": 20.0769321,
+      "lon": -14.8231895,
+      "heading": 1.71051718,
+      "level": 59.4
+    },
+    "planet-kaail-prime-region-2": {
+      "lat": 19.7262684,
+      "lon": -94.9424925,
+      "heading": 2.83644347,
+      "level": 103.4
+    },
+    "planet-kaail-prime-region-3": {
+      "lat": -6.6338302,
+      "lon": 67.8942218,
+      "heading": 1.31367155,
+      "level": -118.11
+    },
+    "planet-kaail-rook-region-1": {
+      "lat": -54.9515532,
+      "lon": 123.2297406,
+      "heading": 1.625415,
+      "level": 50.44
+    },
+    "planet-kaail-rook-region-2": {
+      "lat": -52.639846,
+      "lon": -166.2126682,
+      "heading": -0.2475388,
+      "level": -4.08
+    },
+    "planet-kaail-rook-region-3": {
+      "lat": -61.9335334,
+      "lon": -14.0028765,
+      "heading": 1.16856107,
+      "level": 219.61
+    },
+    "planet-kaail-mora-region-1": {
+      "lat": -14.3326704,
+      "lon": -11.0376583,
+      "heading": 2.48255485,
+      "level": 70.57
+    },
+    "planet-kaail-mora-region-2": {
+      "lat": 5.5576626,
+      "lon": 43.0855301,
+      "heading": -2.11343638,
+      "level": 4.52
+    },
+    "planet-kaail-mora-region-3": {
+      "lat": -18.2834549,
+      "lon": 67.9371208,
+      "heading": 1.11486411,
+      "level": 133.49
+    },
+    "planet-vardos-iii-region-1": {
+      "lat": 53.5240525,
+      "lon": 19.4168958,
+      "heading": -1.39545264,
+      "level": 95.59
+    },
+    "planet-vardos-iii-region-2": {
+      "lat": 10.3800337,
+      "lon": 118.7990307,
+      "heading": 1.79840168,
+      "level": -294.34
+    },
+    "planet-vardos-iii-region-3": {
+      "lat": -54.9675877,
+      "lon": -25.8112427,
+      "heading": 0.9879343,
+      "level": -63.27
+    },
+    "planet-carcer-7-region-1": {
+      "lat": 30.7200858,
+      "lon": 92.5190642,
+      "heading": -1.79793034,
+      "level": 11.92
+    },
+    "planet-carcer-7-region-2": {
+      "lat": 37.3074986,
+      "lon": -133.0124234,
+      "heading": 2.62127274,
+      "level": 65.47
+    },
+    "planet-carcer-7-region-3": {
+      "lat": 14.4619213,
+      "lon": -120.2645933,
+      "heading": -2.45343988,
+      "level": 195.82
+    },
+    "planet-vardos-vii-region-1": {
+      "lat": 3.8707169,
+      "lon": 138.4383581,
+      "heading": 1.84926637,
+      "level": -105.91
+    },
+    "planet-vardos-vii-region-2": {
+      "lat": 4.8274348,
+      "lon": 88.3692686,
+      "heading": 2.48753247,
+      "level": 4.77
+    },
+    "planet-vardos-vii-region-3": {
+      "lat": 17.0808445,
+      "lon": 124.9042159,
+      "heading": -0.22083268,
+      "level": 70.49
+    },
+    "planet-umbra-terminus-region-1": {
+      "lat": 18.5328063,
+      "lon": 116.1919953,
+      "heading": -1.06790938,
+      "level": -31.98
+    },
+    "planet-umbra-terminus-region-2": {
+      "lat": -61.4386727,
+      "lon": 111.1504891,
+      "heading": 0.78993903,
+      "level": -27.53
+    },
+    "planet-umbra-terminus-region-3": {
+      "lat": -36.3135315,
+      "lon": -165.1285427,
+      "heading": 0.17745081,
+      "level": 140.01
+    },
+    "planet-noctis-4-region-1": {
+      "lat": -78.5394308,
+      "lon": 99.1518072,
+      "heading": 1.79752482,
+      "level": -50.46
+    },
+    "planet-noctis-4-region-2": {
+      "lat": 72.7720107,
+      "lon": 76.2623014,
+      "heading": -1.29253313,
+      "level": -29.71
+    },
+    "planet-noctis-4-region-3": {
+      "lat": 59.8563115,
+      "lon": -170.4584936,
+      "heading": -2.18282703,
+      "level": 143.2
+    },
+    "planet-umbra-vesper-region-1": {
+      "lat": -50.8094564,
+      "lon": 73.2425087,
+      "heading": -1.92086481,
+      "level": -160.22
+    },
+    "planet-umbra-vesper-region-2": {
+      "lat": -48.0476589,
+      "lon": 94.2704023,
+      "heading": -1.91494065,
+      "level": 144.65
+    },
+    "planet-umbra-vesper-region-3": {
+      "lat": 31.4143431,
+      "lon": -72.8039031,
+      "heading": -0.34057315,
+      "level": 241.64
+    },
+    "planet-aeris-region-1": {
+      "lat": 19.8124688,
+      "lon": -63.5301401,
+      "heading": -0.29789184,
+      "level": 123.26
+    },
+    "planet-aeris-region-2": {
+      "lat": 25.3722837,
+      "lon": 167.1843661,
+      "heading": 1.0877215,
+      "level": 66.13
+    },
+    "planet-aeris-region-3": {
+      "lat": 23.3497369,
+      "lon": 134.9637181,
+      "heading": -0.15950209,
+      "level": -213.36
+    },
+    "planet-fulmen-region-1": {
+      "lat": 53.6588441,
+      "lon": 167.0364855,
+      "heading": -2.28935324,
+      "level": -332.94
+    },
+    "planet-fulmen-region-2": {
+      "lat": 44.3900027,
+      "lon": 16.5440388,
+      "heading": -2.90332311,
+      "level": -162.88
+    },
+    "planet-fulmen-region-3": {
+      "lat": 32.268457,
+      "lon": -30.8400513,
+      "heading": 1.93044235,
+      "level": -355.52
+    },
+    "planet-tempest-ravel-region-1": {
+      "lat": -7.8854171,
+      "lon": -10.2200255,
+      "heading": -1.38495488,
+      "level": -182.63
+    },
+    "planet-tempest-ravel-region-2": {
+      "lat": 52.6040761,
+      "lon": 34.2238686,
+      "heading": -3.03368907,
+      "level": 54.95
+    },
+    "planet-tempest-ravel-region-3": {
+      "lat": -58.2025814,
+      "lon": 50.7147207,
+      "heading": -2.75586154,
+      "level": 17.2
+    },
+    "planet-eryndor-v-region-1": {
+      "lat": -0.2622435,
+      "lon": 14.0271865,
+      "heading": 1.58788261,
+      "level": -38.99
+    },
+    "planet-eryndor-v-region-2": {
+      "lat": 14.0766978,
+      "lon": 117.1845174,
+      "heading": 2.40715889,
+      "level": 0.9
+    },
+    "planet-eryndor-v-region-3": {
+      "lat": 14.1442597,
+      "lon": -172.8496644,
+      "heading": -2.98796992,
+      "level": -83.51
+    },
+    "planet-eryndor-ii-region-1": {
+      "lat": 47.5176085,
+      "lon": 170.7813505,
+      "heading": -1.17744708,
+      "level": 20.26
+    },
+    "planet-eryndor-ii-region-2": {
+      "lat": 9.5582451,
+      "lon": 168.8236438,
+      "heading": 2.58050773,
+      "level": 96.88
+    },
+    "planet-eryndor-ii-region-3": {
+      "lat": 39.25727,
+      "lon": -82.7371037,
+      "heading": -2.36619443,
+      "level": 400.27
+    },
+    "planet-sequoia-ix-region-1": {
+      "lat": -17.2636143,
+      "lon": -118.4073862,
+      "heading": -3.09425832,
+      "level": 87.55
+    },
+    "planet-sequoia-ix-region-2": {
+      "lat": 12.7953868,
+      "lon": 118.3900265,
+      "heading": 3.02029909,
+      "level": 87.66
+    },
+    "planet-sequoia-ix-region-3": {
+      "lat": 15.0626461,
+      "lon": -152.6700359,
+      "heading": 2.06112067,
+      "level": 241.27
+    },
+    "planet-sequoia-vi-region-1": {
+      "lat": 13.747876,
+      "lon": -112.2696451,
+      "heading": 3.03113294,
+      "level": 33.76
+    },
+    "planet-sequoia-vi-region-2": {
+      "lat": 6.7830087,
+      "lon": -43.902694,
+      "heading": -1.58654989,
+      "level": -135.17
+    },
+    "planet-sequoia-vi-region-3": {
+      "lat": 14.2147373,
+      "lon": -110.2686349,
+      "heading": -0.46599488,
+      "level": -114.18
+    },
+    "planet-khar-sul-region-1": {
+      "lat": -17.9960718,
+      "lon": -73.5432764,
+      "heading": -1.13699478,
+      "level": -20.91
+    },
+    "planet-khar-sul-region-2": {
+      "lat": -29.9417633,
+      "lon": 105.0644723,
+      "heading": 2.19620749,
+      "level": 27.45
+    },
+    "planet-khar-sul-region-3": {
+      "lat": -58.6228036,
+      "lon": 49.7314983,
+      "heading": -0.61371854,
+      "level": -64.74
+    },
+    "planet-khar-sul-vesh-region-1": {
+      "lat": 14.0769663,
+      "lon": 87.5843919,
+      "heading": -2.57987421,
+      "level": 9.75
+    },
+    "planet-khar-sul-vesh-region-2": {
+      "lat": -21.7869033,
+      "lon": 145.6638611,
+      "heading": 2.10944077,
+      "level": 167.16
+    },
+    "planet-khar-sul-vesh-region-3": {
+      "lat": -29.4867969,
+      "lon": 160.5204378,
+      "heading": -1.58002928,
+      "level": -47.7
+    },
+    "planet-aruun-prime-region-1": {
+      "lat": 9.0861578,
+      "lon": -163.287525,
+      "heading": -1.14887619,
+      "level": 11.08
+    },
+    "planet-aruun-prime-region-2": {
+      "lat": -24.3079663,
+      "lon": -43.4533823,
+      "heading": 0.65032913,
+      "level": 137.42
+    },
+    "planet-aruun-prime-region-3": {
+      "lat": 27.9427283,
+      "lon": -94.9085229,
+      "heading": 0.10916942,
+      "level": -66.41
+    },
+    "planet-aruun-sere-region-1": {
+      "lat": -26.0695489,
+      "lon": 42.549223,
+      "heading": 1.39345345,
+      "level": -131.1
+    },
+    "planet-aruun-sere-region-2": {
+      "lat": -17.5645348,
+      "lon": 153.8759231,
+      "heading": -0.63218763,
+      "level": -27.43
+    },
+    "planet-aruun-sere-region-3": {
+      "lat": 26.7348631,
+      "lon": -106.2090087,
+      "heading": -1.70905428,
+      "level": 27.14
+    },
+    "planet-velsith-iv-region-1": {
+      "lat": 14.6955644,
+      "lon": -161.72617,
+      "heading": 2.56317932,
+      "level": 166.16
+    },
+    "planet-velsith-iv-region-2": {
+      "lat": -47.3661818,
+      "lon": -118.9906943,
+      "heading": 2.43882442,
+      "level": -101.72
+    },
+    "planet-velsith-iv-region-3": {
+      "lat": -51.5528834,
+      "lon": 27.6273048,
+      "heading": -3.03677671,
+      "level": 384.16
+    },
+    "planet-velsith-rim-region-1": {
+      "lat": 46.9683341,
+      "lon": 110.3072563,
+      "heading": 1.93176637,
+      "level": -161.74
+    },
+    "planet-velsith-rim-region-2": {
+      "lat": -15.3322066,
+      "lon": -159.6941444,
+      "heading": 0.16617321,
+      "level": -322.74
+    },
+    "planet-velsith-rim-region-3": {
+      "lat": 50.0142535,
+      "lon": 40.2846243,
+      "heading": -1.79425571,
+      "level": 144.88
+    },
+    "planet-thren-ii-region-1": {
+      "lat": 19.970734,
+      "lon": 8.4713597,
+      "heading": -2.38453383,
+      "level": 94.01
+    },
+    "planet-thren-ii-region-2": {
+      "lat": -9.5213246,
+      "lon": 26.415038,
+      "heading": -1.37277659,
+      "level": -74.21
+    },
+    "planet-thren-ii-region-3": {
+      "lat": 8.8770537,
+      "lon": -64.0092105,
+      "heading": 0.37195786,
+      "level": 100.07
+    },
+    "planet-thren-vaal-region-1": {
+      "lat": -5.8730608,
+      "lon": 175.4148737,
+      "heading": 2.6357046,
+      "level": -172.54
+    },
+    "planet-thren-vaal-region-2": {
+      "lat": 48.3355632,
+      "lon": -70.7648113,
+      "heading": -2.16662618,
+      "level": 276.58
+    },
+    "planet-thren-vaal-region-3": {
+      "lat": 50.9797471,
+      "lon": 104.4685968,
+      "heading": 0.36448988,
+      "level": -334.64
+    }
+  }
+}

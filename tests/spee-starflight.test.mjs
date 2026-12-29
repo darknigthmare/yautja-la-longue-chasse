@@ -7,6 +7,8 @@ const {outputFiles}=await build({
   stdin:{resolveDir:fileURLToPath(new URL('../',import.meta.url)),contents:`
     export * from './app/game/spee/starflight';
     export * from './app/game/spee/starCatalog';
+    export * from './app/game/spee/bodyFrame';
+    export {arcFrame,arcPosition,ARC_COST} from './app/game/spee/orbitalArc';
     export {GALAXY_SYSTEM_REGISTRY} from './app/game/galaxyRegistry';
     export {newVoyage} from './app/game/spee/voyage';
     export {START_JD} from './app/game/spee/physics';
@@ -14,7 +16,7 @@ const {outputFiles}=await build({
 });
 const {STAR_SYSTEMS,starSystem,GALAXY_SYSTEM_REGISTRY,stellarPositions,START_JD,newVoyage,
   starInfo,starTarget,starCommand,starLook,newStarflight,stepStarflight,validStarFlight,
-  V,norm,add,mul,sub}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
+  arcFrame,arcPosition,ARC_COST,zenithJump,rotateBody,surfacePoint,rangeTo,V,norm,unit,dot,add,mul,sub}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
 const idle={forward:0,right:0,lift:0,pitch:0,yaw:0,roll:0,sprint:false};
 const home=skiff=>newVoyage({lat:43.72,lon:7.42,heading:1.55,altitude:408000,east:28,north:0,up:0,pitch:.1},START_JD,skiff);
 const clone=f=>JSON.parse(JSON.stringify(f));
@@ -217,4 +219,76 @@ test('hand-flown capture switches the moving frame without requiring a second ju
   assert.ok(starInfo(f).canDock);
   assert.ok(starCommand(f,'dock'));
   assert.ok(validStarFlight(clone(f)));
+});
+
+function over(system,id,skiff){
+  const f=enter(system.id,skiff);
+  if(id===f.target)return f;
+  assert.ok(starTarget(f,id)&&starCommand(f,'jump'));
+  stepStarflight(f,idle,f.leg.duration);
+  return f;
+}
+test('Survol · 48 planètes, deux coques, arrivée au zénith en tenant compte de la rotation et de l’inclinaison',()=>{
+  let count=0;
+  for(const s of STAR_SYSTEMS)for(const b of s.bodies)if(b.kind==='planet'){
+    const p={lat:Math.sin(count*1.72)*85.9,lon:count%2?179.9999:-174};
+    for(const skiff of [true,false]){
+      const f=over(s,b.id,skiff),before=f.charge;
+      assert.ok(zenithJump(f,p,-1.89),b.id);
+      near(f.charge,before-ARC_COST);const dt=f.leg.duration/18;
+      for(let i=0;i<18;i++){
+        stepStarflight(f,idle,dt);
+        assert.ok(validStarFlight(clone(f)),b.id+' '+i);
+        near(norm(f.position),f.hold);
+      }
+      assert.equal(f.mode,'coast');assert.ok(f.synchronous);
+      const fix=()=>surfacePoint(rotateBody(unit(f.position),b,f.time,true));
+      near(rangeTo(fix(),p,b.radius).distance,0);
+      stepStarflight(f,{...idle,yaw:.53},8);
+      near(rangeTo(fix(),p,b.radius).distance,0);
+      assert.ok(validStarFlight(clone(f)));
+      stepStarflight(f,{...idle,right:1},.2);assert.ok(!f.synchronous);
+      assert.ok(validStarFlight(clone(f)));
+    }
+    count++;
+  }
+  assert.equal(count,48);
+});
+test('Survol · antipode, point fixe et changement de rayon, cap tangent conservé',()=>{
+  const arc=V(0,0,-1);
+  for(const to of [V(0,12,0),V(0,-12,0),V(0,-12,.00000001)]){
+    const a={from:V(0,7,0),to,arc};
+    for(let i=0;i<=200;i++){
+      const p=arcPosition(a,i/200),{forward,up,right}=arcFrame(a,i/200);
+      assert.ok(norm(p)>6.99999&&norm(p)<12.00001);
+      near(norm(forward),1,1e-8);near(norm(up),1,1e-8);near(norm(right),1,1e-8);
+      near(dot(forward,up),0,1e-8);
+    }
+    assert.deepEqual(arcPosition(a,1),to);
+    assert.ok(dot(arcFrame(a,1).up,arc)>.99);
+  }
+});
+test('Survol · poussée transversale, reprise, refus des archives incohérentes et frein en cours de saut',()=>{
+  const s=starSystem('system-nivalis'),f=over(s,'planet-nivalis-k',true),p={lat:23,lon:179.1};
+  const low={...f,charge:ARC_COST-1};
+  assert.ok(!zenithJump(low,p,0)&&!low.leg);
+  assert.ok(!zenithJump(f,{...p,lon:189},0)&&!zenithJump(f,p,Infinity));
+  assert.ok(!zenithJump(enter(),p,0));
+  assert.ok(zenithJump(f,p,1));
+  stepStarflight(f,{...idle,roll:.3,yaw:-.3,pitch:.27,right:1},2);
+  assert.ok(norm(f.leg.offset)>103);
+  const resumed=clone(f);assert.ok(validStarFlight(resumed));
+  for(const bad of [{to:V()},{arc:V()},{duration:3.1},{offset:V(3000)},{cost:8}]){
+    assert.ok(!validStarFlight({...f,leg:{...f.leg,...bad}}));
+  }
+  const pos=clone(f.position);
+  assert.ok(starCommand(f,'brake'));assert.equal(f.leg,null);assert.deepEqual(f.position,pos);
+  assert.ok(validStarFlight(clone(f)));
+  const intended=clone(resumed.leg.to);
+  stepStarflight(resumed,idle,resumed.leg.duration-resumed.leg.elapsed);
+  assert.ok(resumed.synchronous&&norm(sub(resumed.position,intended))>103);
+  assert.ok(validStarFlight(clone(resumed)));
+  assert.ok(!validStarFlight({...resumed,synchronous:false}));
+  assert.ok(!validStarFlight({...resumed,velocity:V(1)}));
+  assert.ok(starTarget(resumed,s.entry)&&!resumed.synchronous);
 });

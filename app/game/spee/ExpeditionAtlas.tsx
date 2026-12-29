@@ -3,6 +3,8 @@ import {MissionLine} from './MissionHud';
 import {useState,type ReactNode} from 'react';
 import {earthSites,earthContracts,earthThreads,levels,fieldReading} from './earthRegister';
 import {FrontierRoutes} from './FrontierRoutes';
+import {FieldDesk,PlateLine} from './FieldDesk';
+import {planetaryDestinationV1} from '../systems/planetaryDestinationsV1';
 import {FieldOrders,FieldWarnings} from './FieldOrders';
 import {RESERVE_ID} from './exoReserve';
 import {HOME_ID} from './exoHome';
@@ -45,14 +47,14 @@ export function ExpeditionAtlas({game,f}:Props){
     <div className={css.panel}>
       <div className={css.top}>
         <div><small>SPEE　/　{f.directory==='earth'?'T-AN-30':'Navigation'}</small>
-          <h2>{f.directory==='earth'?'Registre des Anciens':'Routes interstellaires'}</h2></div>
+          <h2>{f.directory==='earth'?'Registre des Anciens':f.directory==='sites'?'Carnet de surface':'Routes interstellaires'}</h2></div>
         <div>
           {f.directory==='galaxy'&&!f.s.space?.body&&!f.s.space?.voyage&&
             <button data-spee-action="orbital-register" onClick={()=>game.directoryMode('earth')}>Registre Terre</button>}
           <button autoFocus onClick={()=>game.directoryMode(null)}><kbd>Échap</kbd>Retour</button>
         </div>
       </div>
-      {f.directory==='earth'?<EarthBook game={game} f={f}/>:<Routes game={game} f={f}/>}
+      {f.directory==='earth'?<EarthBook game={game} f={f}/>:f.directory==='sites'?<FieldDesk game={game} f={f}/>:<Routes game={game} f={f}/>}
     </div>
   </section>;
 }
@@ -175,6 +177,7 @@ function Routes({game,f}:Props){
       {system.bodies.map(b=><div key={b.id} className={css.row}>
         <small>{kinds[b.kind]}{b.id===entry.id?' · Arrivée':''}{seen[b.id]?' · '+age(f.jd,seen[b.id]):''}</small>
         <b>{called(b)}</b>{seen[b.id]&&<p>{b.summary}</p>}
+        <PlateLine game={game} f={f} body={b}/>
       </div>)}
     </div>
   </div>;
@@ -223,6 +226,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
     </div>
     <div className={base.prompt+' '+css.centre}>
       {flight.warning&&!(beacon&&flight.warning.startsWith('SOS reçu'))&&<strong role="status">{flight.warning}</strong>}
+      {log.free&&starLanding(flight)&&flight.mode!=='boost'&&planetaryDestinationV1(target.id)&&<button data-star-action="sites" onClick={()=>game.directoryMode('sites')}><kbd>1</kbd>Carnet de surface</button>}
       {starLanding(flight)&&<button data-star-action="land" onClick={()=>game.exo('land')}><kbd>N</kbd>Descendre sur {calledAs({...target,known:identified(log,target.id)})}</button>}
       {!flight.leg&&station&&!berthed&&(info.canDock?action('dock','E','Amarrer'):range<8000&&<small>Approche du quai · Face au sas, sous {units(35)}/s</small>)}
       {berthed&&<>

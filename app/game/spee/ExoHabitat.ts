@@ -180,6 +180,7 @@ export class ExoHabitat{
       const {x,y,z}=position;
       if(seed>=.038&&(seed<.2||seed*53.7%1<density)&&Math.abs(terrain.stream(x,y,z))>1.3&&!terrain.cut(x,y,z)&&!terrain.opening?.(x,y,z)&&this.plants.length<1600){
         // In a city, only the gardens are planted.
+        if(terrain.fields?.at(x,y,z,4))continue;
         const town=terrain.cities.at(x,y,z);
         if(town){const q=cityLocal(town,position);if(Math.hypot(q.x,q.z)<town.radius+3&&!town.lots.some(l=>l.kind==='jardin'&&Math.max(Math.abs(q.x-l.x),Math.abs(q.z-l.z))<14))continue;}
         // The works and the trodden ground of a reserve stay clear.

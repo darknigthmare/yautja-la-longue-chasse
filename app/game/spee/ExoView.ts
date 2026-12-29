@@ -18,6 +18,7 @@ import {Deployment} from './Deployment';
 import {StreetCamera} from './StreetCamera';
 import {LandingCamera} from './LandingCamera';
 import {RaceView} from './RaceView';
+import {FieldView} from './FieldView';
 import {ExoGround,palette,type ExoChart} from './ExoGround';
 import {gravityOf} from './exoLeap';
 import type {ExoHuntSession} from './exoHuntSession';
@@ -131,6 +132,7 @@ export class ExoView{
   private readonly mooring=new LandingCamera();
   private readonly race=new RaceView();
   private readonly convoy=new ConvoyView();
+  private readonly fields=new FieldView();
   private readonly speeder=new SpeederView();
   private bars=false;
   private readonly sprayAt=new T.Vector3();
@@ -198,7 +200,7 @@ export class ExoView{
     this.sky=new StarView(noise);
     this.scene.fog=this.fog;
     this.combat.equip(this.hunter);
-    this.scene.add(this.convoy.root,this.speeder.root,this.race.root,this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root,this.party.root,this.arena.root,this.clash.root,this.city.root,this.prey.root);
+    this.scene.add(this.fields.root,this.convoy.root,this.speeder.root,this.race.root,this.combat.root,this.combat.flash,this.gadgets.root,this.tech.root,this.banned.root,this.party.root,this.arena.root,this.clash.root,this.city.root,this.prey.root);
     this.scene.add(this.spray.root,this.soilHit.root);
     this.scene.add(this.galleries.lamp,this.galleries.stones);
     this.scene.add(this.ground.mesh,this.ruins.root,this.veins.root,this.camps.root,this.missions.root,this.events.root,this.wrath.root,this.cities.root,this.life.root,this.grass.root,this.hunter,this.craft,this.air.key,this.air.key.target,this.air.fill,
@@ -287,6 +289,8 @@ export class ExoView{
   }
   /** How far under a roof of the country the hunter stands. */
   private indoors(e:{lat:number;lon:number},radius:number,h:number){
+    const q=this.terrain?.fields?.locate(e);
+    if(q&&q.site.under(q.x,q.z)&&h<q.site.roof!.bottom)return 1;
     const k=this.terrain?.country;if(!k||h>12)return 0;
     const p=mul(surfaceFrame(e).up,radius),l=k.local(p.x,p.y,p.z);return l.far<k.reach?k.roof(l.x,l.z):0;
   }
@@ -329,6 +333,7 @@ export class ExoView{
     }
     const chart=terrainFade>0?this.ground.update(e,b,this.terrain,h,patch):undefined;
     this.ground.mesh.visible=!!chart;
+    this.fields.update(e,chart,h,hunt?.field,f.time,dt,this.world.still.matches);
     for(const skin of [this.ground.mesh.material,this.ground.far.material]){
       skin.opacity=terrainFade;
       if(skin.transparent!==(terrainFade<1)){skin.transparent=terrainFade<1;skin.needsUpdate=true;}
@@ -450,6 +455,7 @@ export class ExoView{
     if(foot&&third&&this.rig&&!this.world.firstPerson){
       this.world.firstPerson=this.rig.clearEye(c.position,cameraTarget,dt,this.world.still.matches);
     }
+    if(chart&&foot&&third&&!this.world.firstPerson)this.world.firstPerson=this.fields.clip(cameraTarget,c.position);
     const clear=renderer.autoClear,reset=renderer.info.autoReset;
     renderer.info.autoReset=false;renderer.info.reset();
     const framed=this.world.finish.begin(renderer,this.world.tier);
@@ -683,7 +689,7 @@ export class ExoView{
   }
 
   dispose(){
-    this.rig?.dispose();this.visor.dispose();this.sight.dispose();this.race.dispose();this.mooring.dispose();
+    this.fields.dispose();this.rig?.dispose();this.visor.dispose();this.sight.dispose();this.race.dispose();this.mooring.dispose();
     this.spray.dispose();this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.party.dispose();this.arena.dispose();this.clash.dispose();this.city.dispose();this.speeder.dispose();this.convoy.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
       root.traverse(o=>{

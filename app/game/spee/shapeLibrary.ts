@@ -3,6 +3,8 @@ import type {HomeworldCivilianRoleV72 as Role} from '../systems/homeworldIdentit
 import {civicCostume} from './civicCostumes';
 import type {MobilityRoute} from '../systems/mobility/course';
 import {depotParts} from './ConvoyYard';
+import type {FieldLayout} from './fieldLayout';
+import {fieldParts} from './FieldMeshes';
 import {carved} from './civicEffigy';
 import {hide,hasAnatomy,installHide,type Hide} from './yautjaBody';
 import {headShapes,hasHead,installHead} from './yautjaHead';
@@ -11,8 +13,8 @@ import {gearOf,installRig,hasRig,focus,yautja,hunterLook} from './yautjaHunter';
 import {Crate,unpack,type Solid} from './shapeTransfer';
 
 export type Rig={role:Role}|{look:string};
-export type Statue={cast:string;style:'guard'|'bust'|'crowd'}|{cast:MobilityRoute|'practice';style:'depot'};
-export const castParts=(s:Statue)=>s.style==='depot'?
+export type Statue={cast:string;style:'guard'|'bust'|'crowd'}|{cast:MobilityRoute|'practice';style:'depot'}|{cast:string;style:'site';layout:FieldLayout};
+export const castParts=(s:Statue)=>s.style==='site'?fieldParts(s.layout):s.style==='depot'?
   depotParts(s.cast==='practice'?undefined:s.cast):carved(s.cast,s.style);
 export type Sculpt=Rig|Statue;
 export type SculptOrder={target:Sculpt;body:boolean;head:boolean};

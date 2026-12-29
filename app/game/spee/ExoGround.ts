@@ -6,6 +6,7 @@ import {buildGallery,galleryOpenings,releaseGallery} from './GalleryMesh';
 import type {Gallery} from './gallery';
 import {rangeTo,surfaceFrame,surfacePoint,travel,CUT_RADIUS,shadeSoil,spatialHash,type ExoPoint,type ExoTerrain,type ExoGallery} from './exoTerrain';
 import type {FloraUniforms} from './exoFlora';
+import {bindField,fieldUniforms,fieldDefinitions,fieldColour} from './FieldSoil';
 import {SOIL_COLOR,SOIL_GLSL,SOIL_NORMAL,SOIL_SHEEN} from './exoSoil';
 import {add,dot,mul,sub,type StarNode} from './starCatalog';
 import {identityOf,tonesAt} from './exoIdentity';
@@ -190,6 +191,7 @@ export class ExoGround{
   readonly soil={turf:{value:new T.Color()},turfAmount:{value:0},wet:{value:0},loose:{value:0},looseTint:{value:new T.Color()},ripples:{value:0},streamDeep:{value:new T.Color()},streamLit:{value:new T.Color()},streamGlow:{value:0},
     paving:{value:0},paveEast:{value:new T.Vector3()},paveNorth:{value:new T.Vector3()}};
   /** From the anchor of each mesh to the middle of the paved country. */
+  private readonly nearField=fieldUniforms();private readonly farField=fieldUniforms();
   private readonly paveNear=new T.Vector3();private readonly paveFar=new T.Vector3();
   /** World anchor, soil and wind, for everything that grows on this ground. */
   readonly flora:FloraUniforms;
@@ -203,10 +205,10 @@ export class ExoGround{
       shader.vertexShader='attribute vec4 soilBands;varying vec4 exoBands;attribute float stream;attribute float excavated;varying float exoDig;varying float exoStream;varying float exoHigh;varying vec3 rock;uniform vec3 exoOrigin;uniform mat3 exoBasis;\n'+
         shader.vertexShader.replace('#include <begin_vertex>',
           '#include <begin_vertex>\nrock=exoOrigin+exoBasis*position;exoHigh=position.y;exoBands=soilBands;exoStream=stream;exoDig=excavated;');
-      shader.fragmentShader='varying vec3 rock;uniform sampler2D grainMap;\n'+SOIL_GLSL+
+      shader.fragmentShader='varying vec3 rock;uniform sampler2D grainMap;\n'+fieldDefinitions+SOIL_GLSL+
         shader.fragmentShader.replace('#include <color_fragment>',`
           #include <color_fragment>
-          ${SOIL_COLOR}
+          ${SOIL_COLOR.replace('diffuseColor.rgb=c;',fieldColour+'diffuseColor.rgb=c;')}
         `).replace('#include <normal_fragment_maps>',`
           #include <normal_fragment_maps>
           ${SOIL_NORMAL}
@@ -215,10 +217,10 @@ export class ExoGround{
           #include <opaque_fragment>
         `);
     };};
-    dress(this.mesh.material,{paveAt:{value:this.paveNear}});
+    dress(this.mesh.material,{...this.nearField,paveAt:{value:this.paveNear}});
     this.mesh.add(this.galleries);
     this.openings=galleryOpenings(this.mesh.material);
-    dress(this.far.material,{exoOrigin:{value:this.farOrigin},exoBasis:{value:this.farBasis},exoRim:this.rim,paveAt:{value:this.paveFar}});
+    dress(this.far.material,{...this.farField,exoOrigin:{value:this.farOrigin},exoBasis:{value:this.farBasis},exoRim:this.rim,paveAt:{value:this.paveFar}});
     this.far.material.customProgramCacheKey=()=>'exo-far';
     // The near disc owns its circle: the coarse mesh is cut there, never blended through it.
     const under=this.far.material.onBeforeCompile;
@@ -274,6 +276,7 @@ export class ExoGround{
   }
   private anchor(chart:ExoChart,origin:T.Vector3,basis:T.Matrix3){
     const {axes:{east,north,up},centre}=chart,k=chart.terrain.country,paved=k?.world.settled?k:null;
+    bindField(origin===this.origin?this.nearField:this.farField,chart);
     this.soil.paving.value=paved?1:0;
     if(paved){
       const at=surfaceFrame(paved.point(0,0)),m=mul(at.up,chart.terrain.radius);this.soil.paveEast.value.copy(at.east);this.soil.paveNorth.value.copy(at.north);

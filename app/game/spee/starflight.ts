@@ -1,3 +1,5 @@
+import {arcFrame,carryLook,arcPosition,ARC_COST,arcSeconds,synchronousStep,zenith} from './orbitalArc';
+import type {ExoPoint} from './bodyFrame';
 import type {Vec3} from './solar';
 import type {Controls} from './simulation';
 import type {Voyage} from './voyage';
@@ -11,13 +13,13 @@ export type {StarContact} from './starTraffic';
 
 export type StarAction='jump'|'return'|'boost'|'brake'|'dock';
 type Bridge={source:string;origin:Vec3;side:Vec3;arrival:Vec3};
-type Leg={bridge:Bridge|null;from:Vec3;to:Vec3;offset:Vec3;elapsed:number;duration:number;back:boolean;cost:number};
+type Leg={arc?:Vec3;bridge:Bridge|null;from:Vec3;to:Vec3;offset:Vec3;elapsed:number;duration:number;back:boolean;cost:number};
 export type StarFlight={
   version:string;systemId:string;skiff:boolean;time:number;anchor:string;target:string;
   mode:'transit'|'jump'|'coast'|'boost'|'brake'|'docked';
   position:Vec3;velocity:Vec3;forward:Vec3;up:Vec3;gate:Vec3;hold:number;
   leg:Leg|null;charge:number;warning:string;contacts:StarContact[];
-  origin?:StarFlight;
+  origin?:StarFlight;synchronous?:true;
 };
 const up=V(0,1,0),zero=V();
 const limit=(v:Vec3,max:number)=>norm(v)>max?mul(unit(v),max):v;
@@ -65,6 +67,7 @@ export function starLook(f:StarFlight,yaw:number,pitch:number,roll=0){
 }
 export function starTarget(f:StarFlight,id:string){
   if(f.leg||f.mode==='docked'||!node(starSystem(f.systemId)!,id))return false;
+  if(id!==f.target)delete f.synchronous;
   f.target=id;f.warning='';
   return true;
 }
@@ -174,6 +177,25 @@ function dropOut(f:StarFlight,to:StarNode|null){
   if(f.hold>0&&norm(f.position)>1){f.gate=unit(f.position);f.contacts=localTraffic(f,system);}
   f.warning='Approche · '+to.name;
 }
+/** Off by default. A pilot requests a local jump and still chooses when
+ * to descend. Braking or a second tap interrupts the jump at the real
+ * position above the body. Manual thrust releases synchronous flight. */
+export function zenithJump(f:StarFlight,site:ExoPoint,heading:number){
+  const b=starLanding(f);
+  if(!b||f.mode==='boost'||!finite(site.lat,-90,90)||!finite(site.lon,-180,180)||
+    !Number.isFinite(heading)||norm(f.position)<guard(f.skiff,b.radius))return false;
+  if(f.charge<ARC_COST)return reject(f,'Survol · '+ARC_COST+' % requis');
+  const duration=arcSeconds(f.skiff);
+  const {normal,toward}=zenith(b,site,f.time+duration,heading);
+  const leg={bridge:null,from:f.position,to:mul(normal,f.hold),offset:V(),arc:toward,
+    elapsed:0,duration,back:false,cost:ARC_COST};
+  const {forward,up}=arcFrame(leg,0);
+  delete f.synchronous;
+  f.charge-=ARC_COST;f.mode='jump';f.leg=leg;f.velocity=V();
+  f.forward=forward;f.up=up;f.warning='';
+  return true;
+}
+
 export function starCommand(f:StarFlight,action:StarAction):boolean{
   f.warning='';
   if(f.mode==='docked'){
@@ -195,12 +217,14 @@ export function starCommand(f:StarFlight,action:StarAction):boolean{
     if(f.mode==='boost'){dropOut(f,null);return true;}
     if(f.charge<drive.least)return reject(f,'Recharge requise');
     if(massAhead(f,f.forward))return reject(f,'Masse trop proche · Écartez le nez');
+    delete f.synchronous;
     f.mode='boost';return true;
   }
   if(f.mode==='boost')dropOut(f,null);
-  if(action==='brake'){f.mode='brake';return true;}
+  if(action==='brake'){delete f.synchronous;f.mode='brake';return true;}
   if(action==='return'){
     if(f.charge<STAR_RETURN_COST)return reject(f,'Retour · 14 % requis');
+    delete f.synchronous;
     f.charge-=STAR_RETURN_COST;f.mode='transit';
     const duration=f.skiff?7:6;
     // The solar point is kept by the caller. The local departure corridor
@@ -220,6 +244,7 @@ export function starCommand(f:StarFlight,action:StarAction):boolean{
   const distance=gateDistance(target,f.skiff);
   if(info.range<distance+100)return reject(f,'À proximité · utilisez la poussée locale');
   if(f.charge<info.cost)return reject(f,'Saut · '+info.cost+' % requis');
+  delete f.synchronous;
   const source=f.anchor,start=f.position;
   anchorAt(f,system,target);
   let bridge:Bridge|null=null;
@@ -284,7 +309,7 @@ function contact(f:StarFlight,p:Vec3,dt:number){
       shipRadius(ship.role)+(f.skiff?20:230),ship.label);
   }
   if(impact){
-    delete f.origin;
+    delete f.origin;delete f.synchronous;
     f.leg=null;f.mode='coast';f.velocity=V();f.warning='Garde de sécurité · '+label;
     return impact;
   }
@@ -292,6 +317,13 @@ function contact(f:StarFlight,p:Vec3,dt:number){
 }
 function fly(f:StarFlight,c:Controls,dt:number){
   const before=f.velocity;
+  if(f.synchronous){
+    if(c.forward||c.right||c.lift||c.sprint||c.duel)delete f.synchronous;
+    else{
+      f.charge=Math.min(100,f.charge+dt*2.5);
+      return synchronousStep(f,node(starSystem(f.systemId)!,f.anchor),dt);
+    }
+  }
   if(f.mode==='boost'){
     const {system,relative}=starScene(f);
     // A small body left astern does not hold the drive back.
@@ -325,6 +357,7 @@ function fly(f:StarFlight,c:Controls,dt:number){
 }
 function course(f:StarFlight,L:Leg,t:number,time:number){
   const u=t*t*(3-2*t);
+  if(L.arc)return arcPosition({from:L.from,to:L.to,arc:L.arc},t);
   if(!L.bridge)return add(L.from,sub(L.to,L.from),u);
   const {source,origin,side,arrival}=L.bridge;
   const drift=sub(starScene(f,time).relative(source),origin);
@@ -365,14 +398,15 @@ function tick(f:StarFlight,c:Controls,dt:number){
   let p:Vec3;
   if(L){
     const smooth=(t:number)=>t*t*(3-2*t);
-    const old=smooth(L.elapsed/L.duration);
+    const previous=L.elapsed/L.duration,old=smooth(previous);
     L.elapsed=clamp(L.elapsed+(L.back?-dt:dt),0,L.duration);
     if(L.duration-L.elapsed<1e-9)L.elapsed=L.duration;
     if(L.elapsed<1e-9)L.elapsed=0;
     const u=smooth(L.elapsed/L.duration),axis=sub(L.to,L.from);
     const trim=add(add(mul(cross(f.forward,f.up),c.right),f.up,c.lift),f.forward,c.forward);
     L.offset=add(L.offset,limit(trim,1),dt*(c.sprint?145:62));
-    if(f.mode==='jump')L.offset=add(L.offset,sub(f.forward,unit(axis)),norm(axis)*(u-old));
+    if(L.arc)carryLook(f,{from:L.from,to:L.to,arc:L.arc},previous,L.elapsed/L.duration);
+    else if(f.mode==='jump')L.offset=add(L.offset,sub(f.forward,unit(axis)),norm(axis)*(u-old));
     p=add(course(f,L,L.elapsed/L.duration,f.time+dt),L.offset);
   }else p=fly(f,c,dt);
   f.position=f.mode==='docked'||L?.back?p:contact(f,p,dt);
@@ -391,6 +425,11 @@ function tick(f:StarFlight,c:Controls,dt:number){
     if(!L.back&&L.elapsed===L.duration){
       delete f.origin;
       f.mode='coast';f.leg=null;f.velocity=V();
+      if(L.arc){
+        f.synchronous=true;
+        f.warning='Survol synchrone · N pour descendre';
+        return;
+      }
       const info=starInfo(f);
       f.warning=info.range<gateDistance(info.target,f.skiff)*1.5?'Arrivée · '+info.target.name:'Sortie hors trajectoire';
     }
@@ -414,7 +453,7 @@ function vector(v:Vec3,max=2e16){
 const versor=(v:Vec3)=>vector(v,1.000001)&&norm(v)>.999999;
 export function validStarFlight(value:unknown):value is StarFlight{
   const f=value as StarFlight;
-  if(!keys(f,f?.origin===undefined?17:18)||f.version!==STAR_MODEL||!finite(f.time,0,1.01e11)||
+  if(!keys(f,(f?.origin===undefined?17:18)+(f?.synchronous===undefined?0:1))||f.version!==STAR_MODEL||!finite(f.time,0,1.01e11)||
     typeof f.skiff!=='boolean'||typeof f.warning!=='string'||f.warning.length>=100||
     !finite(f.charge,0,100)||!vector(f.position)||!vector(f.velocity,f.mode==='boost'?drive.cap*1.001:40000001)||
     !versor(f.gate)||!versor(f.forward)||!versor(f.up)||Math.abs(dot(f.forward,f.up))>1e-6)return false;
@@ -429,6 +468,8 @@ export function validStarFlight(value:unknown):value is StarFlight{
   }
   const base=node(s,f.anchor);
   if(f.hold!==(base.kind==='station'?0:gateDistance(base,f.skiff)))return false;
+  if(f.synchronous!==undefined&&(f.synchronous!==true||f.mode!=='coast'||!starLanding(f)||
+    norm(f.velocity)>0||Math.abs(norm(f.position)-f.hold)>1800))return false;
   if(!Array.isArray(f.contacts)||f.contacts.length!==s.pilots.length||
     !f.contacts.every((c,i)=>{
       const p=s.pilots[i];
@@ -439,12 +480,16 @@ export function validStarFlight(value:unknown):value is StarFlight{
     norm(f.position)<=closeEnough(f.skiff)+.001&&norm(f.position)>guard(f.skiff,base.radius)&&norm(f.velocity)===0;
   if(f.mode!=='jump'&&f.mode!=='transit')return f.leg===null&&['coast','brake','boost'].includes(f.mode);
   const L=f.leg;
-  if(!L||!keys(L,8)||!finite(L.duration,2.7,11)||!finite(L.elapsed,0,L.duration)||
+  if(!L||!keys(L,L.arc===undefined?8:9)||!finite(L.duration,2.7,11)||!finite(L.elapsed,0,L.duration)||
      typeof L.back!=='boolean'||!Number.isInteger(L.cost)||!finite(L.cost,7,60)||f.charge+L.cost>100.0001||
      !vector(L.from)||!vector(L.to)||!vector(L.offset,4e16))return false;
   if(f.mode==='jump'&&(L.back||f.anchor!==f.target))return false;
   if(f.mode==='transit'&&(L.duration!==(f.skiff?7:6)||
     (L.cost!==starEntryCost(f.skiff)&&L.cost!==STAR_RETURN_COST)))return false;
+  if(L.arc!==undefined&&(!versor(L.arc)||L.bridge!==null||f.mode!=='jump'||L.duration!==arcSeconds(f.skiff)||
+    (base.kind!=='planet'&&base.kind!=='moon')||L.cost!==ARC_COST||norm(f.velocity)!==0||
+    norm(L.from)<guard(f.skiff,base.radius)||norm(L.from)>base.radius*3||
+    Math.abs(norm(L.to)-f.hold)>.001||Math.abs(dot(unit(L.to),L.arc))>1e-8||norm(L.offset)>146*L.elapsed+.001))return false;
   const k=L.bridge;
   if(k!==null&&(!k||!keys(k,4)||f.mode!=='jump'||!node(s,k.source)||
     !vector(k.origin,5e12)||!vector(k.side,1.81e10)||!vector(k.arrival,1e9)))return false;

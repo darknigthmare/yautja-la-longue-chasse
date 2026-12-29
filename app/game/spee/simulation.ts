@@ -1,3 +1,4 @@
+import {validSurveys,surveyOrbit,surveyPace,type SurveyBook} from './fieldSurvey';
 import {archiveSurvey} from './regionalSurvey';
 import {driveTick} from './convoy';
 import {driveMachine} from './marshPassage';
@@ -89,6 +90,7 @@ export interface SpeeState {
   racing?:Racing;
   civic?:CivicRecord;
   provinces?:Travels;
+  surveys?:SurveyBook;
   kennel?:HoundRegister;
   pursuit?:ReserveLog;
   shipDamage?:DamageRegister;
@@ -216,6 +218,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
     &&finite(p.y,-1000,20000000))) return false;
   if(s.stable!==undefined&&!validMounts(s.stable)||s.kennel!==undefined&&!validHounds(s.kennel))return false;
   if(s.provinces!==undefined&&!validTravels(s,s.provinces))return false;
+  if(s.surveys!==undefined&&!validSurveys(s,s.surveys))return false;
   if(s.pursuit!==undefined&&!validReserve(s,s.pursuit))return false;
   if(s.civic!==undefined&&!validCivic(s,s.civic))return false;
   if(s.records!==undefined&&!validPersonalRecords(s.records))return false;
@@ -1035,7 +1038,9 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
       }
       const riding=driveTick(s,c)||driveMachine(s,c);
       const prior=field&&log.exo.onFoot?{lat:log.exo.lat,lon:log.exo.lon,floor:log.exo.floor}:undefined;
-      stepExo(log,c,dt,controlled,around,s.guests?.active,!!inside||!!s.provinces?.inside||riding,visiting(s),s.provinces?.speeder,s.provinces?.motors?.ledger.active??undefined);s.physical+=dt;s.thrust=0;
+      const pace=surveyPace(s);
+      stepExo(log,pace===1?c:{...c,stride:(c.stride??1)*pace},dt,controlled,around,s.guests?.active,!!inside||!!s.provinces?.inside||riding,visiting(s),s.provinces?.speeder,s.provinces?.motors?.ledger.active??undefined);s.physical+=dt;s.thrust=0;
+      if(!log.exo)surveyOrbit(s);
       if(field&&prior)holdPackage(log,field,prior);
       if(log.exo?.onFoot)stepVillage(s);
       else if(!log.exo||log.exo.altitude>=1000)archiveSurvey(s.provinces);
