@@ -160,7 +160,8 @@ vec3 surface(vec3 origin,vec3 ray,vec3 stepDir,vec3 axis,float t,float b,float i
   float water=max(smoothstep(.04,.18,blue),smoothstep(.005,.08,relief.g));
   float pole=smoothstep(.947,.986,abs(normal.z));
   float local=shore.w*(1.-smoothstep(160000.,450000.,height));
-  albedo=mix(albedo,vec3(.33,.39,.2),local*shore.x*water);
+  vec3 bank=normal.z<-.8660254?vec3(.72,.81,.86):vec3(.33,.39,.2);
+  albedo=mix(albedo,bank,local*shore.x*water);
   water=max(mix(water,1.-shore.x,local),shore.y);
   vec3 east=normalize(vec3(-normal.y,normal.x,1.e-8));
   vec3 north=cross(normal,east);

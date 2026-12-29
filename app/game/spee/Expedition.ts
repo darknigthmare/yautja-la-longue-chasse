@@ -1669,7 +1669,7 @@ export class Expedition {
       canTransfer:!flight.drop&&!flight.release&&flight.deck!=='tunnel'&&flight.deck!=='train'&&!info.recall.active&&!info.operation.active&&!info.water&&!s.visited&&['hangar','cockpit','orbit'].includes(s.phase)&&!!planetarySite({...flight,altitude:0})}:null;
     const resumeFlight=this.flightBackup?{lat:this.flightBackup.lat,lon:this.flightBackup.lon,altitude:this.flightBackup.altitude}:null;
     const groundPoint=this.onGlobe&&earth&&!this.solarOpen?surfacePoint(pos.lat,pos.lon):null;
-    const survey=groundPoint?pinSurvey(pos,groundPoint.height):null;
+    const survey=groundPoint?pinSurvey(pos,groundPoint.height,groundPoint.iceFallback):null;
     // Avoid copying the hunter’s records on every HUD update.
     const beacon=s.space&&courier(s.space);
     const hudState=!this.paused&&s.space&&(s.space.derelicts||s.space.biosphere||s.space.systemArchive||s.space.cityMemory)?

@@ -4,6 +4,7 @@ import {useState,type ChangeEvent} from 'react';
 import {altimetry,geoidCredit} from './earthDatum';
 import {planetDemStatus,selectPlanetDEM,selectPlanetTerrarium,type HgtDatum} from './planetDEM';
 import {heightSources} from './earthHeights';
+import {scar} from './antarctic';
 import {coverage} from './copernicus';
 import {chooseRelief} from './earthSources';
 import {hgtAt} from './planetDemWindow';
@@ -52,6 +53,13 @@ export function PlanetDemPanel({locked=false,position}:{locked?:boolean;position
       {' · '}{(status.world.bytes/1048576).toFixed(1)} Mio
       {status.world.loading?' · Lecture en cours':status.world.pending?' · Activation en vol':''}
       {status.world.errors>0?' · Relief de secours disponible':''}</p>
+    <details data-testid="planet-dem-scar">
+      <summary>Antarctique · SCAR {scar.edition} · {status.antarctic.tiles} / 4 secteurs détaillés</summary>
+      <p>Au sud de 60° S, la côte distingue le continent, les plateformes glaciaires, les langues de glace et les zones de contact avec le fond. Les contours sont fixes. Les glaces de mer saisonnières restent de l’eau.</p>
+      <p>En altitude et sans les médias, le jeu emploie la carte générale. À l’approche, les détails de côte couvrent des secteurs de 64 km. Les hauteurs des plateformes viennent du profil NOAA puis des mesures disponibles.</p>
+      <p>{scar.title}. Gerrish, Ireland, Fretwell, Cooper et Skachkova · SCAR, 2026 · contours adaptés et reprojetés · <a target="_blank" rel="noreferrer" href={scar.license}>CC BY 4.0</a></p>
+      <p><a target="_blank" rel="noreferrer" href={scar.medium}>Carte générale</a> · <a target="_blank" rel="noreferrer" href={scar.high}>Haute résolution</a></p>
+    </details>
     <details data-testid="planet-dem-copernicus">
       <summary>Copernicus · {status.scenes.tiles} / 4 relevés en mémoire · {(status.scenes.bytes/1048576).toFixed(1)} Mio</summary>
       <p>{heightSources.fine} fenêtres GLO-30 et {heightSources.scenes-heightSources.fine} GLO-90 dans la version avec médias.

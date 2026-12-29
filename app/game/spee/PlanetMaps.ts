@@ -4,6 +4,7 @@ import {orbitTexture} from './localMedia.ts';
 import type { Orbit } from './Orbit.ts';
 import { RELIEF_STEP_DEG, planetGrid } from './planetRelief.ts';
 import { wrapLongitude } from './geo.ts';
+import {PolarSheet} from './antarcticMask.ts';
 import {worldOutlines} from './planetShore.ts';
 
 /** Red and green hold positive elevations and bathymetry. Blue and alpha
@@ -54,6 +55,7 @@ function noiseTexture(){
 /** One moving shoreline tile resolves islands smaller than a Blue Marble
  * texel. At the antimeridian draw the neighbouring sheet into the same tile. */
 class Shore {
+  readonly polar=new PolarSheet();
   private image=document.createElement('canvas');
   readonly map=new T.CanvasTexture(this.image);
   readonly center=new T.Vector2(0,999);
@@ -62,7 +64,10 @@ class Shore {
     this.map.flipY=false;
   }
   update(lat:number,lon:number){
-    if(Math.abs(wrapLongitude(lon-this.center.x))<3&&Math.abs(lat-this.center.y)<3) return;
+    if(Math.abs(wrapLongitude(lon-this.center.x))<3&&Math.abs(lat-this.center.y)<3){
+      if(this.polar.update())this.map.needsUpdate=true;
+      return;
+    }
     this.center.set(lon,lat);
     const ctx=this.image.getContext('2d')!;
     const size=this.image.width;
@@ -87,6 +92,7 @@ class Shore {
         ctx.fill('evenodd');
       }
     }
+    this.polar.start(ctx,lat,lon,16);
     this.map.needsUpdate=true;
   }
 }
@@ -115,6 +121,6 @@ export class PlanetMaps {
       this.day.dispose();this.night.dispose();this.noise.dispose();
     }
     this.relief.dispose();
-    this.shore.map.dispose();
+    this.shore.polar.cancel();this.shore.map.dispose();
   }
 }

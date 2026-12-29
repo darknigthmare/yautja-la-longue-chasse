@@ -1,5 +1,6 @@
 import {useState,type ReactNode} from 'react';
 import panel from './PlanetDemPanel.module.css';
+import {iceKind,scar} from './antarctic';
 import {earthColourCredits} from './earthColour';
 import {cacheOverview} from './mapCache';
 import {worldCover,worldCoverCredit} from './worldCover';
@@ -120,6 +121,8 @@ export function GroundTools({f,game}:View){
       {online?f.detail.transport.offline?'OSM · hors ligne':streets.unavailable?'OSM · repli':streets.loaded?'OpenFreeMap · '+streets.loaded+' / 9':'OSM · auto':'Routes et bâtiments en ligne'}</button>
     {place&&<small data-town-point={place.id}>{place.name}{clock?' · '+clock.stamp+' locale':''} · GeoNames</small>}
     {natural?.feature&&<small data-natural-point={natural.id}>{natural.name} · {natural.feature.type} · GeoNames</small>}
+    {ground.polar!==undefined&&<small data-scar={ground.polar}>{iceKind(ground.polar)} · SCAR {scar.edition}
+      {ground.surveyedIce?' · Côte détaillée':' · Côte générale'}</small>}
     {model&&!ground.wet&&<small data-town-grid={model.metres}>Bâti simulé · WSF ≈ {model.metres} m · DLR · CC BY 4.0</small>}
     {surfaceWater.loaded(p.lat,p.lon)&&<small data-jrc={ground.waterGrid??0}>
       Rives 2021{ground.waterGrid?' · ≈ '+ground.waterGrid+' m':''} · {surfaceWaterCredit.source}</small>}
@@ -135,6 +138,7 @@ export function GroundTools({f,game}:View){
         Surface radar ≈ {f.survey.crest.observed.toLocaleString('fr-FR',{maximumFractionDigits:2})} m · crête estimée avec le repère GeoNames
       </small>}
       {natural?.feature?.height!==undefined&&<small>Altitude indiquée par GeoNames · {natural.feature.height.toLocaleString('fr-FR')} m</small>}
+      {ground.polar!==undefined&&<small>{scar.title} · CC BY 4.0 · contours fixes de 2026.</small>}
       <small>La maille indique l’espacement du relevé. La précision varie selon la source.</small>
     </details>}
     {chart?<>{!locked&&<div>

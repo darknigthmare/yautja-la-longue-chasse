@@ -20,7 +20,7 @@ import {trunkAt} from './earthForest.ts';
 import {fittingAt,supportAt} from './streetLayout.ts';
 import {baseBlocks,baseRoof,bays,walkSurface} from './fieldHabitat.ts';
 import { undulation } from './earthDatum.ts';
-import { hasPlanetDEM, withoutPlanetDEM, withOriginalHeights } from './planetDEM.ts';
+import { hasPlanetDEM, withoutPlanetDEM, withEarlierCoast, withOriginalHeights } from './planetDEM.ts';
 import { entryHeat, MAX_GRADE, operationInfo, ORBIT, SCAN_COST, SCAN_RADIUS, surveyPost,
   type FlightOperation } from './planetOperation.ts';
 import { WGS84, wrapLongitude } from './geo.ts';
@@ -980,7 +980,8 @@ function rebaseHere(s:PlanetFlight,spec:FlagshipHullSpec):void {
 /** Validate historical flights in the source datum and migrate a detached
  * copy. Never accept an arbitrary altitude on the strength of the AGL alone. */
 export function convertSurveyFlight(value:unknown,spec:FlagshipHullSpec=CLASSIC_HULL){
-  if(!withOriginalHeights(()=>isPlanetFlight(value,spec)))return;
+  if(!withOriginalHeights(()=>isPlanetFlight(value,spec))&&
+     !withEarlierCoast(()=>isPlanetFlight(value,spec)))return;
   const fixed=structuredClone(value) as PlanetFlight;
   rebasePlanetFlight(fixed,spec);
   if(isPlanetFlight(fixed,spec))return fixed;

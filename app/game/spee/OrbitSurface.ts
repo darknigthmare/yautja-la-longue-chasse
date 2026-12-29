@@ -8,6 +8,7 @@ import { isRiviera, rivieraFrame } from './RivieraAtlas';
 import { bridgeFrame } from './BridgeAtlas';
 import { BRIDGE_ROAD_ID } from './bridge';
 import {atlasRelief,atlasWidth,surveyFrame} from './atlasRelief';
+import {PolarSheet} from './antarcticMask.ts';
 import {globeTopography,paintGeography,topographySize} from './globeGeography';
 import {marble} from './blueMarble';
 import {satelliteUniforms,setGlobeDetailOnline,releaseGlobeDetail,globeDetailStatus,updateGlobeDetail} from './globeDetail';
@@ -207,6 +208,7 @@ export class OrbitSurface {
     const m=this.windowMap;
     return !!m?.estimates.length&&!m.overlays.length&&!m.surveys.length;
   }
+  private readonly polar=new PolarSheet();
   private coastTile?:ReturnType<typeof layer>;
   private cityTile?:ReturnType<typeof layer>;
   private region?:Region;
@@ -219,7 +221,7 @@ export class OrbitSurface {
     ...satelliteUniforms,
     elevationMap:{value:null as THREE.Texture|null},elevationFrame:{value:new THREE.Vector4()},fineRelief:{value:false},
     surveyAxes:{value:new THREE.Matrix3()},surveyEye:{value:new THREE.Vector3()},surveyGrid:{value:new THREE.Vector4()},
-    shoreline:{value:null as THREE.Texture|null}, coastFrame:{value:new THREE.Vector3()},
+    shoreline:{value:null as THREE.Texture|null}, coastFrame:{value:new THREE.Vector4()},
     cityMap:{value:null as THREE.Texture|null}, cityFrame:{value:new THREE.Vector4()},
     hillMap:{value:null as THREE.Texture|null}, hillFrame:{value:new THREE.Vector4()},
     riviera:{value:false}, crossing:{value:false},
@@ -286,6 +288,8 @@ export class OrbitSurface {
     u.regional.value=u.urban.value=u.riviera.value=u.crossing.value=false;
     if(distance>18000){this.cancelMap();this.windowMap=undefined;}
     if(!u.localCoast.value){
+      if(this.polar.pending||this.polar.background)u.coastFrame.value.z=0;
+      this.polar.cancel();
       if(this.surveys.status().bytes)this.releaseSurvey();
       return;
     }
@@ -326,15 +330,22 @@ export class OrbitSurface {
     }
     const footprint=distance*viewRatio/(111132*Math.max(.08,Math.cos(lat*Math.PI/180)));
     const span=Math.min(64,Math.max(1/64,2**Math.ceil(Math.log2(footprint*2.35))));
-    const water=span<=1?surfaceWater.revision():-1;
-    if(this.waterVersion!==water || frame.z!==span || Math.abs(wrapLongitude(lon-frame.x))>span*.24 || Math.abs(lat-frame.y)>span*.24){
+    // Equal ground sampling in both directions. A square in degrees
+    // would stretch a texel by almost five times at the Ross Ice Shelf.
+    const metric=span<=4&&lat+span*.5< -60&&lat-span*.5> -90;
+    const dy=metric?span*Math.max(.08,Math.cos(lat*Math.PI/180)):span;
+    const water=!metric&&span<=1?surfaceWater.revision():-1;
+    if(this.waterVersion!==water || frame.z!==span || metric!==(frame.w<0) ||
+        Math.abs(wrapLongitude(lon-frame.x))>span*.24 || Math.abs(lat-frame.y)>dy*.24){
       const tile=this.coastTile??=layer(1024);
-      paintGeography(tile.ctx,lon,lat,span);
+      if(!metric)paintGeography(tile.ctx,lon,lat,span);
+      this.polar.start(tile.ctx,lat,lon,span,metric?dy:undefined);
       this.waterVersion=water;
-      frame.set(lon,lat,span);
+      frame.set(lon,lat,span,metric?-dy:dy);
       u.shoreline.value=tile.texture;
       tile.texture.needsUpdate=true;
     }
+    if(this.polar.update()&&this.coastTile)this.coastTile.texture.needsUpdate=true;
     if(distance>350_000) return;
     const survey=[coast,vaduz].find(({west,north,width,height,samplesPerDegree})=>
       lon>west-1&&lon<west+width/samplesPerDegree+1&&lat<north+1&&lat>north-height/samplesPerDegree-1);
@@ -422,7 +433,7 @@ export class OrbitSurface {
     setGlobeDetailOnline(false);releaseGlobeDetail();
     marble.close();
     this.topography?.dispose();
-    this.coastTile?.texture.dispose();
+    this.polar.cancel();this.coastTile?.texture.dispose();
     this.cancelMap();
     this.cityTile?.texture.dispose();
     this.windowMap=undefined;

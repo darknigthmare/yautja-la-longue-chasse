@@ -13,6 +13,7 @@ import {surfaceWater,updateSurfaceWater} from './earthWater.ts';
 import {settlements,updateSettlements} from './earthSettlement.ts';
 import {geoid,updateGeoid,releaseGeoid,verticalBytes,undulation,residentGeoid} from './earthDatum.ts';
 import {earthBudget} from './earthBudget.ts';
+import {antarctica,updateAntarctica} from './antarctic.ts';
 import {createCopernicus} from './copernicusStream.ts';
 import { createTerrarium } from './planetTerrarium.ts';
 import { createDemStream, demDistances, demKey as key, type DemPosition, type DemCrop } from './planetDemWindow.ts';
@@ -272,6 +273,13 @@ let current:{lat:number;lon:number;sample:typeof atlas.sample}|undefined;
 let hgtDatum:HgtDatum='EGM96';
 let suppressed=false;
 let original=false;
+let earlierCoast=false;
+export function withEarlierCoast<T>(fn:()=>T){
+  const before=earlierCoast;
+  earlierCoast=true;
+  try{return fn();}finally{earlierCoast=before;}
+}
+export const polarSurface=(lat:number,lon:number)=>original||earlierCoast?undefined:antarctica.sample(lat,lon,!suppressed);
 /** Only for a verified pre-geoid bookmark. Never change current flight
  * state until the complete record has passed the earlier terrain check. */
 export function withOriginalHeights<T>(fn:()=>T) {
@@ -280,16 +288,17 @@ export function withOriginalHeights<T>(fn:()=>T) {
   try{return fn();}finally{original=previous;}
 }
 /** Moves with everything that changes the ground: local and online relief, and mapped water. */
-export const terrainRevision=()=>stream.revision()+online.revision()+globalSurvey.revision()+earthHeights.revision()+worldRelief.revision()+surfaceWater.revision()+geoid.revision();
+export const terrainRevision=()=>stream.revision()+antarctica.revision()+online.revision()+globalSurvey.revision()+earthHeights.revision()+worldRelief.revision()+surfaceWater.revision()+geoid.revision();
 export function planetDemRevision(){
   const rev=terrainRevision()+waterRevision();
   // Keep the live counter monotone. Portable and historical surfaces have
   // separate cache keys and must never leak street heights into live play.
-  return original?-3-2*rev-Number(suppressed):suppressed?-2:rev;
+  if(earlierCoast)return -5-6*rev-2*Number(original)-Number(suppressed);
+  return original?-3-6*rev-Number(suppressed):suppressed?-2:rev;
 }
 export function planetDemStatus(){
   const local=stream.status(),cloud=online.status(),live=globalSurvey.status();
-  return {...local,live,hgtDatum,world:worldRelief.status(),scenes:earthHeights.status(),vertical:verticalBytes(),water:surfaceWater.status(),online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
+  return {...local,live,antarctic:antarctica.status(),hgtDatum,world:worldRelief.status(),scenes:earthHeights.status(),vertical:verticalBytes(),water:surfaceWater.status(),online:cloud.online,tiles:cloud.tiles,networkErrors:cloud.errors,
     pngFiles:cloud.files,levels:cloud.levels,terrariumBytes:cloud.bytes,
     pending:local.pending||cloud.pending||live.pending,loading:local.loading||cloud.loading||live.loading};
 }
@@ -309,7 +318,7 @@ export function selectPlanetDEM(files:ArrayLike<File>|null,datum:HgtDatum='EGM96
   stream.select(files);
   hgtDatum=files?datum:'EGM96';
 }
-export const hasPlanetDEM=()=>!suppressed&&(!!current||geoid.hasData()||globalSurvey.hasData()||online.hasData()||earthHeights.hasData()||worldRelief.hasData()||surfaceWater.hasData());
+export const hasPlanetDEM=()=>!suppressed&&(!!current||antarctica.hasData()||geoid.hasData()||globalSurvey.hasData()||online.hasData()||earthHeights.hasData()||worldRelief.hasData()||surfaceWater.hasData());
 
 // A portable flight record is checked against the permanently resident
 // map. A late observation is installed by rebasePlanetFlight afterwards.
@@ -324,6 +333,7 @@ export function withoutPlanetDEM<T>(read:()=>T):T {
 export function updatePlanetDEM(p:DemPosition):boolean {
   const globalChange=updateWorldRelief(p),bankChange=updateSurfaceWater(p);
   const verticalChange=updateGeoid(p),sceneChange=updateEarthHeights(p);
+  const polarChange=updateAntarctica(p);
   updateSettlements(p);
   // A complete embedded observation or a local HGT takes precedence.
   // Leave the common HTTP lane to the wider Mapzen horizon while busy.
@@ -332,7 +342,7 @@ export function updatePlanetDEM(p:DemPosition):boolean {
   const surveyChange=globalSurvey.update(p,!online.busy(),covered);
   const networkChange=online.update(p,globalSurvey.busy());
   const result=stream.update(p);
-  if(result===undefined)return surveyChange||networkChange||globalChange||bankChange||verticalChange||sceneChange;
+  if(result===undefined)return polarChange||surveyChange||networkChange||globalChange||bankChange||verticalChange||sceneChange;
   current=undefined;
   if(result) {
     const tiles=new Map<number,Grid>();
@@ -349,7 +359,7 @@ export function closePlanetDEM() {
   selectPlanetDEM(null);
   setPlanetDEMOnline(false);
   updatePlanetDEM({lat:0,lon:0,agl:2000000,onFoot:false,landing:false});
-  surfaceWater.close();settlements.close();worldRelief.close();earthHeights.close();releaseGeoid();
+  surfaceWater.close();settlements.close();antarctica.close();worldRelief.close();earthHeights.close();releaseGeoid();
   clearBasins();clearCoast();clearRivers();clearLakes();
 }
 

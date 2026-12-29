@@ -51,9 +51,10 @@ type OrbitalPass={orbit:Orbit;afterSky?:(camera:T.PerspectiveCamera)=>void};
 
 /** Reuse the live 16° shoreline texture. Existing white land and black ocean
  * remain unchanged. Lakes use blue plus one green step per 32 m MSL. */
-function updateShore(shore:PlanetMaps['shore'],lat:number,lon:number){
+function updateShore(shore:PlanetMaps['shore'],eyeLat:number,eyeLon:number){
   const {map}=shore,previous=map.version;
-  shore.update(lat,lon);
+  shore.update(eyeLat,eyeLon);
+  const {x:lon,y:lat}=shore.center;
   if(map.version===previous)return;
   const canvas=map.image as HTMLCanvasElement;
   const context=canvas.getContext('2d')!;

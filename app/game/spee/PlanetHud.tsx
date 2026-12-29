@@ -5,6 +5,7 @@ import type {Frame,Expedition} from './Expedition';
 import {PlanetChart} from './PlanetChart';
 import {expeditionHull} from './hull';
 import {utc} from './SolarPanel';
+import {iceKind} from './antarctic';
 import {geography,countryCredit} from './earthAerial';
 import {surfaceWater,surfaceWaterCredit} from './earthWater';
 import {settlements,settlementCredit,settlementSummary} from './earthSettlement';
@@ -86,7 +87,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const terrain=demDetail(s.lat,s.lon);
   const cover=worldCover.at(s.lat,s.lon),region=settlements.at(s.lat,s.lon);
   const water=surface.wet?(surface.inland??'ocean'):'land';
-  const label=surface.wet&&surface.inland?(surface.name||(surface.inland==='river'?'Cours d’eau':'Eau intérieure')):district??(postWSF?reconstructed!.name:biomeLabels[biome]);
+  const label=surface.polar&&surface.polar>1?iceKind(surface.polar):surface.wet&&surface.inland?(surface.name||(surface.inland==='river'?'Cours d’eau':'Eau intérieure')):district??(postWSF?reconstructed!.name:biomeLabels[biome]);
   const country=surface.wet&&!surface.inland?undefined:geography.locate(s.lat,s.lon);
   const place=here.street??label,natural=naturalPlaces.at(s.lat,s.lon);
   // A point can have a different catalogue affiliation than a cell of
@@ -102,7 +103,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
     water==='river'?'Largeur estimée · '+format(surface.width??0):
     water==='ocean'?RELIEF_SOURCE+' · Fond ≈ '+format(Math.max(0,-planetHeight(s.lat,s.lon))):
     info.pad&&s.agl<100?'Pente '+info.pad.slope.toFixed(1)+'° · Écart '+Math.round(info.pad.spread*100)+' cm':
-    (terrain?.source??RELIEF_SOURCE)+' · Sol ≈ '+format(altitude);
+    (surface.iceFallback?'NOAA · Profil glaciaire':terrain?.source??RELIEF_SOURCE)+' · Sol ≈ '+format(altitude);
   const sun=localSun(s.jd,s.lat,s.lon);
   const act=(action:FlightAction|'day'|'chart'|'scan'|'drop-mask',label:string,key:string,active?:boolean,disabled=false)=>
     <button data-planet-action={action} aria-pressed={active} disabled={disabled}
@@ -177,6 +178,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         {around&&<small data-planet-place>{around}</small>}
         <small data-planet-position>{coordinates(s)}</small>
         <small>{clock?<span data-local-clock={city?.zone}>{clock.stamp} locale</span>:utc(s.jd).slice(11)+' UTC'} · {sun.y<0?'Nuit':'Jour'} · {heading(s.heading)}</small>
+        {surface.polar!==undefined&&<small data-scar={surface.polar}>Côte SCAR · 2026 · CC BY 4.0</small>}
         {surface.waterGrid&&s.agl<8500&&!tunnel&&<small data-jrc={surface.waterGrid}>Rives 2021 · ≈ {surface.waterGrid} m</small>}
         {reconstructed&&s.agl<8500&&!tunnel&&!surface.wet&&<small data-dlr={postWSF?.metres??0}>
           Bâti simulé · WSF{postWSF?' ≈ '+postWSF.metres+' m':''}</small>}

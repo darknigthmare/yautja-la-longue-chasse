@@ -100,7 +100,7 @@ varying vec2 viewPlane;
 uniform sampler2D dayMap, nightMap, noiseMap, depthMap, hillMap, moonMap;
 uniform vec3 eye, sun, moon, eclipticPole, galacticPole, galacticCore;
 uniform sampler2D shoreline, cityMap, elevationMap;
-uniform vec3 coastFrame;
+uniform vec4 coastFrame;
 uniform vec4 hillFrame, cityFrame, elevationFrame;
 uniform bool fineRelief;
 uniform mat3 surveyAxes;
@@ -286,22 +286,31 @@ void main() {
   if (localCoast) {
     vec2 delta = degrees-coastFrame.xy;
     delta.x -= 360.*floor(delta.x/360.+.5);
-    vec2 tile = delta*vec2(1.,-1.)/coastFrame.z;
+    vec2 tile = delta/vec2(coastFrame.z,-abs(coastFrame.w));
     vec3 surveyMask=texture2D(shoreline,tile+.5).rgb;
     float shore=surveyMask.r;
-    if(coastFrame.z<=.25&&surveyMask.b>.9)shore=smoothstep(.25,.75,shore);
-    float inlandWater=clamp(surveyMask.b-shore,0.,1.);
+    float shelf=degrees.y< -60.?clamp(shore-surveyMask.g,0.,1.):0.;
+    bool antarctic=coastFrame.w<0.;
+    if(antarctic){
+      // A sub-texel crossing, filtered to roughly one screen pixel.
+      float blur=clamp(.65*fwidth(surveyMask.b),.008,.5);
+      shelf=clamp(shelf/max(.0001,shore),0.,1.);
+      shore=smoothstep(.5-blur,.5+blur,surveyMask.b);
+    }else if(coastFrame.z<=.25&&surveyMask.b>.9)shore=smoothstep(.25,.75,shore);
+    float inlandWater=antarctic?0.:clamp(surveyMask.b-shore,0.,1.);
     float weight = (1.-smoothstep(.38,.5,max(abs(tile.x),abs(tile.y))))
                  * (1.-smoothstep(.10,.36,dist));
     // Near a coastline, islands smaller than a Blue Marble pixel acquire a
     // neutral land tint. Retain the satellite colour of large inland lakes.
     float inland = textureLod(shoreline,tile+.5,5.).r;
     float fill = 1.-smoothstep(.9,1.,inland);
-    vec3 land = mix(day,vec3(.31,.36,.21),ocean*fill*.84);
+    vec3 groundTint=degrees.y< -60.?vec3(.68,.77,.83):vec3(.31,.36,.21);
+    vec3 land = mix(day,groundTint,ocean*fill*.84);
+    land=mix(land,mix(vec3(.72,.814,.851),max(vec3(.53,.64,.7),day),.32),shelf);
     vec3 sea = mix(vec3(.018,.19,.28),water,ocean);
     sea=mix(sea,vec3(.039,.278,.348),inlandWater);
     day = mix(day,mix(sea,land,shore),weight);
-    ocean = mix(ocean,1.-shore,weight*max(fill,1.-shore));
+    ocean = mix(ocean,1.-shore,weight*max(shelf,max(fill,1.-shore)));
     night *= 1.-weight*(1.-shore);
     // Signed survey posts, or the resident ETOPO5 grid while streaming.
     vec2 d=degrees-elevationFrame.xy;
@@ -322,7 +331,7 @@ void main() {
     float shade=clamp(dot(slope,vec2(-.83,.56))*2.45,-.55,.47);
     vec3 upland=mix(vec3(.21,.325,.167),vec3(.52,.39,.255),smoothstep(220.,2400.,h));
     upland=mix(upland,vec3(.86,.91,.94),smoothstep(2900.,5500.,h));
-    float material=.31;
+    float material=.31*(1.-shelf);
     if(surveyed){
       // A diffuse north-west fill keeps the ridge topology legible at
       // local noon. Direct light follows the physical solar direction.
@@ -340,7 +349,7 @@ void main() {
       float snow=smoothstep(cover-650.,cover+320.,h)*smoothstep(.28,.92,rise);
       vec3 geology=mix(cliff,vec3(.704,.79,.84),snow);
       upland=mix(upland,geology,alpine);
-      material+=.48*alpine;
+      material+=.48*alpine*(1.-shelf);
       // Preserve light relief beneath the separately credited imagery.
       reliefLight+=.32*shade*amount*(1.-inlandWater)*(1.-ocean);
       terrainTone=amount*alpine*(1.-inlandWater)*(1.-ocean);

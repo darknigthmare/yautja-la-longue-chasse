@@ -41,6 +41,21 @@ Les dalles valides sont compactées avant stockage. L’adresse IP et les numér
 >
 > The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90.
 
+## Antarctique
+
+> Data from the SCAR Antarctic Digital Database, 2026
+
+© SCAR, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Les deux jeux de polygones de l’édition du 12 novembre 2026 sont adaptés dans le jeu.
+
+- Gerrish, L., Ireland, L., Fretwell, P., Cooper, P., & Skachkova, A. (2026). [High resolution vector polygons of the Antarctic coastline](https://doi.org/10.5285/1c81cf24-576f-43df-be72-a5c7dbb51ffb) (Version 7.13) [Data set]. NERC EDS UK Polar Data Centre.
+- Gerrish, L., Ireland, L., Fretwell, P., Cooper, P., & Skachkova, A. (2026). [Medium resolution vector polygons of the Antarctic coastline](https://doi.org/10.5285/96ffb7ba-69a9-4ec3-aede-07e746f1555a) (Version 7.13) [Data set]. NERC EDS UK Polar Data Centre.
+
+Le [générateur](../../scripts/spee-antarctique.py) lit les deux archives originales en projection stéréographique polaire sud EPSG:3031. Il arrondit les sommets au décimètre, enlève les segments sans longueur, fusionne les limites communes et découpe les grandes arêtes. Les segments restent interrogeables dans des cellules de 2 km avec une marge de 150 m sur les fronts marins. Deux surfaces qui se touchent restent praticables de part et d’autre de leur limite.
+
+Le jeu embarque le tracé général et charge jusqu’à quatre des 868 secteurs détaillés de 64 km de côté autour du pilote. Les changements attendent la fin de la marche ou du poser. Le rendu reprojette le tracé pour la caméra. Au fort zoom, il utilise la distance au rivage pour distinguer l’eau de la glace sur un même pixel.
+
+Les 125 867 hauteurs de secours sont tirées du relief de surface NOAA ETOPO 2022 à 60 secondes d’arc. Elles sont rééchantillonnées tous les 4 km et prolongées par le poste positif le plus proche là où l’interpolation rencontrerait le fond marin. Une mesure de surface positive plus fine prend le relais quand elle est disponible. La banquise saisonnière et les déplacements récents du front ne sont pas simulés. L’arrondi des coordonnées ne donne aucune garantie sur la précision du relevé de terrain. Utilisation ludique uniquement.
+
 ## Habitat et activité
 
 - **quartiers** — DLR, [World Settlement Footprint® 3D v02](https://download.geoservice.dlr.de/WSF3D/files/global/), CC BY 4.0. Esch et al. (2022), [Remote Sensing of Environment 270, 112877](https://doi.org/10.1016/j.rse.2021.112877). Occupation du sol de 2017 à 2019 et hauteurs de 2011 à 2013. Agrégation et quantification des fractions bâties et hauteurs à partir d’une grille de 2,8 secondes d’arc, à plusieurs niveaux de détail. Les volumes, toits et façades sont des interprétations. Fiche `fabric.json`, outil `spee-world-fabric.py`.

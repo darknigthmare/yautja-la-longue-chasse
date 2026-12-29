@@ -1,6 +1,6 @@
 import {basinHeight} from './earthBasins.ts';
 import {depthAt} from './earthCuts.ts';
-import {groundDetail,withOriginalHeights,measuredBank,planetDemRevision} from './planetDEM.ts';
+import {groundDetail,withOriginalHeights,measuredBank,polarSurface,planetDemRevision} from './planetDEM.ts';
 import {latticePlace,townAt} from './streamedRegions.ts';
 import {marineMargin} from './planetShore.ts';
 import {surfaceWater,waterRange} from './earthWater.ts';
@@ -154,6 +154,7 @@ export function surfaceBiome(lat:number,lon:number,height:number,wet=height===0)
 }
 
 export type SurfacePoint={
+  polar?:number;surveyedIce?:boolean;iceFallback?:boolean;
   height:number;wet:boolean;shore:number;harbour?:number;inland?:'lake'|'river';flow?:number;width?:number;lateral?:number;
   name?:string;waterGrid?:number;estimated?:boolean;reservoir?:boolean;referenceLevel?:number;
 };
@@ -275,8 +276,12 @@ export function surfacePoint(lat:number,lon:number):SurfacePoint{
   }
   // Cut only the final dry ground, after DEM and bank blending. Altering
   // measuredGround itself would lower river axes and surveyed quay levels.
-  const tile=oldSurface?undefined:tileBank(lat,lon);
-  const ground=tile?tilePoint(lat,lon,tile):worldPoint(lat,lon);
+  const polar=lat< -60&&!oldSurface?polarSurface(lat,lon):undefined;
+  const tile=oldSurface||polar&&polar.code!==1?undefined:tileBank(lat,lon);
+  // A generic sea polygon often includes the ice shelf itself. Only
+  // terrestrial inland water can supplement the SCAR survey here.
+  const ground=tile&&(!polar||tile.kind&&tile.kind!=='ocean')
+    ?tilePoint(lat,lon,tile):worldPoint(lat,lon,polar);
   if(!ground.wet&&ground.shore>=12){
     const depth=depthAt(lat,lon);
     if(depth>0)ground.height=Math.min(ground.height,Math.max(.1,ground.height-depth));
@@ -288,9 +293,20 @@ export function surfacePoint(lat:number,lon:number):SurfacePoint{
   }
   return ground;
 }
-function worldPoint(lat:number,lon:number):SurfacePoint {
-  const sea=marineMargin(lat,lon);
-  const shore=sea*6000;
+function worldPoint(lat:number,lon:number,
+  polar=lat< -60&&!oldSurface?polarSurface(lat,lon):undefined):SurfacePoint {
+  const shore=polar?.shore??marineMargin(lat,lon)*6000;
+  const sea=shore/6000;
+  if(polar&&polar.code>1){
+    // Floating, perennial ice is load-bearing in this world. The sea
+    // remains below it. A negative seabed post never describes its top.
+    const tile=groundDetail(lat,lon);
+    const base=polar.elevation??Math.max(1,planetHeight(lat,lon));
+    const measured=!!tile&&tile.height>0;
+    const height=measured?lerp(base,tile.height,tile.weight):base;
+    return {height,wet:false,shore,polar:polar.code,surveyedIce:polar.fine,
+      iceFallback:!measured||tile.weight<1};
+  }
   const body=inlandWater(lat,lon);
   const lake=oldSurface&&body&&body.level<.1?{...body,level:.1}:body;
   const post=oldSurface?undefined:measuredBank(lat,lon);
@@ -299,7 +315,7 @@ function worldPoint(lat:number,lon:number):SurfacePoint {
     return {height:lake.level,wet:true,shore:Math.min(-.00001,lake.distance),inland:'lake',
       name:lake.name,estimated:lake.estimated,reservoir:lake.reservoir,referenceLevel:lake.referenceLevel};
   }
-  if(sea<=0)return {height:0,wet:true,shore};
+  if(sea<=0)return polar?{height:0,wet:true,shore,polar:0,surveyedIce:polar.fine}:{height:0,wet:true,shore};
   const attenuation=Math.max(.000001,smooth(sea));
   const raw=planetHeight(lat,lon);
   let height=measuredGround(lat,lon,groundShape(lat,lon,attenuation,raw));
@@ -341,7 +357,7 @@ function worldPoint(lat:number,lon:number):SurfacePoint {
     return {height,wet:false,shore:Math.min(shore,lake.distance),inland:'lake',name:lake.name,
       estimated:lake.estimated,reservoir:lake.reservoir,referenceLevel:lake.referenceLevel};
   }
-  return {height,wet:false,shore};
+  return polar?{height,wet:false,shore,polar:polar.code,surveyedIce:polar.fine}:{height,wet:false,shore};
 }
 export function surfaceHeight(lat:number,lon:number){return surfacePoint(lat,lon).height;}
 export function surfaceWet(lat:number,lon:number){return surfacePoint(lat,lon).wet;}

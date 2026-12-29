@@ -18,10 +18,12 @@ type Read=(lat:number,lon:number)=>DemDetail|null;
 /** Use the same point as the course marker. The chart may display its
  * centre while the selected point remains elsewhere. At sea the surface
  * is the water plane, not the height of the seabed. */
-export function pinSurvey(p:LatLon,msl:number){
+export function pinSurvey(p:LatLon,msl:number,iceFallback=false){
   const sample=groundDetail(p.lat,p.lon);
   const local=sample&&sample.weight>0?sample:undefined;
   const mixed=!!local&&local.weight<1;
+  if(iceFallback&&(!local||local.height<=0))return {...altimetry({...p,altitude:msl}),
+    mixed:false,crest:undefined,source:'NOAA ETOPO 2022 · glace',resolution:4000};
   return {...altimetry({...p,altitude:msl}),mixed,crest:local?.crest,source:local?.source??RELIEF_SOURCE,
     resolution:local?.resolutionM??Math.round(111132*RELIEF_STEP_DEG)};
 }
