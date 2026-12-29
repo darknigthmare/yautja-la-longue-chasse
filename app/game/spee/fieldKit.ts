@@ -124,7 +124,8 @@ export function fieldDeposits(observer:Observer,state:Kit,distance=32):Deposit[]
       const route=inverseGeo(observer,p);
       if(route.metres>radius||state.depleted.includes(id)||!clearShip(observer,p)||!safe(p,.65))continue;
       if(state.sites.length&&baseRoof(state,p,1.65)!==null)continue;
-      const {height}=surfacePoint(lat,lon);
+      const {height,polar}=surfacePoint(lat,lon);
+      if((polar??0)>1)continue; // Floating ice cannot expose a bedrock deposit.
       const material=supplies[Math.floor(random()*supplies.length)];
       result.push({...p,id,height,material,...route});
     }

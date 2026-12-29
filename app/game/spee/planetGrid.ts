@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {splitIce} from './iceFront.ts';
 import {parcelAt,parcelTint} from './farmland.ts';
 import type { Visibility } from './Visibility.ts';
 import {undulation} from './earthDatum.ts';
@@ -70,10 +71,10 @@ export function tangent(lat:number,lon:number) {
   }
   function project(x:number,z:number) {
     const {lat,lon,length,offset,up,south,y}=foot(x,z);
-    const {height,wet,shore,harbour,inland,flow,width,lateral}=surfacePoint(lat,lon);
+    const {height,wet,shore,harbour,inland,flow,width,lateral,polar}=surfacePoint(lat,lon);
     const h=height+offset;
     return {x:x+x*h/length,y:y+height*up,z:z+south*h,
-      lat,lon,height,wet,shore,harbour,inland,flow,width,lateral,biome:surfaceBiome(lat,lon,height,wet)};
+      lat,lon,height,wet,shore,harbour,inland,flow,width,lateral,polar,biome:surfaceBiome(lat,lon,height,wet)};
   }
   return {matrix,inverse,project,foot,geoidHeight};
 }
@@ -114,8 +115,17 @@ export class GroundRing {
   private cursor=0;
   private priming=false;
   readonly stats={tiles:0,drawn:0,triangles:0,submitted:0,reused:0,sampled:0,compacted:0};
-  readonly gpuBytes:number;
-  readonly cpuBytes:number;
+  private readonly coreGPU:number;
+  private readonly coreCPU:number;
+  private front?:ReturnType<typeof splitIce>;
+  private hasIce=false;
+  get gpuBytes(){return this.coreGPU+(this.front?.gpu??0);}
+  get cpuBytes(){return this.coreCPU+(this.front?.cpu??0);}
+  get iceMesh(){return this.front?.mesh;}
+  dispose(){
+    this.front?.dispose();this.front=undefined;
+    this.geometry.dispose();
+  }
   get warmCount(){return this.warm.size;}
   cancelForecast(){
     this.warm.clear();this.warmX=Infinity;this.cursor=0;this.priming=false;
@@ -144,8 +154,8 @@ export class GroundRing {
     geo.setAttribute('fineNormal',this.fineNormal);
     geo.setAttribute('parentNormal',this.parentNormal);
     geo.setIndex(this.indices);
-    this.gpuBytes=Object.values(geo.attributes).reduce((n,a)=>n+a.array.byteLength,this.indices.array.byteLength);
-    this.cpuBytes=this.gpuBytes+this.complete.byteLength;
+    this.coreGPU=Object.values(geo.attributes).reduce((n,a)=>n+a.array.byteLength,this.indices.array.byteLength);
+    this.coreCPU=this.coreGPU+this.complete.byteLength;
     this.indices.setUsage(T.DynamicDrawUsage);
     for(const attr of Object.values(geo.attributes)){
       if(attr instanceof T.BufferAttribute)attr.setUsage(T.DynamicDrawUsage);
@@ -220,6 +230,7 @@ export class GroundRing {
     this.stats.reused=this.stats.sampled=this.stats.compacted=0;
     const next=coverRevision();
     if(chart!==this.chart){
+      this.hasIce=false;
       this.cancelForecast();
       this.refresh=capacity;
     }else if(this.coverRevision!==next)this.refresh=0;
@@ -299,7 +310,9 @@ export class GroundRing {
         if(hit)this.stats.reused++;else this.stats.sampled++;
         this.position.setXYZ(k,p.x,p.y,p.z);
         this.grid.setXY(k,i*s,j*s);
-        this.harbour.setXY(k,p.height,p.harbour??0);
+        const shelf=(p.polar??0)>1;
+        if(shelf)this.hasIce=true;
+        this.harbour.setXY(k,p.height,shelf?-1:p.harbour??0);
         this.color(k,p);
         // Encode the centreline in normal form. Interpolating a common
         // intercept rather than unrelated endpoint distances lets one
@@ -363,7 +376,10 @@ export class GroundRing {
         tile.box.expandByScalar(.40);
       }
     }
-    this.stats.triangles=count/3;
+    this.front?.dispose();
+    this.front=this.hasIce&&s<=128?splitIce(this.geometry,index,this.tiles,this.mesh.material as T.Material):undefined;
+    if(this.front)this.mesh.add(this.front.mesh);
+    this.stats.triangles=this.front?this.front.remaining+this.front.triangles:count/3;
     if(moved)this.cancelForecast();
   }
 
@@ -373,7 +389,8 @@ export class GroundRing {
     stats.tiles=stats.drawn=0;
     for(let i=0;i<this.tiles.length;i++){
       const tile=this.tiles[i];
-      if(tile.end===tile.start)continue;
+      const face=this.front?.spans[i];
+      if(tile.end===tile.start&&(!face||face.end===face.start))continue;
       stats.tiles++;
       if(visibility&&world&&!visibility.staticBox(tile.key,tile.world.copy(tile.box).applyMatrix4(world)))continue;
       stats.drawn++;mask|=1<<i;
@@ -388,7 +405,7 @@ export class GroundRing {
       count+=end-start;
     }
     this.geometry.setDrawRange(0,count);
-    stats.submitted=count/3;
+    stats.submitted=count/3+(this.front?.select(mask)??0);
     if(count){
       this.indices.clearUpdateRanges();
       this.indices.addUpdateRange(0,count);

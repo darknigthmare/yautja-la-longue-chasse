@@ -67,6 +67,9 @@ void main(){
   vec2 cells=abs(gridPoint-center)/stepM;
   float blend=smoothstep(13.,17.,max(cells.x,cells.y));
   blend=max(blend,smoothstep(1.25,2.,heightScale/stepM));
+  // A floating shelf ends in a vertical wall. Its two surfaces cannot
+  // be averaged into a single ramp when one parent corner is underwater.
+  if(min(harbour.y,harbour.w)<-.001&&abs(harbour.y-harbour.w)>.001)blend=0.;
   vec3 p=mix(position,coarser.xyz,blend);
   world=(modelMatrix*vec4(p,1.)).xyz;
   hillside=mat3(modelMatrix)*mix(fineNormal,parentNormal,blend);
@@ -151,7 +154,9 @@ void main(){
   // A quay wall keeps its geometric normal. On natural slopes follow
   // the measured neighbours, including across a ring's moving boundary.
   vec3 faceNormal=normalize(cross(dFdx(world),dFdy(world)));
-  vec3 normal=normalize(mix(hillside,faceNormal,smoothstep(.22,.96,dock.y)));
+  float shelf=smoothstep(.0001,.004,-dock.y);
+  float escarpment=shelf*(1.-smoothstep(.17,.79,dot(faceNormal,up)));
+  vec3 normal=normalize(mix(hillside,faceNormal,max(escarpment,smoothstep(.22,.96,dock.y))));
   float slope=1.-clamp(dot(up,normal),0.,1.);
   float light=dot(sunlight,up);
   float day=smoothstep(-.16,.22,light);
@@ -168,7 +173,7 @@ void main(){
   float surf=clamp(.65*fwidth(shore),.054,120.);
   // The last wave runs up the sand and drains; the modelled shore, and what the hunter may walk on, stay put.
   float tide=shore,along=.5,swash=0.;
-  float sandy=(1.-inland)*(1.-river)*(1.-smoothstep(.0,.3,dock.y));
+  float sandy=(1.-inland)*(1.-river)*(1.-smoothstep(.0,.3,dock.y))*(1.-shelf);
   if(weatherTier>0&&sandy>.01&&reach<190.&&abs(shore)<40.){
     along=textureLod(noiseMap,metric/47.,0.).r;
     swash=swashReach(along,clockTime)*sandy*(1.-smoothstep(70.,190.,reach));
@@ -182,6 +187,8 @@ void main(){
   float masonry=harbourWeight*(1.-smoothstep(4.,13.,dock.x));
   if(dockCenter.z>0.&&masonry>.95&&shore<0.&&dock.x>.005&&length(metric-dockCenter.xy)<dockCenter.z)discard;
   dry=mix(dry,heel,masonry);
+  // Only the lowest decimetres of an exposed front meet the water.
+  dry=mix(dry,smoothstep(.025,.16,dock.x),shelf);
   float beach=1.-smoothstep(.0,2.+min(1200.,reach*.019),abs(shore));
   vec3 base=palette.rgb;
   vec3 lights=vec3(0.);
@@ -284,6 +291,39 @@ void main(){
       ground+=vec3(.02,.047,.07)*veins*frost;
       normal=normalize(normal+vec3(fine.g+bed.g-1.,0.,fine.b+bed.b-1.)*.22*detail);
       if(reach<19.) ground*=1.-.58*texture2D(contacts,(metric-coverCenter)/51.2+.5).r*(1.-smoothstep(11.,19.,reach));
+      if(shelf>.001){
+        // Wind sculpts long ridges into the snow. On a vertical face,
+        // project the strata along the surveyed edge and height above sea.
+        vec2 drift=twist*metric;
+        float fluting=texture2D(noiseMap,drift/vec2(2.4,18.)+.31*bed.r).r;
+        vec4 furrow=texture2D(noiseMap,drift/vec2(.51,7.3)+.21*fluting).rgba;
+        vec3 cap=mix(vec3(.64,.776,.846),vec3(.967,.982,1.),smoothstep(.12,.87,
+          .38*fluting+.23*patchwork.r+.23*bed.r+.16*furrow.r));
+        cap+=.061*(fine.r+furrow.a-1.)*close;
+        ground=mix(ground,cap,shelf*(1.-photo*.91));
+        normal=normalize(normal+shelf*vec3(furrow.g-.5,0.,.26*(furrow.b-.5))*.15*close);
+        if(escarpment>.001){
+          vec2 wall=vec2(dot(metric,vec2(.819,.574)),dock.x);
+          vec2 bend=vec2(texture2D(noiseMap,wall/vec2(63.,121.)).r,
+            texture2D(noiseMap,wall/vec2(119.,55.)+vec2(.42,.18)).r)-.5;
+          wall+=bend*vec2(2.4,1.3);
+          vec4 mass=texture2D(noiseMap,wall/vec2(31.3,96.)+bend.y*.14);
+          vec4 column=texture2D(noiseMap,wall/vec2(14.,42.)+.102*mass.r);
+          vec4 layers=texture2D(noiseMap,wall/vec2(47.,3.75)+column.r*vec2(.08,.127));
+          vec4 ribs=texture2D(noiseMap,wall/vec2(2.67,17.4)+.17*column.r+.008*layers.r);
+          float cleft=abs(.67*column.r+.33*mass.r-.385+.03*(ribs.r-.5));
+          float fissure=(1.-smoothstep(.007,.026+fwidth(cleft),cleft))*smoothstep(.13,.5,mass.r);
+          float whitening=smoothstep(.04,.975,.46*mass.r+.31*column.r+.13*layers.r+.10*ribs.r);
+          float chill=1.-smoothstep(.12,15.,dock.x+1.6*mass.r);
+          vec3 blueIce=mix(vec3(.29,.571,.678),vec3(.943,.969,.988),whitening);
+          blueIce*=vec3(1.)-chill*vec3(.41,.19,.09);
+          blueIce*=1.+.145*(layers.r-.5)+.058*(ribs.a-.5)-.28*fissure;
+          float foam=1.-smoothstep(.09,.65,dock.x+.24*(ribs.r-.4));
+          ground=mix(ground,mix(blueIce,vec3(.865,.94,.984),foam*.7),escarpment);
+          vec3 tangent=normalize(cross(up,faceNormal));
+          normal=normalize(faceNormal+tangent*(ribs.g-.5)*.24+up*(layers.b-.5)*.15);
+        }
+      }
       if(masonry>.001) {
         float apron=(1.-smoothstep(9.,14.,shore))*masonry;
         float face=max(smoothstep(.004,.14,slope),1.-smoothstep(.6,2.,dock.x));

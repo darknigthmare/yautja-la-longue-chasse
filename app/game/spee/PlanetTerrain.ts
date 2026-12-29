@@ -155,7 +155,7 @@ export class PlanetGround {
         const ring=this.rings.get(index)!;
         if(index!==landing)ring.cancelForecast();
         if(this.clock-last<45&&retained++<limit-s.active)continue;
-        ring.geometry.dispose();
+        ring.dispose();
         ring.mesh.removeFromParent();
         this.rings.delete(index);this.lastUsed.delete(index);
         this.stats.evicted++;
@@ -326,6 +326,7 @@ export class PlanetGround {
       ring.update(chart,eye.x,eye.z,i===first,visibility,this.root.matrix,parent);
       parent=ring;
       visibility?.buffer(ring.geometry,ring.mesh.visible);
+      if(ring.iceMesh)visibility?.buffer(ring.iceMesh.geometry,ring.mesh.visible&&ring.iceMesh.visible);
       const counters=ring.stats;
       stats.active++;
       stats.tiles+=counters.tiles;stats.drawn+=counters.drawn;
@@ -403,7 +404,7 @@ export class PlanetGround {
     this.grass.dispose();this.crops.dispose();
     this.woods.dispose();
     this.woodland.dispose();this.scans.dispose();
-    for(const ring of this.rings.values()) ring.geometry.dispose();
+    for(const ring of this.rings.values()) ring.dispose();
     this.rings.clear();this.lastUsed.clear();this.stats.active=0;this.account();
     this.root.clear();
   }

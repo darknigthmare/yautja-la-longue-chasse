@@ -3,7 +3,7 @@ import {armDelivery,atPod,boardPod,cancelDelivery,deliveryBlock,deliveryInfo,del
   occupiesDeck,rebaseDelivery,STANDBY,stepDelivery,validDelivery,type DeliveryMode,type FlightDrop} from './planetInsertion.ts';
 import type {Register} from './earthRegister.ts';
 import type {FlagshipHullSpec} from '../systems/flagshipHulls';
-import {CLASSIC_HULL} from './hull.ts';
+import {CLASSIC_HULL,footprintRadius} from './hull.ts';
 import {clampFlightCoefficient} from '../systems/flagshipHulls.ts';
 import {floodAt,floodBlock,floodFor,type Flood} from './earthFlood.ts';
 import { beginRecall, cancelRecall, rebaseRecall, recallInfo, recallMotion, stepRecall,
@@ -41,7 +41,7 @@ export type PlanetFlight=Omit<PlanetFrame,'payload'|'dt'|'scan'|'entryHeat'|'rec
   assist:'ascend'|'descend'|null;guideAltitude:number;route:Turn[];
   recovery?:'water'|'slope'|'building';obstacle?:'water'|'slope'|'hull'|'building'|'flood'|'train';
   operation?:FlightOperation;recall?:FlightRecall;recallIssue?:'terrain'|RecallHazard;
-  refusal?:'Aucun passage vers le relevé'|'Aire devenue impraticable'|'Façade · remonte la coque';
+  refusal?:'Aucun passage vers le relevé'|'Aire devenue impraticable'|'Façade · remonte la coque'|'Front glaciaire · remonte la coque';
 };
 export const FLIGHT_KEY='spee.earth.free-flight.v2';
 const LEGACY_KEY='spee.earth.free-flight.v1';
@@ -433,7 +433,7 @@ export function flightInfo(s:PlanetFlight,spec:FlagshipHullSpec=CLASSIC_HULL) {
   const tunnel=s.onFoot&&!train?passageHint(s):undefined;
   const feedback=s.obstacle==='train'?'Voie occupée · laisse passer la rame':s.obstacle==='flood'?'Passage fermé · voie haute à l’est':s.obstacle==='water'?'Rive atteinte':s.obstacle==='slope'?'Pente trop forte':
     s.obstacle==='building'?'Bâtiment':s.obstacle==='hull'?s.spear?'Pétales déployés':s.drop?'Paroi de la capsule':'Coque du vaisseau':'Rejoins le vaisseau';
-  const wall=s.refusal==='Façade · remonte la coque';
+  const wall=s.refusal==='Façade · remonte la coque'||s.refusal==='Front glaciaire · remonte la coque';
   const room=s.onFoot&&!s.deck?walkSurface(fieldKit().snapshot(),s)?.room:undefined;
   const ready=s.onFoot?canBoard(s):!s.landing&&!block&&!wall;
   const prompt=s.onFoot?(s.deck?deckName[s.deck]+' · '+(s.obstacle?feedback:s.deck==='inside'||s.deck==='steps'?'R · Refaire le trajet':'H · Treuil'):room?bays[room].name+' · U Équipement':ready?'Remonter à bord':feedback):
@@ -565,8 +565,28 @@ function horizontalStep(s:PlanetFlight,c:FlightControls,limit:number,dt:number,p
   return (old+s.speed)*.5*dt/(1+s.altitude/R);
 }
 
+/** Trace the actual hull sections before the pilot reaches a shelf edge.
+ * Standing water has no solid floor at the height of the ice. Keep a low
+ * approach on the sea side until the landing gear clears the top. */
+function shelfTop(p:LatLon,heading:number,spec:FlagshipHullSpec,
+  sample:ReturnType<typeof surfacePoint>,lastGround:number){
+  if((sample.polar??0)>1)return sample.height-lastGround>1?sample.height:null;
+  if(sample.polar!==0||sample.shore< -footprintRadius(spec))return null;
+  let ceiling:number|null=null;
+  for(const section of spec.silhouette.sections){
+    const distance=Math.hypot(section.halfWidth,section.z);
+    const bearing=Math.atan2(section.halfWidth,-section.z);
+    for(const angle of [heading-bearing,heading+bearing]){
+      const q=advanceGeo(p,angle,distance);
+      const h=surfacePoint(q.lat,q.lon);
+      if((h.polar??0)>1)ceiling=Math.max(ceiling??0,h.height);
+    }
+  }
+  return ceiling;
+}
+
 function sweep(s:PlanetFlight,altitude:number,distance:number,path:ReturnType<typeof inverseGeo>|null,
-  arrived:boolean|null,course=s.course,offset?:number){
+  arrived:boolean|null,spec:FlagshipHullSpec,course=s.course,offset?:number){
   const origin=s.altitude;
   // Below the highest possible terrain, sweep short sections of the
   // projected geodesic instead of checking only the end of a time warp.
@@ -576,12 +596,16 @@ function sweep(s:PlanetFlight,altitude:number,distance:number,path:ReturnType<ty
   for(let piece=1;piece<=pieces;piece++) {
     const p=advanceGeo(s,course,length/pieces);
     const next=arrived&&piece===pieces?s.target!:p;
-    const ground=height(next);
+    const polar=next.lat< -60&&Math.min(altitude,origin)<2500?surfacePoint(next.lat,next.lon):undefined;
+    const ground=polar?.height??height(next);
     // In the upper atmosphere an inertial coast keeps ellipsoidal height,
     // even over a changing geoid. At low altitude the pilot holds MSL.
     const delta=offset===undefined?0:offset-undulation(next.lat,next.lon);
     const y=origin+(altitude-origin)*piece/pieces+delta;
-    const deck=y-ground<2000?roof(next):null;
+    const roofTop=y-ground<2000?roof(next):null;
+    const ice=polar?shelfTop(next,s.heading,spec,polar,s.altitude-s.agl):null;
+    const wall=ice!==null&&(roofTop===null||ice>roofTop);
+    const deck=wall?ice:roofTop;
     if(length&&deck!==null&&Math.max(s.altitude,y)<deck+FLOOR-.001){
       // A facade is a wall, not a step in the height field. Hold the last
       // clear coordinate and climb under normal thrust before crossing it.
@@ -591,7 +615,7 @@ function sweep(s:PlanetFlight,altitude:number,distance:number,path:ReturnType<ty
       if(path)s.guideAltitude=Math.max(s.guideAltitude,deck+12);
       else {
         release(s);interruptOperation(s);
-        s.refusal='Façade · remonte la coque';
+        s.refusal=wall?'Front glaciaire · remonte la coque':'Façade · remonte la coque';
       }
       return false;
     }
@@ -616,9 +640,9 @@ function fly(s:PlanetFlight,c:FlightControls,elapsed:number,spec:FlagshipHullSpe
   if(path) s.rate=Math.min(s.rate,1+Math.floor(Math.sqrt(path.metres/5)));
   const dt=elapsed*s.rate;
   const altitude=verticalStep(s,c.lift,env.vertical,dt);
-  const distance=s.refusal==='Façade · remonte la coque'?0:horizontalStep(s,c,env.horizontal,dt,path,spec);
+  const distance=s.refusal==='Façade · remonte la coque'||s.refusal==='Front glaciaire · remonte la coque'?0:horizontalStep(s,c,env.horizontal,dt,path,spec);
   const arrived=path&&path.metres<=Math.max(.1,distance);
-  if(!sweep(s,altitude,distance,path,arrived))return dt;
+  if(!sweep(s,altitude,distance,path,arrived,spec))return dt;
   if(arrived) {
     stop(s);
     if(s.operation?.phase==='approach')beginDescent(s,spec);
@@ -750,7 +774,7 @@ function flyManual(s:PlanetFlight,c:FlightControls,seconds:number,linked:boolean
     s.speed=Math.hypot(v.east,v.north);
     if(s.speed)s.course=compass(Math.atan2(v.east,v.north));
     s.vertical=v.up;
-    sweep(s,v.altitude,v.distance,null,false,v.bearing,shift);
+    sweep(s,v.altitude,v.distance,null,false,spec,v.bearing,shift);
     if(crossed){
       const used=i*slice+wall;
       return {wall:used,simulated:used*s.rate,crossed:true};
@@ -886,7 +910,7 @@ function checkFlight(value:unknown,legacy:boolean,ignoreBuildings:boolean,spec:F
     !finite(s.charge,0,100)||!['ascend','descend',null].includes(s.assist)||
     ![s.onFoot,s.thermal,s.third,s.cloak,s.mask,s.auto,s.braking,s.landing,s.orbitEntry].every(x=>typeof x==='boolean')||
     (s.thermal||s.cloak)&&(!s.mask||!s.charge)||[s.auto,s.landing,s.assist,s.braking].filter(Boolean).length>1||
-    s.refusal!==undefined&&!['Aucun passage vers le relevé','Aire devenue impraticable','Façade · remonte la coque'].includes(s.refusal)||
+    s.refusal!==undefined&&!['Aucun passage vers le relevé','Aire devenue impraticable','Façade · remonte la coque','Front glaciaire · remonte la coque'].includes(s.refusal)||
     s.recovery!==undefined&&(s.onFoot||!['water','slope','building'].includes(s.recovery))||
     s.obstacle!==undefined&&(!s.onFoot||!['water','slope','hull','building','flood','train'].includes(s.obstacle))||
     !Array.isArray(s.route)||s.route.length>MAX_TURNS||!s.onFoot&&s.route.length>0||
