@@ -28,6 +28,12 @@ En vol ou à pied sur la Terre, mets le jeu en pause et ouvre **Écosystème**. 
 
 Sur la côte californienne, regarde au-dessus des taillis pour distinguer les grands séquoias. Les racines des palétuviers donnent plus de largeur au pied des arbres des Sundarbans. Dans le Kimberley, les eucalyptus partagent la savane avec les boabs. Les marais des Everglades, les forêts boréales et le Sonora disposent respectivement de cyprès chauves, de bouleaux et de saguaros. La [fiche des sources](SPEE_Terre_Sources_21.md) explique ce qui est mesuré et ce que simule le jeu.
 
+### Marcher dans la végétation
+
+En sortie de navette, approche à pied d’une limite de culture, d’un bois ou d’une plage. Le sol nu laisse apparaître des mottes, des feuilles, du sable ou des pierres. Le couvert local et la hauteur d’eau guident le choix. Une matière plus précise apparaît progressivement à mesure que le sol occupe l’écran. Les parcelles et les routes déjà relevées gardent la priorité.
+
+Dans l’herbe, recule d’un pas pour voir les tiges se relever. Chaque pied laisse le couvert couché pendant environ 3,2 secondes. Le rayon des touffes animées atteint 30 m en automatique et 44 m en qualité haute. En qualité économique, les petites rosettes et les graminées basses restent visibles. **T** écarte les grandes herbes du rendu thermique. Les pas ne creusent pas la Terre.
+
 ### Suivre un animal sur Terre
 
 Sur la piste, regarde la forme des traces. Une empreinte de félin, les longues pattes d’un animal qui bondit et la sole arrondie d’un éléphant donnent des indices différents. Avec le masque en place, vise une trace de près en optique et presse **L**. Chaque relevé utilise cinq points. Passe en thermique avec **T** pour chercher l’animal dans les herbes. Vise-le et presse à nouveau **L**. Le **carnet** (**K**) rapproche les deux observations si elles se rapportent au même individu.
@@ -270,6 +276,7 @@ Le contrôle de marche prépare les prérequis de reconnaissance puis place la c
 | Scénario | Critère contrôlé |
 |---|---|
 | Milieux | Les 847 écorégions sont représentées sur la grille à 30″. Contrôle du contenu des 463 secteurs, des 14 biomes et des 12 silhouettes végétales sur deux variantes et trois niveaux de détail. |
+| Sol et prairies | [14 matériaux](../../tests/spee-earth-beds.test.mjs), [trois niveaux de végétation](../../tests/spee-earth-tufts.test.mjs) et [rendu WebGL hors connexion](../../tests/spee-earth-underfoot.test.mjs). Le même relief sert aux contrôles de couleur, de mouvement, de visibilité et de libération des textures. |
 | Mammifères terrestres | [Milieux, anatomie, empreintes et sauvegarde](../../tests/spee-earth-wildlife.test.mjs). [Rendu hors ligne](../../tests/spee-earth-skins.test.mjs) des silhouettes et des modèles en optique et en thermique. Avec `SPEE_EARTH_ALL=1` et Chromium, les 89 modèles passent devant la même caméra pour contrôler gabarit et mémoire. |
 | Contrats de Terre | [144 parcours](../../tests/fixtures/spee-terre-v171.json) dans 21 régions. 361 objectifs et 55 duels. Sur le relief fourni, les seize orientations suffisent dans chaque cas. 42 197 pas de 100 ms pour le parcours de référence, 4 088 ordres, 50 trophées. |
 | ARGOS | Deux issues après capture. Évasion par les pièces de la base, puis sur une autre partie, sauvetage et retour pour le matériel. |

@@ -517,6 +517,7 @@ export class PlanetView {
     this.ground.woods.reach=woods[this.film?.tier??'eco'];
     this.ground.crops.reach=farms[this.film?.tier??'eco'];
     this.ground.woodland.reach={eco:224,auto:480,high:760}[this.film?.tier??'eco'];
+    this.ground.bedLimit={eco:1,auto:2,high:3}[this.film?.tier??'eco'];
     this.ground.grass.reach=this.film?.tier==='high'?44:this.film?.tier==='auto'?30:0;
     this.ground.update(frame,this.sun,frame.time,this.visibility);
     this.city.extent(this.film?.tier??'eco');

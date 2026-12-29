@@ -32,12 +32,11 @@ vec3 articulated(){
 }
 `;
 
-function skin(){
-  const mat=new T.MeshLambertMaterial({vertexColors:true});
+function articulated<TMaterial extends T.Material>(mat:TMaterial){
   mat.onBeforeCompile=program=>{
     program.vertexShader=gait+program.vertexShader.replace('#include <begin_vertex>','vec3 transformed=articulated();');
   };
-  mat.customProgramCacheKey=()=> 'fauna-regional';
+  mat.customProgramCacheKey=()=> 'fauna-regional-'+mat.type;
   return mat;
 }
 
@@ -69,7 +68,8 @@ type Batch=T.InstancedMesh<T.BufferGeometry,T.Material>;
 export class WildlifeLod{
   readonly root=new T.Group();
   private readonly models=new Map<RegionalKind,Batch>();
-  private readonly summer=skin();
+  private readonly summer=articulated(new T.MeshLambertMaterial({vertexColors:true}));
+  private readonly depth=articulated(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking}));
   private readonly thermal:T.ShaderMaterial;
   private readonly rotation=new T.Matrix4().makeRotationY(Math.PI);
   private readonly matrix=new T.Matrix4();
@@ -89,6 +89,8 @@ export class WildlifeLod{
     if(!mesh){
       mesh=new T.InstancedMesh<T.BufferGeometry,T.Material>(silhouette(kind),this.summer,capacity);
       mesh.name='fauna-'+kind;
+      mesh.customDepthMaterial=this.depth;
+      mesh.castShadow=mesh.receiveShadow=true;
       mesh.count=0;
       // The planet visibility pass already checked the complete pose envelope.
       mesh.frustumCulled=false;
@@ -140,7 +142,7 @@ export class WildlifeLod{
   dispose(){
     for(const mesh of this.models.values())this.release(mesh);
     this.models.clear();
-    this.summer.dispose();
+    this.summer.dispose();this.depth.dispose();
     this.thermal.dispose();
     this.root.removeFromParent();
   }

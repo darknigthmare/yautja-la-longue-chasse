@@ -1,22 +1,29 @@
 import * as T from 'three';
 import { cityIndexes, cityPaving } from './planetObstacles.ts';
 import { FrustumBatch } from './FrustumBatch.ts';
+import {groundAt} from './streamedRegions.ts';
+import {paving} from './earthPaving.ts';
+import {bedAt,bed,type Bed} from './earthFloor.ts';
 import { pebble } from './fieldStone.ts';
 import type { Chart } from './planetGrid.ts';
 
+/** Multiple narrow, recurved blades per crown. The broader rosettes use
+ * their own geometry. Both stay under knee height at authored scale. */
 function blades() {
   const pos:number[]=[],colors:number[]=[],index:number[]=[];
-  for(let i=0;i<6;i++) {
-    const angle=i*2.4,s=Math.sin(angle),c=Math.cos(angle);
-    const reach=.22+i*.079,height=1-i*.065,k=i*5;
+  for(let i=0;i<14;i++){
+    const angle=i*2.399963,s=Math.sin(angle),c=Math.cos(angle);
+    const reach=.17+.053*i,height=.95-.02*i-.18*Math.sin(i*9.41)**2;
+    const k=pos.length/3,khaki=i%5===1;
     const add=(l:number,w:number,y:number,t:number)=>{
       pos.push(c*l-s*w,y,s*l+c*w);
-      colors.push(t,t,t*.92);
+      colors.push(t*(khaki?1.12:.84),t,t*(khaki ? .48 : .73));
     };
-    add(.033,-.087,0,.26);add(.033,.087,0,.26);
-    add(reach*.36,-.061,height*.57,.75);add(reach*.36,.061,height*.57,.75);
-    add(reach,0,height,1.3);
-    index.push(k,k+1,k+2,k+1,k+3,k+2,k+2,k+3,k+4);
+    add(.012,-.027,0,.26);add(.012,.027,0,.26);
+    add(reach*.23,-.026,height*.59,.68);add(reach*.23,.026,height*.59,.76);
+    add(reach*.60,-.015,height*.91,.87);add(reach*.60,.015,height*.91,1.08);
+    add(reach,0,height-.25*(i/14)**2,1.31);
+    index.push(k,k+1,k+2,k+1,k+3,k+2,k+2,k+3,k+4,k+3,k+5,k+4,k+4,k+5,k+6);
   }
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));
@@ -58,7 +65,7 @@ function rosette() {
 }
 
 function coverMaterial(grass:boolean) {
-  const material=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:grass});
+  const material=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true});
   const time={value:0};
   material.customProgramCacheKey=()=>grass?'low-cover':'small-stones';
   material.onBeforeCompile=shader=>{
@@ -120,7 +127,7 @@ export class GroundCover {
   private resident=0;
   // Reuse the overlapping part of the 48 m window, including rejected
   // positions. A 6 m eastward step replaces just the exposed crescent.
-  private samples=new Array<{i:number;j:number;p:ReturnType<Chart['project']>;paved:boolean}>(48*48);
+  private samples=new Array<{i:number;j:number;p:ReturnType<Chart['project']>;paved:boolean;soil:Bed}>(48*48);
   private districts:ReturnType<typeof cityIndexes>=[];
   readonly sampling={fresh:0,reused:0};
   private submitted=0;
@@ -211,6 +218,8 @@ export class GroundCover {
     }
   }
 
+  invalidate(){this.chart=undefined;}
+
   update(chart:Chart,east:number,south:number,agl:number,time:number,thermal:boolean,camera?:T.Camera) {
     this.root.visible=agl<20;
     if(!this.root.visible) return;
@@ -253,13 +262,20 @@ export class GroundCover {
       let sample=this.samples[slot];
       if(!sample||sample.i!==i||sample.j!==j){
         const p=chart.project(x,z);
-        this.samples[slot]=sample={i,j,p,paved:cityPaving(p.lat,p.lon,surveys)};
+        const land=p.wet?'':groundAt(p.lat,p.lon)?.kind??'';
+        const soil=bedAt(p,land,p.wet?1:paving(p.lat,p.lon,land));
+        this.samples[slot]=sample={i,j,p,soil,paved:soil===bed.bare||soil===bed.loam||cityPaving(p.lat,p.lon,surveys)};
         this.sampling.fresh++;
       }else this.sampling.reused++;
       const {p}=sample;
       // Entire tufts and pebbles must clear the bank, even on high lakes.
       if((p.polar??0)>1 || p.wet || p.shore<.65 || (p.harbour&&p.harbour>.45&&p.height<13&&p.shore<13) || sample.paved) continue;
-      const style=p.biome,ice=style==='ice';
+      const soil=sample.soil;
+      const style=soil===bed.moss||soil===bed.litter?'forest':
+        soil===bed.stone||soil===bed.scree?'mountain':
+        soil===bed.frost?'ice':soil===bed.marsh?'wetland':
+        soil===bed.pasture||soil===bed.steppe||soil===bed.straw?'grass':p.biome;
+      const ice=style==='ice';
       const rocky=style==='mountain'||style==='desert'||ice;
       const rock=random()<(rocky?.19:.06);
       const clump=.7+.23*Math.sin(x*1.1+Math.sin(z*1.19))+.17*Math.sin(z*.7);
@@ -271,7 +287,8 @@ export class GroundCover {
       if(mesh.count>=mesh.instanceMatrix.count) continue;
       const height=rock?.035+random()**3*(rocky?.18:.105):.13+.28*random();
       const r=height*(rock?1.32:broad?1.11:1.04);
-      const tint=rock?stones[style]:colors[style];
+      const dry=soil===bed.straw||soil===bed.laterite||soil===bed.crust;
+      const tint=rock?stones[style]:dry?0xbe9a51:colors[style];
       color.setHex(tint).multiplyScalar(.62+random()*.66);
       if(broad){color.r*=.67;color.b*=.8;}
       matrix.makeRotationY(random()*Math.PI*2);

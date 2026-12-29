@@ -127,6 +127,8 @@ export class EarthHerd {
       const mesh = o as T.SkinnedMesh;
       if (mesh.isSkinnedMesh) {
         levels[Number(mesh.name.slice(-1))] = mesh;
+        // New arrivals can be visible between the periodic lighting traversals.
+        mesh.castShadow=mesh.receiveShadow=true;
         // A conservative pose envelope, centred on the animal's pivot.
         // Never skin every vertex on the CPU to test a camera frustum.
         if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();

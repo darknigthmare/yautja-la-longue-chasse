@@ -28,6 +28,33 @@ Le script [spee-ecoregions.py](../../scripts/spee-ecoregions.py) vérifie l’em
 
 Cette carte décrit des milieux. Les peuplements, les âges, les dimensions individuelles et les positions précises des arbres relèvent de la simulation. Les limites fines des peuplements ne sont pas connues partout.
 
+### Matières au sol
+
+[Poly Haven](https://polyhaven.com/license) distribue les matériaux suivants sous [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Le jeu les utilise comme **exemples physiques de matières**. Un sol de mangrove peut avoir le grain d’un échantillon de vase mesuré ailleurs. Les images locales, les emprises et le relief restent distincts de cette simulation visuelle.
+
+| Analogue dans le jeu | Échantillon et crédit | Largeur du motif |
+| --- | --- | ---: |
+| Herbage | [grass_ground](https://polyhaven.com/a/grass_ground) · Charlotte Baglioni | 2,51 m |
+| Mousse et feuilles | [forest_leaves_02](https://polyhaven.com/a/forest_leaves_02) · Rob Tuytel | 3,001 m |
+| Vase du sous-bois | [mud_forest](https://polyhaven.com/a/mud_forest) · eye-candy.xyz | 2,35 m |
+| Terre de culture | [farm_soil](https://polyhaven.com/a/farm_soil) · Amal Kumar | 2 m |
+| Sable | [dense_sand](https://polyhaven.com/a/dense_sand) · Dimitrios Savva | 1,8 m |
+| Neige | [snow_02](https://polyhaven.com/a/snow_02) · Rob Tuytel | 2 m |
+| Roche | [rocks_ground_04](https://polyhaven.com/a/rocks_ground_04) · Rob Tuytel | 2 m |
+| Herbe sèche | [withered_grass](https://polyhaven.com/a/withered_grass) · Charlotte Baglioni | 2 m |
+| Sol sec fissuré | [dry_ground_rocks](https://polyhaven.com/a/dry_ground_rocks) · Rob Tuytel | 4 m |
+| Sable de rive | [damp_beach_sand](https://polyhaven.com/a/damp_beach_sand) · Dimitrios Savva | 2 m |
+| Litière de feuilles | [forest_leaves_04](https://polyhaven.com/a/forest_leaves_04) · Rob Tuytel | 1,5 m |
+| Steppe | [sparse_grass](https://polyhaven.com/a/sparse_grass) · Amal Kumar | 2 m |
+| Sol rouge | [red_dirt_mud_01](https://polyhaven.com/a/red_dirt_mud_01) · Rob Tuytel | 1,5 m |
+| Éboulis | [rock_ground](https://polyhaven.com/a/rock_ground) · Rob Tuytel | 1,5 m |
+
+Le [registre de sources](../../scripts/spee-sols-sources.json) fixe les 42 empreintes SHA-256 des fichiers 1K. La commande `node scripts/spee-sols.mjs /tmp/sols` vérifie les images, atténue les creux avec l’occlusion ambiante et convertit la normale OpenGL en directions est et sud. Les deux parties de chaque planche contiennent la couleur et le relief fin avec la rugosité. Le [catalogue](../../app/game/spee/data/sols.json) précise la taille, l’échelle et l’empreinte des 14 planches WebP, qui totalisent 5 507 542 octets. Chaque carré utile de 576 pixels conserve une marge répétée de 32 pixels afin que le filtrage ne mélange pas les canaux.
+
+Les échantillons des anneaux de relief sous la caméra donnent les priorités sur 360°. Le moteur prépare les textures à moins de 460 m du sol, une lecture et un décodage à la fois. Il limite les planches visibles à une en qualité économique, deux en automatique et trois en qualité haute. L’économie emploie la demi-résolution. Le maximum théorique des trois textures avec les niveaux de détail est d’environ 13,1 Mo, hors coût du pilote graphique. Les images décodées sont libérées à l’éviction et au départ.
+
+Le terrain lointain, la maçonnerie, les falaises de glace et les photos résolues gardent la priorité. Les deux projections locales d’un même échantillon conservent sa largeur en mètres. Le soleil éclaire les microreliefs et la pluie agit sur leur reflet. L’ombrage ne change aucune hauteur de collision. Les brins les plus proches s’ouvrent autour du joueur et se redressent après le passage des six derniers pas. Ces déformations sont visuelles et temporaires.
+
 ### Mammifères et observations de terrain
 
 Le jeu utilise les [services cartographiques de GBIF.org](https://techdocs.gbif.org/en/openapi/v2/maps) et le total indépendant de recherche d’occurrences. L’extrait retient 299 352 observations humaines de présence de 1990 à 2025 sous [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), avec coordonnées et sans anomalie géographique signalée par GBIF. Les comptes sont agrégés par taxon et par cellule WGS84 de 1,40625° de côté, soit environ 156 km du nord au sud. La taille est-ouest varie avec la latitude.

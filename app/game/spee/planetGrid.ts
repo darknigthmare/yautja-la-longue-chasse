@@ -5,6 +5,8 @@ import type { Visibility } from './Visibility.ts';
 import {undulation} from './earthDatum.ts';
 import { geoToECEF, WGS84 } from './geo.ts';
 import { surfacePoint, surfaceBiome } from './planetSurface.ts';
+import {bedAt,bedCode} from './earthFloor.ts';
+import {earthHabitats} from './earthEcoregions.ts';
 import {paving,coverRevision} from './earthPaving.ts';
 import {groundAt,type Ground} from './streamedRegions.ts';
 
@@ -95,8 +97,8 @@ export class GroundRing {
   private coarseStream=new T.BufferAttribute(new Float32Array(4*capacity),4);
   private harbour=new T.BufferAttribute(new Float32Array(4*capacity),4);
   private tint=new T.BufferAttribute(new Uint8Array(4*capacity),4,true);
-  // Sand and ice are flags. Replacing two floats by two bytes pays
-  // exactly for two signed unit normals at each vertex.
+  // The first byte holds the sand bit and the local material. The
+  // second holds ice. The ring still uses two bytes per vertex.
   private data=new T.BufferAttribute(new Float32Array(2*capacity),2);
   private flags=new T.BufferAttribute(new Uint8Array(2*capacity),2,true);
   private fineNormal=new T.BufferAttribute(new Int8Array(3*capacity),3,true);
@@ -228,7 +230,7 @@ export class GroundRing {
 
   update(chart:Chart,east:number,south:number,solid:boolean,visibility?:Visibility,world?:T.Matrix4,parent?:GroundRing) {
     this.stats.reused=this.stats.sampled=this.stats.compacted=0;
-    const next=coverRevision();
+    const next=coverRevision()+(this.step<=16?earthHabitats.revision():0);
     if(chart!==this.chart){
       this.hasIce=false;
       this.cancelForecast();
@@ -261,7 +263,8 @@ export class GroundRing {
     const c=urban?pigment(land,0x8a8882,urban):land;
     this.tint.setXYZW(k,(c>>16)/255,((c>>8)&255)/255,(c&255)/255,(lies?lies==='rock':p.biome==='mountain')?1:0);
     this.data.setXY(k,s,p.shore);
-    this.flags.setXY(k,(lies?lies==='sand':p.biome==='desert')?1:0,(lies?lies==='ice':p.biome==='ice')?1:0);
+    const id=s<=16?bedAt(p,lies??'',urban,!!farm):0;
+    this.flags.setXY(k,bedCode(id,lies?lies==='sand':p.biome==='desert')/255,(lies?lies==='ice':p.biome==='ice')?1:0);
   }
 
   // Derive the lighting from the same toroidal samples as the collision

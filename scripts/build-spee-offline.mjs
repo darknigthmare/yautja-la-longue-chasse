@@ -13,6 +13,7 @@ import water from '../app/game/spee/data/surfaceWater.json' with {type:'json'};
 import fabric from '../app/game/spee/data/fabric.json' with {type:'json'};
 import population from '../app/game/spee/data/settlement.json' with {type:'json'};
 import polar from '../app/game/spee/data/antarctica.json' with {type:'json'};
+import soils from '../app/game/spee/data/sols.json' with {type:'json'};
 import colours from '../app/game/spee/data/couleurs.json' with {type:'json'};
 import massifs from '../app/game/spee/data/massifs.json' with {type:'json'};
 import natural from '../app/game/spee/data/naturalNames.json' with {type:'json'};
@@ -33,7 +34,7 @@ const marble=JSON.parse(await readFile(join(folder,'may/index.json'),'utf8'));
 const solar=JSON.parse(await readFile('public/game/spee/solar/manifest.json','utf8'));
 const media={jpg:'image/jpeg',png:'image/png',json:'application/json',pdf:'application/pdf'};
 const files={},segments={};
-for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseFile,sha256:manifest.licenseSha256},...solar.sources,...names.lex,...Object.values(names.geo),...(stream?[...natural.lex,...Object.values(natural.geo),...massifs.files,...colours.files,...Object.values(polar.fine.pages),countries,aerial,...atlas2022.files,...Object.values(habitats.files),...geoid.files,...population.files.filter(Boolean),...Object.values(fabric.files),...Object.values(water.files)]:[]),...models.map(file=>({file}))]) {
+for(const source of [...marble.files,...manifest.sources,{file:manifest.licenseFile,sha256:manifest.licenseSha256},...solar.sources,...names.lex,...Object.values(names.geo),...(stream?[...natural.lex,...Object.values(natural.geo),...massifs.files,...colours.files,...soils.files,...Object.values(polar.fine.pages),countries,aerial,...atlas2022.files,...Object.values(habitats.files),...geoid.files,...population.files.filter(Boolean),...Object.values(fabric.files),...Object.values(water.files)]:[]),...models.map(file=>({file}))]) {
   const {file}=source,model=models.includes(file);
   const data=await readFile(model?'public'+file:file.startsWith('relief/')?'public/game/spee/'+file:join(solar.sources.includes(source)?'public/game/spee/solar':folder,file));
   const sha256=createHash('sha256').update(data).digest('hex');
@@ -87,7 +88,8 @@ const lakes=JSON.parse(await readFile('app/game/spee/data/planetLakes.json','utf
 const dem=JSON.parse(await readFile('app/game/spee/data/planetDEM.json','utf8'));
 const altimetry=await Promise.all(['moon','mars','mercury','venus','ceres','enceladus'].map(async name=>
   JSON.parse(await readFile('app/game/spee/data/'+name+'DEM.json','utf8')).credit));
-const credits=[...notices,mammals.credit+' · observations humaines CC0 de 1990 à 2025 · agrégats de jeu',
+const credits=[...notices,soils.credit+' · '+soils.license,soils.url,
+  ...soils.files.map(p=>p.authors.join(', ')+' · https://polyhaven.com/a/'+p.name),mammals.credit+' · observations humaines CC0 de 1990 à 2025 · agrégats de jeu',
   mammals.source,'https://creativecommons.org/publicdomain/zero/1.0/',polar.credit,'Gerrish, Ireland, Fretwell, Cooper, Skachkova · SCAR · 2026 · tracé adapté et reprojeté',polar.license,
   'https://doi.org/'+polar.coarse.doi,'https://doi.org/'+polar.fine.doi,geoid.credit,geoid.url,geoid.license,habitats.credit,habitats.reference,habitats.source,habitats.license,marble.credit,marble.reference,...altimetry,relief,names.credit,...names.sources.map(s=>s.url),...(stream?[natural.credit,...natural.sources.map(s=>s.url),massifs.credit,massifs.notice,massifs.credit90,massifs.notice90,massifs.terms,massifs.license,massifs.sourceUrl,massifs.secondaryUrl,colours.credit,colours.license,colours.reference,colours.url,colours.scenes,colours.conditions,...colours.files.filter(f=>f.observation).map(f=>f.observation.href),countries.credit,countries.url,aerial.credit,aerial.source,atlas2022.credit,atlas2022.url,population.credit,population.populationURL,population.settlementURL,fabric.credit,fabric.reference,...fabric.sources.map(s=>s.url),water.credit,water.reference,'https://global-surface-water.appspot.com/download']:[]),lakes.credit,dem.credit,planet.credit,planet.licenseText,'Blue Marble · classes de couleurs de surface dérivées pour SPEE','© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright · Extraits disponibles dans la pause.','Natural Earth · terres, lacs et cours d’eau au 1:10 M, 1:50 M et 1:110 M · NACIS · Domaine public',manifest.copyright,
   ...manifest.sources.map(source=>source.attribution),manifest.repository,solar.copyright,solar.terms,solar.repository,...solar.sources.map(source=>source.attribution)].join('\n\n');

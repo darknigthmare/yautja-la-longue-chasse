@@ -9,6 +9,7 @@ import {earthHabitats} from './earthEcoregions.ts';
 import { EarthWoods } from './EarthWoods.ts';
 import {EarthCrops} from './EarthCrops.ts';
 import {farmDay,farmPlants} from './farmland.ts';
+import {EarthBeds} from './EarthBeds.ts';
 import { EarthGrass } from './EarthGrass.ts';
 import { soilShader, type ShoreTile } from './planetSoil.ts';
 import { geoToECEF } from './geo.ts';
@@ -177,6 +178,8 @@ export class PlanetGround {
   private eye=new T.Vector3();
   private cover=new GroundCover();
   readonly grass=new EarthGrass();
+  readonly beds:EarthBeds;
+  bedLimit=2;
   readonly crops=new EarthCrops();
   readonly woods=new EarthWoods();
   private relief='';
@@ -221,6 +224,7 @@ export class PlanetGround {
 
   constructor(day?:T.Texture,night?:T.Texture,shore?:ShoreTile,weather?:PlanetClouds['shared']) {
     this.material=soilShader(this.cover.contacts,this.cover.center,day,night,shore,weather);
+    this.beds=new EarthBeds(this.material);
     this.root.name='Terre · relief WGS84';
     this.root.matrixAutoUpdate=false;
     this.details.name='Terre · détails locaux';
@@ -256,6 +260,7 @@ export class PlanetGround {
     if(agl>=105)this.clearQuay();
     this.root.visible=agl<110000;
     if(!this.root.visible){
+      this.beds.clear();
       this.cover.root.visible=this.grass.root.visible=this.crops.root.visible=this.woods.root.visible=false;
       if(this.woodland.stats.sectors)this.woodland.reset();
       if(this.scans.stats.resident||this.scans.stats.loading)this.scans.dispose();
@@ -275,15 +280,15 @@ export class PlanetGround {
     const chart=this.chart;
     this.root.matrix.multiplyMatrices(here.inverse,chart.matrix);
     this.root.matrixWorldNeedsUpdate=true;
-    this.cover.update(chart,eye.x,eye.z,agl,time,frame.thermal,visibility?.camera);
-    this.grass.update(chart,eye.x,eye.z,agl,time,frame.thermal,frame.onFoot,visibility?.camera);
     // Finer relief just arrived, the ground was dug, or a place was built: what grows is set on it again.
-    const yards=fieldKit().snapshot().sites,relief=planetDemRevision()+':'+cutRevision()+':'+coverRevision()+':'+earthHabitats.revision()+yards.map(y=>','+y.lat+y.lon+!!y.base).join('');this.woods.yards=this.crops.yards=yards;
-    if(this.relief!==relief){this.relief=relief;this.grass.uproot();this.crops.uproot();this.woods.uproot();}
+    const yards=fieldKit().snapshot().sites,relief=planetDemRevision()+':'+cutRevision()+':'+coverRevision()+':'+earthHabitats.revision()+yards.map(y=>','+y.lat+y.lon+!!y.base).join('');this.grass.yards=this.woods.yards=this.crops.yards=yards;
+    if(this.relief!==relief){this.relief=relief;this.grass.uproot();this.crops.uproot();this.woods.uproot();this.cover.invalidate();}
+    this.cover.update(chart,eye.x,eye.z,agl,time,frame.thermal,visibility?.camera);
     const hull=frame.ship?chart.project(...this.place(chart,frame.ship.lat,frame.ship.lon)):!frame.onFoot&&agl<42?eye:null;
     this.woodland.handover=agl<900?this.woods.reach*.84:0;
     this.woodland.update(frame,chart,visibility);
     this.woods.update(chart,eye.x,eye.z,agl,time,frame.dt,frame.thermal,hull,visibility?.camera,this.woodland.guests);
+    this.grass.update(chart,eye.x,eye.z,agl,time,frame.thermal,frame.onFoot,visibility?.camera,frame.ship?hull:null);
     this.crops.update(chart,eye.x,eye.z,agl,time,frame.jd,frame.thermal,frame.onFoot,hull,visibility?.camera);
     this.scans.update(frame,chart);
     if(agl<105)this.docks(frame,here,chart);
@@ -335,6 +340,7 @@ export class PlanetGround {
       stats.reused+=counters.reused;stats.sampled+=counters.sampled;
       stats.compacted+=counters.compacted;
     }
+    this.beds.update(this.rings,first,eye.x,eye.z,agl,frame.dt??1/60,this.bedLimit);
     if(visibility)this.forecast(frame,chart,first,last,detail);
     else this.retire();
   }
@@ -399,7 +405,7 @@ export class PlanetGround {
 
   dispose() {
     this.root.removeFromParent();
-    this.material.dispose();
+    this.beds.dispose();this.material.dispose();
     this.clearQuay();this.quayMaterial.dispose();
     this.cover.dispose();
     this.grass.dispose();this.crops.dispose();

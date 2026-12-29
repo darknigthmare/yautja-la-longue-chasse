@@ -1,0 +1,310 @@
+[
+  {
+    "id": 1,
+    "name": "grass_ground",
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "millimetres": 2510,
+    "sources": [
+      {
+        "path": "grass_ground_diff_1k.jpg",
+        "sha256": "a79cc5ed65af0f80261b39a383b64a8c5272c5144d724deb43dbc29f0e4cd19b"
+      },
+      {
+        "path": "grass_ground_nor_gl_1k.jpg",
+        "sha256": "7000e2ccd479bb7b66dcdf4faef7b47554324566886314ca620cbf03e274e826"
+      },
+      {
+        "path": "grass_ground_arm_1k.jpg",
+        "sha256": "b8c13e5972827dda6465fc98bbb8b3a0e67215bf8e864c729072fc9c1cc502ef"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "forest_leaves_02",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "millimetres": 3001,
+    "sources": [
+      {
+        "path": "forest_leaves_02_diffuse_1k.jpg",
+        "sha256": "2bac85cdc76927fa7dc311037bbbc4dfa2633ea56eb0a24c9cabe163a68c9aa5"
+      },
+      {
+        "path": "forest_leaves_02_nor_gl_1k.jpg",
+        "sha256": "cf6a40ab24f44d3e891a92a1c252416ed1192af54ac92a5704bdfbda0805e290"
+      },
+      {
+        "path": "forest_leaves_02_arm_1k.jpg",
+        "sha256": "af70dcaa5f6c8770504132b5a3c25e9b9b5b431148c8796226492c8fff2bd6eb"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "mud_forest",
+    "authors": [
+      "eye-candy.xyz"
+    ],
+    "millimetres": 2350,
+    "sources": [
+      {
+        "path": "mud_forest_diff_1k.jpg",
+        "sha256": "6b874ef298dd06671624032311e0dd1456251a92e396883852bf5ec75cd099eb"
+      },
+      {
+        "path": "mud_forest_nor_gl_1k.jpg",
+        "sha256": "7ccce706a05d804ecf961c4c6be2ab5f496e717e05b13bd87fa086c9e082c3cf"
+      },
+      {
+        "path": "mud_forest_arm_1k.jpg",
+        "sha256": "5c2e4a8ab7146f98350d11de3c6a3032741509a7ac8aaf5c34b8277fb23d568b"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "farm_soil",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "millimetres": 2000,
+    "sources": [
+      {
+        "path": "farm_soil_diff_1k.jpg",
+        "sha256": "bfa2850109d1018ecb25342d9f17a5a81e826f7c67edfcaa7c878b60e62cc010"
+      },
+      {
+        "path": "farm_soil_nor_gl_1k.jpg",
+        "sha256": "d67b68bf19c1176af28b19cbc55e13365ef4653faa7a00650fe9ffed5e03b35a"
+      },
+      {
+        "path": "farm_soil_arm_1k.jpg",
+        "sha256": "77612d6d3ebd9229843d1e277c87a5f63583d5cbfa9e92a79f39730b8ac468a5"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "dense_sand",
+    "authors": [
+      "Dimitrios Savva"
+    ],
+    "millimetres": 1800,
+    "sources": [
+      {
+        "path": "dense_sand_diff_1k.jpg",
+        "sha256": "0d2430c115167a2da3f60d60eb9ea2aa51e71472e2672f94c7f5df78342081ff"
+      },
+      {
+        "path": "dense_sand_nor_gl_1k.jpg",
+        "sha256": "776fe4f5008ee5043a709b0b63a9a7ec758f18ac5e62db65a0e99c04cc782617"
+      },
+      {
+        "path": "dense_sand_arm_1k.jpg",
+        "sha256": "30d042f0b81e12eccdf2d32398c34c1f8416687a42f8ed453e9337c141c90015"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "snow_02",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "millimetres": 2000,
+    "sources": [
+      {
+        "path": "snow_02_diff_1k.jpg",
+        "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a"
+      },
+      {
+        "path": "snow_02_nor_gl_1k.jpg",
+        "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810"
+      },
+      {
+        "path": "snow_02_arm_1k.jpg",
+        "sha256": "1bf5380767702c1ea758f60585c1db1d655d99a2468d359b55d654e6272cc633"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "rocks_ground_04",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "millimetres": 2000,
+    "sources": [
+      {
+        "path": "rocks_ground_04_diff_1k.jpg",
+        "sha256": "7399f1e11292899f143c12c79cd7c7aa30294fa5564052f92a45a1bf80c615ba"
+      },
+      {
+        "path": "rocks_ground_04_nor_gl_1k.jpg",
+        "sha256": "2bd220a803e5e6be9b7bde0312a20a06d239f6ca8b17b78215cc3b99818a82f7"
+      },
+      {
+        "path": "rocks_ground_04_arm_1k.jpg",
+        "sha256": "54585779b079791b4bdfd81cf6f00e8a71b23a69a733e5ed92edc9bc3c60b79f"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "withered_grass",
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "millimetres": 2000,
+    "sources": [
+      {
+        "path": "withered_grass_diff_1k.jpg",
+        "sha256": "8bebfb639ef74f651bc445526c46c845beee52a86d831848b82eb2bbbf2d98ee"
+      },
+      {
+        "path": "withered_grass_nor_gl_1k.jpg",
+        "sha256": "5afc122862b4c91fa5fc4d4290e1b61d5abfdfa36a2ae05b754b5a8e32e9a110"
+      },
+      {
+        "path": "withered_grass_arm_1k.jpg",
+        "sha256": "94107e39002fd6de0c9993107b50e5a4379db15144a90009e3d4da2d11ab94d3"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "dry_ground_rocks",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "millimetres": 4000,
+    "sources": [
+      {
+        "path": "dry_ground_rocks_diff_1k.jpg",
+        "sha256": "491ac5be54859171730c620ad768a615f600b81ce00d83bbeab8a7aed7b199d8"
+      },
+      {
+        "path": "dry_ground_rocks_nor_gl_1k.jpg",
+        "sha256": "0bba49a710d0d1f7497ac7c72db2f0ed622ed07397539ce2d5ba756bf5fb3051"
+      },
+      {
+        "path": "dry_ground_rocks_arm_1k.jpg",
+        "sha256": "84f9311dad3a6d0778c738298121c049be7e62e3ec7f15aa14c8cad7ff56e3f3"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "damp_beach_sand",
+    "authors": [
+      "Dimitrios Savva"
+    ],
+    "millimetres": 2000,
+    "sources": [
+      {
+        "path": "damp_beach_sand_diff_1k.jpg",
+        "sha256": "99420d879aa16e6f262a83048bca7cd022e2b41533916d21cb5ccb97b1d3ff0c"
+      },
+      {
+        "path": "damp_beach_sand_nor_gl_1k.jpg",
+        "sha256": "91e167ebe090703dc05861c296fa897e9e3ddb53227f108e29cc46688bf248b2"
+      },
+      {
+        "path": "damp_beach_sand_arm_1k.jpg",
+        "sha256": "d9af73684e9cff8299105620e1bbd420071b657e2a913dd5134731a7372c5b87"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "forest_leaves_04",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "millimetres": 1500,
+    "sources": [
+      {
+        "path": "forest_leaves_04_diff_1k.jpg",
+        "sha256": "a898e6ef0668a40faaf1bcbc6b024f6ef437ec424a10fa47aa6d35d013c9dade"
+      },
+      {
+        "path": "forest_leaves_04_nor_gl_1k.jpg",
+        "sha256": "6b7c4086fc28b7b1f11f4d04aedcc27772ce3bb894cfc00835b4637092c1bb0c"
+      },
+      {
+        "path": "forest_leaves_04_arm_1k.jpg",
+        "sha256": "e253ba0615d1da2376a18d8edf26dd02a0be92e5729efd3402be02f7f2ae53be"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "sparse_grass",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "millimetres": 2000,
+    "sources": [
+      {
+        "path": "sparse_grass_diff_1k.jpg",
+        "sha256": "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617"
+      },
+      {
+        "path": "sparse_grass_nor_gl_1k.jpg",
+        "sha256": "1c840a24807346ddaaf94a5057aee4078fcec3a4cd84bfe45da7d3b480ef460b"
+      },
+      {
+        "path": "sparse_grass_arm_1k.jpg",
+        "sha256": "209f6793060a176272ace42cabab21fdf21fe963f79267988320614b374414a8"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "red_dirt_mud_01",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "millimetres": 1500,
+    "sources": [
+      {
+        "path": "red_dirt_mud_01_diff_1k.jpg",
+        "sha256": "c3ac7c922bb5a8e390294b8097e61b882a15113b751c12395c526813d173882e"
+      },
+      {
+        "path": "red_dirt_mud_01_nor_gl_1k.jpg",
+        "sha256": "c9dde2809a950e18c4155b8e33dcaf18369a6fefeb86ae7354775323bef0b05a"
+      },
+      {
+        "path": "red_dirt_mud_01_arm_1k.jpg",
+        "sha256": "748abbee5c017446547deb26e627882c0b83d34c84433ef602423f6614c1fece"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "rock_ground",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "millimetres": 1500,
+    "sources": [
+      {
+        "path": "rock_ground_diff_1k.jpg",
+        "sha256": "bec2573bc8aa9c714b690df753730e41f2077a1f0bbca83b13e055c86b4d5626"
+      },
+      {
+        "path": "rock_ground_nor_gl_1k.jpg",
+        "sha256": "eea3e980653ff19938326fe6416c717f69c1493d16caec54ce2797460157efbf"
+      },
+      {
+        "path": "rock_ground_arm_1k.jpg",
+        "sha256": "a50994dfaab75fe9c175a6cf57849df35fc3ddaf0e64c0506e2a6b63f08afd8d"
+      }
+    ]
+  }
+]

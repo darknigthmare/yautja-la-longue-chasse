@@ -1,3 +1,5 @@
+import {bedUniforms} from './EarthBeds.ts';
+import {bedVertex,bedsGLSL,bedsDetail} from './earthFloorShader.ts';
 import {horizonShader,satelliteShader,satelliteUniforms} from './globeDetail.ts';
 import * as T from 'three';
 import type {PlanetClouds} from './PlanetClouds.ts';
@@ -46,6 +48,9 @@ attribute vec4 coarser,stream,coarseStream;
 attribute vec2 gridPoint;
 attribute vec4 tint,harbour;
 attribute vec2 groundData,soilFlags;
+uniform vec3 bedIds;
+varying vec3 bedWeights,bedAlternatives;
+varying vec2 soilLife;
 attribute vec3 fineNormal,parentNormal;
 varying vec3 hillside;
 uniform mat4 earthBasis;
@@ -77,7 +82,7 @@ void main(){
   palette=tint;
   // Morph the signed shore and the watercourse with the same triangles
   // as the ground, including when a ring disappears during ascent.
-  soil=vec3(mix(groundData.y,coarser.w,blend),soilFlags);
+${bedVertex}
   waterData=mix(stream,coarseStream,blend);
   dock=mix(harbour.xy,harbour.zw,blend);
   metric=p.xz;
@@ -103,6 +108,7 @@ void main(){
 const fragmentShader=`
 ${satelliteShader}
 ${horizonShader}
+${bedsGLSL}
 uniform sampler2D noiseMap,earthDay,earthNight,contacts;
 uniform sampler2D shoreTile;
 uniform vec2 shoreCenter;
@@ -244,7 +250,7 @@ void main(){
   vec3 sum=vec3(0.);
   float detail=1.-farMix;
   mat2 twist=mat2(.8,.6,-.6,.8);
-  float soaked=0.;
+  float soaked=0.,gloss=0.;
   if(dry>0.) {
     if(detail>0.) {
       vec2 wide=metric/3147.;
@@ -290,6 +296,7 @@ void main(){
       ground*=1.+(1.-frost*.6)*(fleck+soil.y*close*ripples);
       ground+=vec3(.02,.047,.07)*veins*frost;
       normal=normalize(normal+vec3(fine.g+bed.g-1.,0.,fine.b+bed.b-1.)*.22*detail);
+${bedsDetail}
       if(reach<19.) ground*=1.-.58*texture2D(contacts,(metric-coverCenter)/51.2+.5).r*(1.-smoothstep(11.,19.,reach));
       if(shelf>.001){
         // Wind sculpts long ridges into the snow. On a vertical face,
@@ -353,6 +360,11 @@ void main(){
     vec3 warm=mix(vec3(1.,.61,.38),vec3(1.,.99,.91),smoothstep(.0,.42,light));
     sum=base*base*(1.-.29*wet)*(vec3(.014,.025,.054)+fill+vec3(.22,.26,.34)*localFront.z+
       day*(vec3(.49,.60,.82)*bounce+warm*diffuse*.94*(1.-.59*cloudShade)*(1.-.32*localFront.y)*open))+lights;
+    if(gloss>.001){
+      float reflection=max(0.,dot(sunlight,reflect(-view,normal)));
+      float gleam=mix(.022,.23,wet)*gloss*open*day*(1.-cloudShade);
+      sum+=warm*gleam*pow(reflection,12.+60.*gloss);
+    }
     if(wet>.01)sum+=day*wet*(1.-soaked)*vec3(.18,.22,.29)*pow(1.-clamp(dot(normal,view),0.,1.),4.);
     if(soaked>.01){
       vec3 film=normalize(mix(up,normal,.25));
@@ -507,7 +519,7 @@ void main(){
 export function soilShader(contacts:T.Texture,center:T.Vector2,day?:T.Texture,night?:T.Texture,tile?:ShoreTile,weather?:PlanetClouds['shared']) {
   const noise=reliefNoise();
   const uniforms={
-    ...T.UniformsUtils.clone(T.UniformsLib.fog),...satelliteUniforms,
+    ...T.UniformsUtils.clone(T.UniformsLib.fog),...satelliteUniforms,...bedUniforms(noise),
     ...weather??{indirect:{value:new T.Vector4(0,0,0,1)},localFront:{value:new T.Vector4()},weatherTier:{value:0},cloudSolar:{value:new T.Vector3()},cloudImage:{value:null},
       cloudNoise:{value:null},cloudSpin:{value:new T.Vector2(1,0)},localCover:{value:0}},
     hasWeather:{value:!!weather},swell:{value:swellUniforms()},

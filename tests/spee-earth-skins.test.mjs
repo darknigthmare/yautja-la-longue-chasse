@@ -1,31 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
-import {existsSync} from 'node:fs';
-import {readFile} from 'node:fs/promises';
-import {fileURLToPath} from 'node:url';
-import {build} from 'esbuild';
-import {chromium} from 'playwright-core';
 import {skinUrl,regionalFiles} from '../app/game/spee/earthModels.ts';
-import {writeMediaParts} from '../scripts/spee-offline-models.mjs';
-
-const executablePath=[process.env.SPEE_QA_CHROMIUM_PATH,chromium.executablePath()].find(p=>p&&existsSync(p));
+import {playMedia,executablePath} from './helpers/spee-media-offline.mjs';
 const cases=process.env.SPEE_EARTH_ALL==='1'?regionalFiles:
   ['maki-roux','elephant-asie','kangourou-roux','cerf-elaphe','chital','bighorn','loup','koudou'];
 
 test('SPEE · fragments autonomes de la faune, transitions et vision thermique dans Chromium',
   {skip:!executablePath&&'Set SPEE_QA_CHROMIUM_PATH for Chromium WebGL.'},async t=>{
-  const assets={},files=new Map(),reads=new Set(),errors=[];
-  for(const name of cases){
-    const path=skinUrl(name),data=await readFile(new URL('../public'+path,import.meta.url));
-    const hash=createHash('sha256').update(data).digest('hex');
-    assets[path]=await writeMediaParts(path,data,'model/gltf-binary',hash,(file,contents)=>{
-      files.set('/'+file,contents);
-    });
-  }
-  const {outputFiles}=await build({bundle:true,format:'esm',write:false,define:{
-    SPEE_EMBEDDED:'{}',SPEE_SEGMENTS:JSON.stringify(assets),
-  },stdin:{resolveDir:fileURLToPath(new URL('../',import.meta.url)),contents:`
+  const plates=cases.map(name=>({path:skinUrl(name),type:'model/gltf-binary'}));
+  const {page,verify}=await playMedia(t,plates,`
     import * as T from 'three';
     import {PlanetFauna} from './app/game/spee/PlanetFauna.ts';
     import shapes from './app/game/spee/data/regionalShapes.json';
@@ -93,27 +76,7 @@ test('SPEE · fragments autonomes de la faune, transitions et vision thermique d
       renderer.dispose();
       return {textures:textures-baseline.textures,geometries:geometries-baseline.geometries};
     };
-  `}});
-  const browser=await chromium.launch({executablePath,args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
-  t.after(()=>browser.close());
-  const page=await browser.newPage();
-  page.on('pageerror',e=>errors.push(e.message));
-  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  // Offline origin with no server. Only exact generated scripts can load.
-  const base='http://127.0.0.1:19868';
-  await page.route('**/*',route=>{
-    const url=new URL(route.request().url());
-    if(url.origin===base&&url.pathname==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><body></body>'});
-    if(url.origin===base&&files.has(url.pathname)){
-      reads.add(url.pathname);
-      return route.fulfill({contentType:'application/javascript',body:files.get(url.pathname)});
-    }
-    errors.push(url.href);
-    return route.abort();
-  });
-  await page.goto(base);
-  await page.evaluate(()=>Object.defineProperty(navigator,'onLine',{value:false}));
-  await page.addScriptTag({type:'module',content:outputFiles[0].text});
+  `);
   await page.waitForFunction(()=>typeof window.runSkin==='function');
   for(const name of cases){
     const r=await page.evaluate(key=>window.runSkin(key),name);
@@ -125,6 +88,5 @@ test('SPEE · fragments autonomes de la faune, transitions et vision thermique d
   }
   const left=await page.evaluate(()=>window.releaseSkins());
   assert.deepEqual(left,{textures:0,geometries:0});
-  assert.deepEqual(errors,[]);
-  assert.equal(reads.size,files.size);
+  verify();
 });
