@@ -7,7 +7,9 @@ import {makeTerrain, rangeTo, rotateBody, surfaceFrame, type ExoPoint} from './e
 import {exoWeather} from './exoWeather';
 import {departSystem} from './navigation';
 import {clearAt, validOrder, type ReserveOrder} from './reservePrey';
-import {hangarFloor} from './Hangar';
+import {atReserveDoor} from './clanDeck';
+import {expeditionHull} from './hull';
+import {hangarBlocked, hangarFloor} from './Hangar';
 import {newSpace, separate, validSpace, type SpaceLog} from './space';
 import {starCommand, starTarget, stepStarflight} from './starflight';
 import {dot, starSystem, stellarPositions, sub, unit, type StarNode} from './starCatalog';
@@ -47,8 +49,8 @@ function skyHour(from: number, body: StarNode, world: ReserveWorld) {
 }
 /** The clan carries its hunters down: a whole journey, made while the doors of the hall close. The log that waits in the hangar
  * comes back untouched. Returns null when the hall cannot send anyone. */
-export function dropLog(order: ReserveOrder, site: {lat: number; lon: number}, jd: number): SpaceLog | null {
-  const world = reserveById(order.world); return world && validOrder(order, world) ? carry(world, order.drop, site, jd, goodHour) : null;
+export function dropLog(order: ReserveOrder, site: {lat: number; lon: number}, jd: number, deck?: SpaceLog): SpaceLog | null {
+  const world = reserveById(order.world); return world && validOrder(order, world) ? carry(world, order.drop, site, jd, goodHour, RESERVE_ID, deck) : null;
 }
 /** Home is reached at dawn, on a day when the three suns stand open in a triangle. */
 function homeHour(from: number, body: StarNode, up: {x: number; y: number; z: number}) {
@@ -66,8 +68,16 @@ function homeHour(from: number, body: StarNode, up: {x: number; y: number; z: nu
 export const homeLog = (site: {lat: number; lon: number}, jd: number) => carry(HOME, HOME.drops[0].id, site, jd, homeHour, HOME_ID);
 /** The same journey to the arena: the road of the names, on foot, with the ship left outside the blades. */
 export const arenaLog = (site: {lat: number; lon: number}, jd: number) => carry(ARENA, ARENA.drops[0].id, site, jd, arenaHour);
-function carry(world: ReserveWorld, drop0: string, site: {lat: number; lon: number}, jd: number, hour: typeof goodHour, home = RESERVE_ID): SpaceLog | null {
-  const log = newSpace(site); log.reserve = 100; separate(log); log.target = null;
+function carry(world: ReserveWorld, drop0: string, site: {lat: number; lon: number}, jd: number, hour: typeof goodHour, home = RESERVE_ID, deck?: SpaceLog): SpaceLog | null {
+  const log = newSpace(site);
+  if (deck) {
+    // A skiff can come back by hand. Put the solar end of the route next
+    // to the actual carrier even if it is parked over a different world.
+    log.carrier = {...deck.carrier};
+    if (deck.carrierBody) log.carrierBody = deck.carrierBody;
+    if (deck.charts) log.charts = structuredClone(deck.charts);
+  }
+  log.reserve = 100; separate(log); log.target = null;
   if (!departSystem(log, home, jd)) return null;
   const f = log.interstellar!; stepStarflight(f, idle, f.leg!.duration);
   if (f.anchor !== world.body) { f.charge = 100; if (!starTarget(f, world.body) || !starCommand(f, 'jump')) return null; stepStarflight(f, idle, f.leg!.duration); }
@@ -126,7 +136,16 @@ export function returnToHall(s: SpeeState, kept?: HallMemory) {
   const carried=s.bay&&activePet(s.bay);
   if(s.bay&&carried)stow(s.bay,carried);
   Object.assign(s, {phase: 'hangar', elapsed: 0, fast: false, auto: false, vertical: 0, progress: 0, thrust: 0, vx: 0, vz: 0, abort: false, cloak: false, thermal: false});
-  if (kept) Object.assign(s, kept); else { delete s.space; s.ship = {x: 0, y: 0, z: 0}; s.player = {x: 0, y: hangarFloor(0, 1), z: 1}; s.yaw = Math.PI; s.pitch = -.1; }
+  if (kept) Object.assign(s, kept);
+  else {
+    delete s.space;
+    s.ship = {x: 0, y: 0, z: 0};
+    // The local hall position survives the surface log. Recheck it rather
+    // than trusting an old profile after the ship has changed.
+    const {x,z}=s.player;
+    if(atReserveDoor(s.player)&&!hangarBlocked(x,z,expeditionHull(s),s.shipLife))s.player.y=hangarFloor(x,z);
+    else {s.player = {x: 0, y: hangarFloor(0, 1), z: 1}; s.yaw = Math.PI; s.pitch = -.1;}
+  }
   if(active&&(active.derelicts||active.cityMemory||active.biosphere||active.exoDigs||active.exoGalleries||active.systemArchive||active.cuts||active.charts?.exchange)){
     if(!s.space)s.space={...newSpace(active.carrier),free:false};
     traces(s.space,active);

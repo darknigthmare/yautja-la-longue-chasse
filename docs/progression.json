@@ -99,7 +99,7 @@
         {"titre": "Proie qui fuit et revient", "etat": "fait"},
         {"titre": "Canopée, lianes, planeur", "etat": "reste"},
         {"titre": "Climat et dangers", "etat": "fait"},
-        {"titre": "Insertion, capsule, repli", "etat": "reste"},
+        {"titre": "Insertion, capsule, repli", "etat": "fait"},
         {"titre": "Masque usé, perdu, réparé", "etat": "fait"},
         {"titre": "Blessures localisées, prothèses", "etat": "fait"},
         {"titre": "Meute", "etat": "fait"},

@@ -145,6 +145,7 @@ export function SpaceHud({game,f,pad}:View&{pad:ReactNode}){
     <div className={base.mission+' '+css.helm}>
       <div className={base.eyebrow}>{skiff?expeditionHull(f.s).label:'Vaisseau-mère'} · {BODY[body].name}</div>
       <h2>{v?.jump?'Hypersaut':pulse?v?'Hyperespace':'Impulsion':v?v.mode==='brake'?'Freinage':'Interplanétaire':orders[log.order]}</h2>
+      {f.s.pursuit?.receipt&&<small data-reserve-receipt="solar">Bilan au hangar{!home?' · H pour rejoindre le vaisseau-mère':''}</small>}
       {deep?<div className={base.bearing}><span style={{transform:'rotate('+deep.bearing+'rad)'}}>↑</span>
         {units(deep.surface)} · {relative(deep.pitch)}</div>:
         range!==null&&bearing!==null?<div className={base.bearing}><span style={{transform:'rotate('+bearing+'rad)'}}>↑</span>

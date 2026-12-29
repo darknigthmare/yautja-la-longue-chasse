@@ -1,3 +1,5 @@
+import {RESERVE_DEPLOYMENT_AUDIO_SOUNDS_V1 as releaseSounds} from '../systems/reserveHuntDeploymentAudioV1';
+import type {FallScene,fallCue} from './reserveFlight';
 import type {WarCue} from './warSiege';
 import type {LeapCue} from './exoLeapSession';
 import type {ExoHuntEvent} from './exoHunt';
@@ -274,7 +276,7 @@ export class AudioScene {
     const active = slot.isPlaying();
     if (gain < .001 && !active) return;
     slot.setSpatial(clamp(gain), pan, cutoff);
-    if (!active) slot.loop(id, sound);
+    if (!active || slot===this.wind) slot.loop(id, sound);
   }
 
   private globalLast?:{onFoot:boolean;thermal:boolean;cloak:boolean;mask:boolean;auto:boolean;
@@ -479,11 +481,18 @@ export class AudioScene {
       else this.cue(this.movement, { tones: [tone(92 - 34 * k, 34, .16 + .2 * k, v)], noises: [noise(c.kind === 'ground' ? 700 : 1500, 160, .16 + .16 * k, v)] });
     }
   }
+  release(cue:NonNullable<ReturnType<typeof fallCue>>){
+    if (this.disposed || this.context?.state !== 'running') return;
+    this.cue(cue==='release'||cue==='ready'?this.feedback:this.movement,releaseSounds[cue]);
+  }
   /** Wind and grains of a distant world, muffled under a roof, and the calls of the mask about them. */
-  gale(w: ExoWeather, cover: number, cues: readonly ClimateCue[]) {
+  gale(w: ExoWeather, cover: number, cues: readonly ClimateCue[], drop?:FallScene) {
     if (this.disposed || this.context?.state !== 'running') return;
     const open = .3 + .7 * cover, gust = clamp(w.gust / 26);
-    this.layer(this.wind, 'wind', air, (.05 + .62 * gust) * open, 0, 420 + 1900 * gust * open);
+    const q=drop?.focus, gustAtHeight=q&&q.landed<0&&q.since>=0&&!drop?.rush ?
+      !q.braking?'freefallWind':q.transport==='parachute'?'canopyWind':'brakingWind':undefined;
+    if(gustAtHeight)this.layer(this.wind,gustAtHeight,releaseSounds[gustAtHeight],1+.5*gust,0,3200);
+    else this.layer(this.wind, 'wind', air, (.05 + .62 * gust) * open, 0, 420 + 1900 * gust * open);
     this.layer(this.precipitation, 'grains', grains, (w.falling === 'snow' ? .16 : .5) * w.fall * open, 0,
       open * (w.falling === 'rain' ? 6200 : w.falling === 'snow' ? 1400 : 2300));
     for (const c of cues) this.cue(this.feedback, climateCalls[c]);
@@ -534,7 +543,9 @@ export class AudioScene {
     const relative = Math.hypot(wx, wz);
     const bearing = -(wx*Math.cos(s.yaw) + wz*Math.sin(s.yaw)) / Math.max(1, relative);
     const gust = clamp((relative + (w?.gust ?? 0)*local*.32) / 18);
-    this.layer(this.wind, 'wind', air, hangar ? .13 : transmission *
+    // The local weather owns this voice on another planet. Switching it
+    // to the space mix on every frame would restart the canopy noise.
+    if(!s.space?.exo)this.layer(this.wind, 'wind', air, hangar ? .13 : transmission *
       ((outside ? .54 : .15) * (.09 + gust) + .82 * clamp(speed / 140)),
       .68 * bearing, hangar ? 600 : 640 + 1900 * gust + 1300 * clamp(speed / 120));
     const wet = w?.precipitation ?? 0, dust = w?.dust ?? 0;

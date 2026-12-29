@@ -116,11 +116,31 @@ test('Web Audio · weather, pilot guidance and trace confirmation share a bounde
     const distanceGain=a.engine.spatial.gain;
     a.mute();
     a.planet(flight,1/60);
+    a.mute();
+    a.cue=cue;
+    const winds=[], signs=[];
+    const wind=(transport,braking=false,landed=-1,rush=false)=>{
+      a.gale({gust:8,fall:0,falling:'snow'},1,[],{rush,focus:{landed,since:45,braking,transport}});
+      winds.push(a.wind.desiredLoop?.key);
+    };
+    wind('pod',false,-1,true);
+    wind('parachute');
+    wind('parachute',true);
+    wind('pod',true);
+    wind('heavy',true);
+    wind('heavy',true,1);
+    a.cue=(slot,...args)=>{
+      signs.push(slot===a.movement?'movement':slot===a.feedback?'feedback':'?');
+      cue(slot,...args);
+    };
+    for(const id of ['release','canopy','cargoLand','heavyBrake','podBrake','land','heavyLand','ready'])a.release(id);
     a.dispose();
     a.dispose();
     await wait(60);
-    return { triggered,distanceGain,hangar, right, left, detected, rain, thunder, voices, muted, paused, replay, vacuum, state: c.state };
+    return { winds,signs,triggered,distanceGain,hangar, right, left, detected, rain, thunder, voices, muted, paused, replay, vacuum, state: c.state };
   });
+  assert.deepEqual(measurements.winds,['wind','freefallWind','canopyWind','brakingWind','brakingWind','wind']);
+  assert.deepEqual(measurements.signs,['feedback',...Array(6).fill('movement'),'feedback']);
   assert.deepEqual(measurements.triggered,[['release','feedback'],['opening','load'],['opening','feedback']]);
   assert.ok(measurements.distanceGain>0&&measurements.distanceGain<.065);
   assert.ok(measurements.hangar > .0005 && measurements.hangar < 1);

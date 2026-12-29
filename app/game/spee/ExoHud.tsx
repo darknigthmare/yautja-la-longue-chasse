@@ -124,7 +124,9 @@ export function ExoHud({visor,companion,skip,rites,reserve,arena,clash,retreat,c
       <div className={base.eyebrow}>{b.kind==='moon'?'Lune':'Planète'} · {phaseName[phase]}</div>
       <h2>{b.name}</h2>
       <small data-exo-signature={own.key}><b>{street?.road?.name??own.name}</b></small>
-      {!onFoot&&<small>{own.note}</small>}
+      {!onFoot&&(reserve ? <small data-reserve-flight={reserve.phase}>
+        {reserve.phase==='extract'?landed?'Extraction · Espace pour décoller':'Extraction · Rejoignez l’orbite':
+          'Chasse en cours · Retour en orbite sans récompense'}</small>:<small>{own.note}</small>)}
       {!tunnel&&<small data-exo-weather={sky.kind}>{sky.name} · Vent {Math.round(sky.wind)} m/s</small>}
       {climate&&onFoot&&<ClimateLines climate={climate}/>}
       {event&&onFoot&&<EventLines event={event}/>}

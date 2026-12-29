@@ -34,6 +34,17 @@ function take(hunter: T.Group, pose: Pose, k: number) {
   }
 }
 
+const risers: Pose = {lean:.083,drop:0,joints:s=>({shoulder:[2.38,s*.37], elbow:[.92,0], hip:[s>0?.72:.51,s*.18], knee:[-.82,0], ankle:[.14,0]})};
+const seated: Pose = {lean:-.06,drop:.12,joints:s=>({shoulder:[.74,s*.21], elbow:[1.02,0], hip:[.87,s*.16], knee:[-1.11,0], ankle:[.14,0]})};
+export function dropPose(hunter:T.Group, a:import('./reserveFlight').Approach) {
+  const feet = 1 - smoothstep(a.high,0,3);
+  if(a.transport==='parachute') {
+    take(hunter,falling,(1-a.canopy)*(1-feet));
+    take(hunter,risers,a.canopy*(1-feet*.72));
+    take(hunter,loaded,.83*feet*(1-smoothstep(a.landed,.06,.65)));
+  } else take(hunter,seated,1-smoothstep(a.landed,.16,.71));
+}
+
 /** The body of a leap, and the mark of its landing on the ground. */
 export class LeapView {
   readonly mark: T.Mesh<T.BufferGeometry, T.MeshBasicMaterial>;

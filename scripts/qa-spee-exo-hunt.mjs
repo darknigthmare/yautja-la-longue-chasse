@@ -249,7 +249,9 @@ async function reserveHunt(id,name,views,then){
   await page.getByText('Conseil de la réserve').first().waitFor();await key('e');await wait('[data-reserve="council"]');await pause(800);
   await page.locator(`[data-reserve-world="${id}"]`).click();await page.locator('[data-reserve-prey="marek-toll"]').click();await page.locator('[data-reserve-prey="ilya-rhen"]').click();
   await page.getByLabel('Avance laissée').selectOption('0');await g.shot('219-conseil-'+id);
-  await page.getByRole('button',{name:'Descendre sur '+name}).click();await wait('[data-prey="sere-voss"]');await pause(3000);await g.shot(views[0][0].slice(0,3)+'-arrivee-'+id);
+  await page.getByRole('button',{name:'Descendre sur '+name}).click();
+  await wait('[data-reserve="deployment"]');await key('e');
+  await page.locator('[data-prey="sere-voss"]').first().waitFor({state:'attached',timeout:240000});await pause(3000);await g.shot(views[0][0].slice(0,3)+'-arrivee-'+id);
   for(const [label,at,look,pitch=0] of views){await page.evaluate(([a,l,p])=>window.speeReserve.stand(a[0],a[1],l,p),[at,look,pitch]);await pause(2600);await g.shot(label);}
   await then?.(g);
   // Meet each of them face to face, then take the first one alive.
@@ -261,8 +263,11 @@ async function reserveHunt(id,name,views,then){
   await wait('[data-reserve-take]');await pause(700);await g.shot(n+'c-a-terre-'+id);await page.keyboard.down('e');await wait('[data-prey="sere-voss"][data-mode="taken"]');await page.keyboard.up('e');await pause(900);await g.shot(n+'d-captive-'+id);
   await page.evaluate(()=>{const h=window.speeReserve.session.hunt;for(const p of h.prey)if(p.mode!=='taken'){p.mode='gone';}});await wait('[data-reserve="extract"]');
   await page.evaluate(()=>{const [x,z]=window.speeReserve.session.scene(window.speeReserve.log).country.world.ship;window.speeReserve.stand(x+9,z,[x,z]);});
-  await wait('[data-reserve="report"]');await pause(500);await g.shot(n+'e-compte-rendu-'+id);
-  const log=await page.evaluate(()=>JSON.parse(localStorage.getItem('yautja-spee-reserve-v1')));assert.equal(log.hunts.length,1);assert.deepEqual([log.hunts[0].captured,log.hunts[0].escaped,log.hunts[0].lost],[1,2,false]);
+  await key('e');await wait('[data-reserve-flight="extract"]');
+  await key('n');await page.locator('[data-reserve-receipt="orbit"]').waitFor({state:'attached',timeout:330000});
+  await key('h');await page.locator('[data-reserve-receipt="solar"]').waitFor({state:'attached',timeout:240000});
+  await key('h');await page.locator('[data-reserve="report"]').waitFor({state:'attached',timeout:330000});await pause(500);await g.shot(n+'e-compte-rendu-'+id);
+  const log=await page.evaluate(()=>window.speeReserve.session.register);assert.equal(log.hunts.length,1);assert.deepEqual([log.hunts[0].captured,log.hunts[0].escaped,log.hunts[0].lost],[1,2,false]);
   await page.getByRole('button',{name:'Revenir à la salle'}).click();await wait('[data-spee="hangar"]');await pause(900);
   await g.shot(n+'f-salle-'+id);const honour=v=>v?JSON.parse(v).honor:0;assert.equal(honour(await purse()),honour(before));await g.context.close();
 }

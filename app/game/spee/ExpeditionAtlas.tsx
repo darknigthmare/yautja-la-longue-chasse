@@ -199,6 +199,7 @@ export function StellarHud({game,f,pad}:Props&{pad:ReactNode}){
     <div className={base.mission+' '+css.helm}>
       <div className={base.eyebrow}>{system.name}</div>
       <h2>{labels[flight.mode]}</h2>
+      {f.s.pursuit?.receipt&&<small data-reserve-receipt="orbit">Bilan au hangar{!flight.leg&&!berthed?' · H pour le retour solaire':''}</small>}
       {load&&<small>Fret · {load.count} {load.item} · {load.target.name} / {load.target.port}</small>}
       {f.mission&&!f.mission.here&&<MissionLine mission={f.mission}/>}
       <select aria-label="Destination locale" data-spee-action="stellar-target" value={target.id} disabled={!!flight.leg||berthed}

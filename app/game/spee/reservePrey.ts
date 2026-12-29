@@ -5,7 +5,7 @@ import {reserveRoll, type ReserveCountry, type ReserveWorld} from './exoReserve'
  * head for their beacon once its window opens. Same clocks and same verdicts as the 2D reserve. No honour comes from here. */
 export const preyData = data;
 export type Doctrine = 'clan' | 'war' | 'rogue';
-export type ReserveOrder = {world: string; prey: string[]; armed: boolean; doctrine: Doctrine; headStart: number; drop: string};
+export type ReserveOrder = {transport?: import('../systems/reserveHuntCatalogueV1').ReserveTransportV1; world: string; prey: string[]; armed: boolean; doctrine: Doctrine; headStart: number; drop: string};
 export type PreyMode = 'run' | 'hold' | 'aim' | 'fire' | 'stunned' | 'taken' | 'dead' | 'board' | 'gone';
 type P = {x: number; z: number};
 export type Prey = P & {
@@ -13,13 +13,15 @@ export type Prey = P & {
   /** Next places on the way, last one first. */ way: string[]; leg: number[][]; place: string; side: number; stuck: number;
   salvo: number; round: number; lock?: P; seen: number; spotted: P | null; hold: number; walked: number; shaken: number;
 };
-export type PreyShot = {from: P & {y: number}; to: P & {y: number}; since: number; until: number};
+export type PreyShot = {id: string; from: P & {y: number}; to: P & {y: number}; since: number; until: number};
 export type PreyTrack = P & {id: string; heading: number; tick: number; wet: boolean};
 export type PreyCue = {type: 'start' | 'spotted' | 'aim' | 'shot' | 'reached' | 'hurt' | 'stunned' | 'risen' | 'taken' | 'dead' | 'fault' | 'window' | 'boarding' | 'gone' | 'done' | 'home' | 'splash'; at: P; id?: string};
 export type ReserveHunt = {
   order: ReserveOrder; tick: number; units: number; phase: 'start' | 'hunt' | 'extract' | 'home' | 'lost'; prey: Prey[]; shots: PreyShot[]; tracks: PreyTrack[]; faults: number; faulted: string[]; hold: number;
 };
 export type PreyInput = {
+  /** Before the hunter is in play the ground projection must not give them away. */
+  deploying?: boolean;
   at: P; heading: number; motion: number; veiled: boolean; dodging: boolean; holding: boolean; fallen: boolean;
   /** A blow of the hunter that lands now: its reach, half arc in radians and damage. */ blow?: {reachM: number; arc: number; damage: number; far: boolean};
   /** Shocks: bursts that stun. */ shocks: (P & {r: number})[];
@@ -34,7 +36,7 @@ export const preyOf = (id: string) => data.prey.find(p => p.id === id)!;
 export const inPlay = (p: Prey) => p.mode !== 'taken' && p.mode !== 'dead' && p.mode !== 'gone';
 
 export function validOrder(o: ReserveOrder, world?: ReserveWorld) {
-  return !!world && o.world === world.id && Array.isArray(o.prey) && o.prey.length > 0 && o.prey.length <= data.most && new Set(o.prey).size === o.prey.length && o.prey.every(id => data.prey.some(p => p.id === id)) &&
+  return !!o && (o.transport === undefined || ['parachute', 'pod', 'heavy'].includes(o.transport)) && !!world && o.world === world.id && Array.isArray(o.prey) && o.prey.length > 0 && o.prey.length <= data.most && new Set(o.prey).size === o.prey.length && o.prey.every(id => data.prey.some(p => p.id === id)) &&
     typeof o.armed === 'boolean' && data.doctrines.some(d => d.id === o.doctrine) && data.headStarts.includes(o.headStart) && world.drops.some(d => d.id === o.drop);
 }
 /** Only the low trails: people do not climb root walls. The graph of the places they can reach. */
@@ -141,13 +143,15 @@ export function stepHunt(k: ReserveCountry, h: ReserveHunt, seconds: number, o: 
     if (h.tick === ticks(data.windowS) && h.prey.some(inPlay)) cue('window', {x: k.world.escape[0], z: k.world.escape[1]});
     h.shots = h.shots.filter(b => {
       if (h.tick < b.until) return true;
-      if (!o.dodging && away(o.at, b.to) < aim.missM && b.from) { const id = (b as PreyShot & {id: string}).id; harm.push({id: 'proie', damage: preyOf(id).damage}); cue('reached', o.at, id); }
+      if (!o.dodging && away(o.at, b.to) < aim.missM && b.from) { const id = b.id; harm.push({id: 'proie', damage: preyOf(id).damage}); cue('reached', o.at, id); }
       return false;
     });
     for (const p of h.prey) if (inPlay(p)) live(k, h, p, o, cue);
     while (h.tracks.length && (h.tracks.length > tracks.most * h.prey.length || h.tick - h.tracks[0].tick > ticks(tracks.lastS))) h.tracks.shift();
     if (h.phase !== 'extract' && !h.prey.some(inPlay)) { h.phase = 'extract'; cue('done', o.at); }
-    if (h.phase === 'extract') { const near = away(o.at, {x: k.world.ship[0], z: k.world.ship[1]}) < data.extractM; h.hold = near ? h.hold + 1 : 0; if (h.hold >= ticks(data.extractS)) { h.phase = 'home'; cue('home', o.at); break; } }
+    // Games begun before the playable drop retain the timed pickup. On
+    // a piloted sortie the mission ends at the physical orbital handoff.
+    if (h.phase === 'extract' && !h.order.transport) { const near = away(o.at, {x: k.world.ship[0], z: k.world.ship[1]}) < data.extractM; h.hold = near ? h.hold + 1 : 0; if (h.hold >= ticks(data.extractS)) { h.phase = 'home'; cue('home', o.at); break; } }
   }
   return {harm, cues};
 }
@@ -162,7 +166,7 @@ function live(k: ReserveCountry, h: ReserveHunt, p: Prey, o: PreyInput, cue: (t:
   }
   p.stun = Math.max(0, p.stun - stun.fade / HZ);
   // What they notice: a shape in front, a step close by, a blade that hit them.
-  if (h.phase !== 'start' && (h.tick + p.n * 3) % 8 === 0) {
+  if (!o.deploying && h.phase !== 'start' && (h.tick + p.n * 3) % 8 === 0) {
     const front = Math.abs(wrap(bearing - p.heading)) < sight.halfArcDeg * rad || h.tick - p.seen < ticks(3), reach = o.veiled ? o.motion < .1 ? sight.stillM : sight.veiledM : sight.farM, heard = d < sight.hearM && o.motion > 4.4 && !o.veiled;
     if (heard || front && d < reach && sees(k, p, o.at)) { if (h.tick - p.seen > ticks(sight.memoryS)) cue('spotted', p, p.id); p.seen = h.tick; p.spotted = {...o.at}; }
   }
@@ -210,7 +214,7 @@ function live(k: ReserveCountry, h: ReserveHunt, p: Prey, o: PreyInput, cue: (t:
       if (p.until - h.tick === ticks(aim.lockS)) { const e = aim.wanderM * (1 - who.wit) * (o.veiled ? 2.6 : 1), a = roll() * 6.283; p.lock = {x: o.at.x + Math.sin(a) * e, z: o.at.z + Math.cos(a) * e}; }
       if (!over) break;
       const to = p.lock ?? o.at, clear = sees(k, p, to);
-      if (clear) { h.shots.push({from: {x: p.x + Math.sin(p.heading) * .5, z: p.z - Math.cos(p.heading) * .5, y: k.floor(p.x, p.z) + 1.42}, to: {...to, y: k.floor(to.x, to.z) + 1.2}, since: h.tick, until: h.tick + Math.max(2, Math.round(away(p, to) / aim.mps * HZ)), id: p.id} as PreyShot); cue('shot', p, p.id); }
+      if (clear) { h.shots.push({from: {x: p.x + Math.sin(p.heading) * .5, z: p.z - Math.cos(p.heading) * .5, y: k.floor(p.x, p.z) + 1.42}, to: {...to, y: k.floor(to.x, to.z) + 1.2}, since: h.tick, until: h.tick + Math.max(2, Math.round(away(p, to) / aim.mps * HZ)), id: p.id}); cue('shot', p, p.id); }
       if (++p.round < who.burst && clear) { p.since = h.tick; p.until = h.tick + ticks(aim.gapS); const e = aim.wanderM * .8; p.lock = {x: o.at.x + (roll() - .5) * e, z: o.at.z + (roll() - .5) * e}; }
       else { p.salvo++; p.lock = undefined; if (p.leg.length) go(p, h, 'run', 240); else go(p, h, 'hold', 3); }
       break;
@@ -240,8 +244,11 @@ function strike(k: ReserveCountry, h: ReserveHunt, o: PreyInput, cue: (t: PreyCu
 }
 export const huntTally = (h: ReserveHunt) => ({captured: h.prey.filter(p => p.mode === 'taken').length, killed: h.prey.filter(p => p.mode === 'dead').length, escaped: h.prey.filter(p => p.mode === 'gone').length, left: h.prey.filter(inPlay).length});
 export function huntReward(h: ReserveHunt) {
-  const t = huntTally(h); if (h.order.doctrine === 'rogue' || h.faults > 1) return {kits: 0, charge: 0};
-  const kits = Math.max(0, t.captured * data.reward.captured + t.killed * data.reward.killed - h.faults); return {kits, charge: kits ? data.reward.charge : 0};
+  return award(huntTally(h), h.faults, h.order.doctrine);
+}
+export function award(t: {captured: number; killed: number}, faults: number, doctrine: Doctrine) {
+  if (doctrine === 'rogue' || faults > 1) return {kits: 0, charge: 0};
+  const kits = Math.max(0, t.captured * data.reward.captured + t.killed * data.reward.killed - faults); return {kits, charge: kits ? data.reward.charge : 0};
 }
 
 export const RESERVE_KEY = 'yautja-spee-reserve-v1';

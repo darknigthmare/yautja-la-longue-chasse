@@ -44,6 +44,18 @@ Chaque partie possède son index de systèmes. Une écriture interrompue garde l
 
 Les petites parties restent transportables en JSON. Au-delà de 192 pages ou de 6 Mio d’archives en mémoire, l’export emploie le format `.spee`. Il se lit par morceaux. Pour transférer l’expédition, garder le fichier complet.
 
+### Dans les cinq réserves
+
+Au conseil, choisis le monde, le lieu de dépose, la doctrine, les proies et leur avance. Le clan propose le parachute, la capsule et le transport lourd. La première vue suit une proie, puis le paquetage. **E** accélère cette attente jusqu’à seize fois. Le temps normal reprend avant la descente du chasseur.
+
+À la séparation, **ZQSD** ou **WASD** infléchit la trajectoire. L’altimètre indique la hauteur au-dessus du sol. Le freinage dépend du moyen retenu. La voile et la capsule laissent un espace de dégagement pour la marche. **X** propose le repli, un second **X** abandonne la chasse et **E** continue. Recharger une partie annule cette demande de repli.
+
+Une proie immobilisée peut être capturée en maintenant **E**. Une fois la chasse terminée, suis le relèvement du vaisseau. **E** embarque à proximité. Décolle au manche ou utilise **N** pour assister la remontée. Un second **N** rend la main. Quitter la surface avant la fin de la traque compte comme un abandon.
+
+En orbite, **H** engage le retour au système solaire. Une fois sur place, **H** permet de rejoindre le porteur à son mouillage. Tu peux reprendre les commandes et reporter l’amarrage. Le bilan reste dans la partie jusqu’à sa lecture au hangar. La chasse en réserve ne rapporte aucun honneur. Une reprise ne distribue jamais deux fois les fournitures.
+
+Les durées du [catalogue de largage](../../app/game/systems/reserveHuntDeploymentV1.ts) donnent 5 s sous voile, 4,4 s en capsule et 5,6 s en transport lourd entre séparation et contact. L’échelle de distance de la réserve donne 60 m à la séparation. La dérive, les suspentes, le paquetage et les dégagements sont des interprétations 3D. Le conseil de la grande salle reste accessible en jeu libre. Les contraintes de rang, de stase et de chargement de la campagne 2D ne sont pas toutes transposées. Le départ du conseil commence sur les lieux du largage. Le trajet depuis le système solaire reste accessible en vol libre.
+
 ### Sur le vaisseau de clan
 
 | Lieu | Action | Vérification |
@@ -79,6 +91,7 @@ Sur la chaussée des Racines, rejoins le Hunter Speeder de formation. Lis les co
 | Terre sans réseau | 1 036 800 cellules, 2 880 sondages aux pôles, 720 raccords à l’antiméridien et 2 409 repères contrôlés. |
 | Largage planétaire | Séparation, annulation, palier, changement de cap au pôle Sud et reprise des trois modes. Les essais de rentrée depuis 120 km couvrent le Sahara, la vallée de la Mort et l’Antarctique. |
 | Module orbital | Vérification du rang à la forge, changement de coque, sauvegarde, gabarit fermé et trois charnières. Retour au treuil puis refus du second tir. |
+| Réserves | 45 combinaisons de lieu et de moyen. Traque jouée sur Oth-Varr, capture, retour à pied, décollage, reprise en orbite, saut, amarrage et bilan. Repli confirmé sur Iskhel. |
 | Registre terrestre | 20 arrivées, marche vers la marque, remontée à bord et un seul rapport par site. |
 | Mémoire | 257 systèmes dans une session de navigateur, 128 sites par système, transfert, réouverture, quota et conflit d’écriture. |
 | Coque et hangar | Départ, voyage, sortie sur la Lune, récupération et amarrage dans le même contexte WebGL. |

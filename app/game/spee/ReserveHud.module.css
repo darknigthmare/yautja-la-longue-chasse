@@ -11,9 +11,9 @@
 .council fieldset button[aria-pressed=true] {border-color:var(--tone,#c9eb93);background:#2b3019;box-shadow:inset 0 3px 0 var(--tone,#c9eb93)}
 .council fieldset small {font:13px/1.35 system-ui,sans-serif;color:#e8dcc6;letter-spacing:normal;text-transform:none}
 .council fieldset em {font-style:normal;font-size:13px;color:#e6cfa6}
-.lines {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-.lines label {display:grid;gap:4px;font-size:14px;color:#e6cfa6;text-transform:none;letter-spacing:normal}
-.lines select {min-height:44px;padding:6px 10px;background:#251b14;border:1px solid #6d5a40;color:#f8f1e4;font:15px system-ui,sans-serif;max-width:100%}
+.lines {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.lines label {min-width:0;display:grid;gap:4px;font-size:14px;color:#e6cfa6;text-transform:none;letter-spacing:normal}
+.lines select {min-width:0;width:100%;min-height:44px;padding:6px 10px;background:#251b14;border:1px solid #6d5a40;color:#f8f1e4;font:15px system-ui,sans-serif;max-width:100%}
 .past {color:#e8dcc6;font-size:14px}
 .row {display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .council .row button {font-weight:600;padding:8px 18px}
@@ -41,3 +41,20 @@
   .board {top:58px;width:min(250px,60vw);font-size:13px;padding:5px 10px}
 }
 @media (max-width:480px) {.council fieldset,.council .law {grid-template-columns:1fr}}
+
+.air {position:absolute;inset:0;pointer-events:none;color:#f8eddc;font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.altimeter {position:absolute;left:20px;top:76px;width:min(292px,calc(100% - 40px));background:linear-gradient(100deg,#101416f0,#0e1212be);padding:11px 15px;border-left:3px solid #cae7a0;box-sizing:border-box}
+.altimeter strong {display:flex;justify-content:space-between;font-size:17px;font-weight:600;gap:6px;color:#dcf4ac}
+.altimeter i {display:block;height:3px;background:linear-gradient(90deg,#d2ee9c var(--fill),#8d9d7740 var(--fill));margin:6px 0}
+.altimeter [data-hot] {color:#ffd090}
+.calls {pointer-events:auto;position:absolute;top:76px;right:20px;display:flex;gap:8px}
+.calls button {border:1px solid #c1e39a88;background:#0a100fe8;color:#f5efd6;font:inherit;min-height:44px;padding:0 12px;cursor:pointer}
+.calls button:hover,.calls button:focus-visible,.calls button[aria-pressed=true] {background:#d6ecae;color:#141804}
+@media (max-width:740px) {
+  .air {font-size:12px}
+  .altimeter {left:8px;top:56px;padding:7px 10px;width:min(238px,calc(100% - 16px))}
+  .altimeter strong {font-size:14px}
+  .calls {top:56px;right:8px;gap:4px}
+  .calls button {padding:0 9px}
+}
+@media (max-width:525px) {.calls {top:auto;bottom:calc(12px + env(safe-area-inset-bottom));right:8px;flex-direction:column;max-width:45vw}}

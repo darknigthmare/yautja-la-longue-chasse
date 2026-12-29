@@ -21,6 +21,8 @@ import {courier,towDistance} from './wreckOrbit';
 import {snapshot} from './shipBasis';
 import {separateCourier} from './courierContact';
 import {stepStation} from './stationInterior';
+import {validReserve,type ReserveLog} from './reserveRecord';
+import {deployStep,holdPackage} from './reserveFlight';
 import {stepExo} from './exoSurface';
 import type {ResidentControl,Surroundings} from './biosphere';
 import {stepBiosphere} from './biosphere';
@@ -85,6 +87,7 @@ export interface SpeeState {
   civic?:CivicRecord;
   provinces?:Travels;
   kennel?:HoundRegister;
+  pursuit?:ReserveLog;
   shipDamage?:DamageRegister;
   hullWalk?:HullWalk;
   underway?:'first'|'third';
@@ -210,6 +213,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
     &&finite(p.y,-1000,20000000))) return false;
   if(s.stable!==undefined&&!validMounts(s.stable)||s.kennel!==undefined&&!validHounds(s.kennel))return false;
   if(s.provinces!==undefined&&!validTravels(s,s.provinces))return false;
+  if(s.pursuit!==undefined&&!validReserve(s,s.pursuit))return false;
   if(s.civic!==undefined&&!validCivic(s,s.civic))return false;
   if(s.survivor!==undefined&&!validSurvivor(s.survivor))return false;
   if((s.sortie?.release==='spear'||s.sortie?.drop?.kind==='spear'||s.sortie?.spear)&&!hasLauncher(s))return false;
@@ -1012,6 +1016,13 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
   if(s.phase==='space'&&s.space){
     const log=s.space;
     if(log.exo){
+      const field=s.pursuit?.field;
+      if(field?.fall){
+        stepExo(log,c,dt,controlled,around,undefined,true);
+        if(deployStep(log,field,c))delete field.fall;
+        s.physical+=dt;s.thrust=0;
+        return;
+      }
       const inside=s.civic?.inside;
       if(s.provinces?.inside)lodgeStep(s,c,{yaw:0,pitch:0},dt);
       else if(inside&&!s.civic?.meal?.state.pending){
@@ -1019,7 +1030,9 @@ export function step(s:SpeeState,c:Controls,m?:TerrainModel,crossed?:(remaining:
         chamberStep(inside,slower?{...c,stride:(c.stride??1)*.94}:c,{yaw:0,pitch:0},dt);
       }
       const riding=driveMachine(s,c);
+      const prior=field&&log.exo.onFoot?{lat:log.exo.lat,lon:log.exo.lon,floor:log.exo.floor}:undefined;
       stepExo(log,c,dt,controlled,around,s.guests?.active,!!inside||!!s.provinces?.inside||riding,visiting(s),s.provinces?.speeder);s.physical+=dt;s.thrust=0;
+      if(field&&prior)holdPackage(log,field,prior);
       if(log.exo?.onFoot)stepVillage(s);
       else if(!log.exo||log.exo.altitude>=1000)archiveSurvey(s.provinces);
       return;

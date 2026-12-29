@@ -4,6 +4,7 @@ import {animateHunter} from './models';
 import {bear, human, muzzle, type HumanLook} from './humanPrey';
 import {dressHuman, wearPose, type HumanSkin} from './humanSkin';
 import {unmask, yautja} from './yautjaHunter';
+import {descendingPrey} from './reserveFlight';
 import {kinAt} from './exoReserveSession';
 import {inPlay, preyOf, type Prey} from './reservePrey';
 import type {ReserveScene} from './exoReserveSession';
@@ -16,6 +17,7 @@ type Body = {group: T.Group; mats: T.MeshStandardMaterial[]; now: Pose; spot?: T
 const glow = (color: number, opacity: number) => new T.MeshBasicMaterial({color, transparent: true, opacity, depthWrite: false, fog: false, toneMapped: false, blending: T.AdditiveBlending});
 /** On their back, arms open: what is left after a shock. */
 const DOWN: Pose = {...poses.fallen, rx: .5, rz: .9, re: .8, lx: .3, lz: -.7, le: .9, hr: .5, kr: -.9, hl: .1, kl: -.3};
+const CHUTE: Pose = {...poses.rest, lean:.04,rx:2.41,rz:.33,re:.68,lx:2.41,lz:-.33,le:.68,hr:.54,kr:-.71,hl:.61,kl:-.86};
 /** On both knees, wrists behind the back. */
 const BOUND: Pose = {...poses.yield, lean: -.16, head: -.3, rx: -.55, ry: .5, rz: .12, re: .9, lx: -.55, ly: -.5, lz: -.12, le: .9};
 const SEARCH: Pose = {...poses.rest, lean: -.12, hr: .1, kr: -.24, hl: .28, kl: -.34};
@@ -49,15 +51,18 @@ export class ExoPreyView {
     const {hunt: h, country: k} = scene, here = (x: number, z: number) => v.at(k.point(x, z)), tick = h.tick + h.units; let fired = 0;
     for (const p of h.prey) {
       const b = this.body(p), at = k.point(p.x, p.z), to = v.at(at), {group} = b, trunk = group.children[0], near = !!b.spot && b.spot.distanceTo(to) < 6;
-      group.visible = p.mode !== 'gone' && to.distanceTo(v.feet) < 420; if (!group.visible) { b.spot = undefined; v.places.delete('proie/' + p.id); continue; }
-      if (near) b.spot!.lerp(to, 1 - Math.exp(-v.dt * 20)); else b.spot = to.clone();
+      const flight = scene.fall && descendingPrey(scene.fall.tick, p.n);
+      const aloft = flight && flight.landed < 0;
+      if (aloft) to.y += flight.high;
+      group.visible = !(flight && flight.since < 0) && p.mode !== 'gone' && to.distanceTo(v.feet) < 420; if (!group.visible) { b.spot = undefined; v.places.delete('proie/' + p.id); continue; }
+      if (near && !aloft) b.spot!.lerp(to, 1 - Math.exp(-v.dt * 20)); else b.spot = to.clone();
       const turned = -v.yaw(at, p.heading), was = near ? group.rotation.y : turned, down = p.mode === 'stunned' || p.mode === 'dead', moving = p.pace > .5 && (p.mode === 'run' || p.mode === 'hold');
       group.position.copy(b.spot!); group.rotation.set(0, was + Math.atan2(Math.sin(turned - was), Math.cos(turned - was)) * (1 - Math.exp(-v.dt * 10)), 0);
       b.gait += v.dt * clamp(p.pace / 4.2, .5, 1.55); animateHunter(group, moving ? b.gait : v.time + p.n, moving, false);
-      const goal = down ? DOWN : p.mode === 'taken' ? BOUND : p.mode === 'aim' ? poses.aim : p.mode === 'board' ? CALL : SEARCH, f = 1 - Math.exp(-v.dt * (down ? 9 : 7));
+      const goal = aloft ? CHUTE : down ? DOWN : p.mode === 'taken' ? BOUND : p.mode === 'aim' ? poses.aim : p.mode === 'board' ? CALL : SEARCH, f = 1 - Math.exp(-v.dt * (down ? 9 : 7));
       for (const key of Object.keys(goal) as (keyof Pose)[]) b.now[key] = lerp(b.now[key], goal[key], f);
       if (!moving) bend(trunk, b.now, 0, v.time + p.n);
-      const armed = h.order.armed && !down && p.mode !== 'taken' && p.mode !== 'board', gun = group.userData.gun as T.Group; gun.visible = armed;
+      const armed = !aloft && h.order.armed && !down && p.mode !== 'taken' && p.mode !== 'board', gun = group.userData.gun as T.Group; gun.visible = armed;
       b.aim = damp(b.aim, Number(p.mode === 'aim'), 8, v.dt); b.low = damp(b.low, Number(!moving), 5, v.dt); b.kick = damp(b.kick, 0, 14, v.dt);
       if (p.mode === 'aim' && p.round !== b.round) { if (p.round > 0) b.kick = 1; b.round = p.round; } else if (p.mode !== 'aim') b.round = 0;
       const skin = group.userData.skin as HumanSkin | undefined; if (armed) { if (!skin) bear(group, b.aim, b.low, b.kick); if (b.aim > .5) trunk.rotation.y = 0; }
