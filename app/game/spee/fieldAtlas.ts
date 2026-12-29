@@ -7,6 +7,7 @@ import type {MissionId} from '../types';
 import {add,dot,mul,sub,type StarNode} from './starCatalog';
 import {surfaceFrame,surfacePoint,wrap,type ExoPoint} from './bodyFrame';
 import data from './data/fieldSites.json';
+import {headroom,lanesFor,shoreHeight} from './fieldLanes';
 
 /** The native HuntCanvas plates use 60 world units per metre (see
  * reserveHuntArtPresentationV5). X and elevation come from the plate.
@@ -15,7 +16,7 @@ import data from './data/fieldSites.json';
 import {FIELD_SCALE,fieldX,CAMP_OFFSET,ease,riseAt} from './fieldLayout';
 export {FIELD_SCALE,fieldX,fieldBand,CAMP_OFFSET} from './fieldLayout';
 export type FieldXY={x:number;z:number};
-export type FieldBox=FieldXY&{w:number;d:number;h:number;kind:'wall'|'rib'|'post'|'buttress'|'block'|'cover'|'ridge'|'trunk'};
+export type FieldBox=FieldXY&{w:number;d:number;h:number;kind:'wall'|'rib'|'post'|'buttress'|'block'|'cover'|'ridge'|'trunk'|'stay'};
 export type FieldDatum=ExoPoint&{level:number;heading:number};
 const plots:Readonly<Record<string,FieldDatum>>=data.plots;
 const biomes={jungle:'canopy',ice:'ice-shelf',volcano:'basalt',swamp:'marsh',desert:'dunes',
@@ -59,6 +60,7 @@ function field(b:StarNode,id:string,region?:Readonly<PlanetaryRegionV2>,mission?
   const boxes:FieldBox[]=[];
   const block=(kind:FieldBox['kind'],x:number,z:number,w:number,d:number,h:number)=>boxes.push({kind,x,z,w,d,h});
   const roof=survey?.roof;
+  const lanes=blueprint?lanesFor(blueprint,boxes):undefined;
   if(survey){
     const p=survey;
     // The door is at the same abscissa in both directions. The high
@@ -111,7 +113,7 @@ function field(b:StarNode,id:string,region?:Readonly<PlanetaryRegionV2>,mission?
     const strip=Math.max(-25-x,x-end,Math.abs(z)-half);
     return !survey?strip:Math.min(strip,Math.hypot(x-CAMP_OFFSET.x,z-CAMP_OFFSET.z)-19);
   }
-  const rise=(x:number,z:number):number=>riseAt(survey,x,z);
+  const rise=(x:number,z:number):number=>lanes?shoreHeight(lanes,x,z):riseAt(survey,x,z);
   function height(x:number,z:number){
     return origin.level+rise(x,z);
   }
@@ -121,10 +123,10 @@ function field(b:StarNode,id:string,region?:Readonly<PlanetaryRegionV2>,mission?
   function solid(x:number,z:number,r=0){
     return boxes.find(o=>within(o,x,z,r));
   }
-  function blocked(from:FieldXY,to:FieldXY,r=.46){
+  function blocked(from:FieldXY,to:FieldXY,r=.46,sole=-Infinity){
     // Allow walking clear of an old save inside a new structure.
     for(const b of boxes){
-      if(!within(b,to.x,to.z,r))continue;
+      if(!within(b,to.x,to.z,r)||b.kind==='stay'&&sole>=height(b.x,b.z)+b.h-.04)continue;
       if(!within(b,from.x,from.z,r))return true;
       if(Math.hypot(to.x-b.x,to.z-b.z)<Math.hypot(from.x-b.x,from.z-b.z))return true;
     }
@@ -136,7 +138,7 @@ function field(b:StarNode,id:string,region?:Readonly<PlanetaryRegionV2>,mission?
   function clearance(x:number,z:number){
     // Leave room for the aft ramp. Rise continuously over nearby solid
     // structures, including the raised side of the covered passage.
-    let top=0;
+    let top=lanes?headroom(lanes,x,z):0;
     for(const b of boxes){
       const d=Math.max(0,Math.abs(b.x-x)-b.w/2,Math.abs(b.z-z)-b.d/2);
       top=Math.max(top,(rise(b.x,b.z)+b.h+4)*(1-ease(7,15,d)));
@@ -152,7 +154,7 @@ function field(b:StarNode,id:string,region?:Readonly<PlanetaryRegionV2>,mission?
     // The stern ramp points towards the reception lane.
     return {...point(x,z),heading:wrap(origin.heading+(z?-Math.PI/2:Math.PI))};
   }
-  return {body:b.id,id,radius,origin,centre,along,right,end,half,terrain,survey,mission,blueprint,boxes,roof,
+  return {body:b.id,id,radius,origin,centre,along,right,end,half,terrain,survey,mission,blueprint,boxes,roof,lanes,
     point,local,inside,margin,height,under,solid,blocked,berth,clearance,parking};
 }
 export type FieldSite=ReturnType<typeof field>;

@@ -1,9 +1,9 @@
 import type {FieldSite} from './fieldAtlas';
 /** Serializable subset. No generator, terrain samples, world atlas or
  * hunter records travel to the geometry worker. */
-export type FieldLayout=Pick<FieldSite,'id'|'terrain'|'boxes'|'roof'|'survey'|'end'>;
-export function fieldLayout({id,terrain,boxes,roof,survey,end}:FieldSite):FieldLayout{
-  return {id,terrain,boxes,roof,survey,end};
+export type FieldLayout=Pick<FieldSite,'id'|'terrain'|'boxes'|'roof'|'survey'|'end'|'lanes'>;
+export function fieldLayout({id,terrain,boxes,roof,survey,end,lanes}:FieldSite):FieldLayout{
+  return {id,terrain,boxes,roof,survey,end,lanes};
 }
 
 export const FIELD_SCALE=1/60;

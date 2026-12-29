@@ -29,6 +29,7 @@ export function bindField(shader:ReturnType<typeof fieldUniforms>,chart:ExoChart
   size.set(u.end,u.half,t[2],Number(!!v));
   shader.fieldSand.value.setHex(t[0]);shader.fieldGravel.value.setHex(t[1]);
   if(v)shader.fieldTrack.value.set(v.fork,v.evidence,v.bridge,v.landmark);
+  else shader.fieldTrack.value.set(u.origin.level,u.lanes?.channels.length??0,0,0);
 }
 
 export const fieldDefinitions=`
@@ -58,6 +59,20 @@ export const fieldColour=`
     subsoil*=.58+.3*coarse+.26*fine+.63*grit+1.6*(micro-.5);
     c=mix(c,subsoil,gain);
     soilWet=mix(soilWet,fieldSize.z*(1.-.39*wear),gain);
+    if(fieldSize.w<.5&&fieldTrack.y>.5&&edge<0.){
+      float deep=fieldTrack.x-exoHigh;
+      if(deep>.011){
+        float shore=smoothstep(.011,.29,deep);
+        vec2 tile=1.94*local+vec2(fine*1.04,coarse*.52);
+        float a=exoSmooth(grainMap,vec3(tile,exoClock*.35));
+        float b=exoSmooth(grainMap,vec3(tile.yx*1.61+a*.57,6.+exoClock*.51));
+        float arc=pow(1.-clamp(abs(a+b-1.)*2.,0.,1.),5.)*(1.-smoothstep(.085,.44,pixelSize));
+        float lit=shore*(1.-smoothstep(4.,8.,deep));
+        soilWet=max(soilWet,.96*shore);
+        c=mix(c,c*vec3(.39,.89,.82)+vec3(.03,.24,.21)*arc*lit,shore);
+        streamShine+=vec3(.014,.059,.067)*arc*lit;
+      }
+    }
     soilHeight=mix(soilHeight,(.4*coarse+.18*fine+.041*grit+.015*micro)*(1.-.4*wear),gain);
   }
 `;

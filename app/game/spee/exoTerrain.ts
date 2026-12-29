@@ -132,7 +132,7 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
     const v=mul(surfaceFrame(p).up,radius),c=cities.at(v.x,v.y,v.z);
     return c&&{city:c,...cityLocal(c,v),distance:Math.hypot(v.x-c.up.x*radius,v.y-c.up.y*radius,v.z-c.up.z*radius)};
   };
-  function step(from:ExoPoint&{floor?:number},to:ExoPoint,below=false){
+  function step(from:ExoPoint&{floor?:number;perch?:{lift:number}},to:ExoPoint,below=false){
     // Crossing the seam between the two tangent charts must not trigger
     // either end wall. Shoulders still have to clear the receiving arch.
     if(below){
@@ -153,7 +153,8 @@ export function makeTerrain(body:StarNode,digs:readonly ExoDig[]=[],system?:stri
       }
     }
     const q=fields?.locate(to,1);
-    const allowed=!q||!q.site.blocked(q.site.local(from),q);
+    const allowed=!q||!q.site.blocked(q.site.local(from),q,.46,
+      from.perch&&from.floor!==undefined?from.floor+from.perch.lift:-Infinity);
     return {allowed,underground:false,height:footing(to)};
   }
   return {radius,seed,base,wild:relief.wild,stream,province:relief.province,cut,sample,footing,cities,cityAt,builtOver,taken,country,fields,passages,opening,openAt,passage,step};

@@ -101,6 +101,7 @@ import {scrambled} from './exoField';
 import {PAGE,TECHS,techTuning,type TechKind} from './exoTech';
 import {blowIn,type ExoHuntEvent} from './exoHunt';
 import {planetaryDestinationV1} from '../systems/planetaryDestinationsV1';
+import {grasp,gripEffort,clinging,letGo} from './fieldTraversal';
 import {activeSurvey,leaveSurvey,openSurvey,surveyBerth,surveyStatus,tickSurvey,recordSurveyAction,type SurveyOrder} from './fieldSurvey';
 import type {FieldInput} from './fieldActors';
 import {fieldLayout} from './fieldLayout';
@@ -344,10 +345,17 @@ export class Expedition {
     const body=starLanding(f);
     if(body&&planetaryDestinationV1(body.id))return f;
   }
-  fieldOrder(order:SurveyOrder|{run:string;do:'zenith'|'leave'}){
+  fieldOrder(order:SurveyOrder|{run:string;do:'zenith'|'leave'}|{do:'preview';bodyId:string}){
     const f=this.plateOrbit(),s=this.state;
     if(!f||this.directory!=='sites')return 'Rejoindre une orbite stable.';
-    if('do' in order&&order.do==='zenith'){
+    if('do' in order&&order.do==='preview'){
+      const b=starLanding(f),site=b&&fieldAtlas(b)?.sites[0];
+      if(!site?.mission||s.surveys?.walk||site.body!==order.bodyId)return 'Territoire indisponible.';
+      const pad=site.parking();
+      if(!zenithJump(f,pad,pad.heading))return f.warning||'Hors de portée.';
+      figures.prepareSite(fieldLayout(site));
+      this.directoryMode(null);
+    }else if('do' in order&&order.do==='zenith'){
       const c=activeSurvey(s);
       if(!c||order.run!==c.w.run||c.plan.a.bodyId!==f.anchor)return 'Rejoindre la planète inscrite au journal.';
       const {parking}=c.plan;
@@ -363,15 +371,20 @@ export class Expedition {
   }
   private fieldInput():FieldInput{
     const h=this.hunting,a=h.hunt,held=this.titans.aloft||this.mounts.aloft;
-    return {health:a.save.health,hidden:a.cloaked,high:held?99:this.leaps.high,
+    const e=this.state.space?.exo;
+    return {health:a.save.health,hidden:a.cloaked,high:held?99:e?.perch?.lift??this.leaps.high,
       safe:held||h.dodging,guard:!!a.guard&&a.save.tick<a.guard.until||!!a.tech.shield,
-      busy:held||h.handsOccupied||this.wrist.open||this.camps.talking||this.rites.busy||
+      busy:held||!!e&&clinging(e)||h.handsOccupied||this.wrist.open||this.camps.talking||this.rites.busy||
         !!this.state.survivor?.mask.unit?.operation||!!this.state.racing?.run,
       mask:!h.presence.faceless&&a.save.charge>0};
   }
   private fieldGesture(action:'interact'|'scan'){
-    if(!this.state.surveys?.walk)return false;
-    const message=recordSurveyAction(this.state,action,this.fieldInput());
+    const s=this.state,l=s.space,e=l?.exo;
+    if(!e?.onFoot)return false;
+    const input=this.fieldInput();
+    const b=l?.interstellar&&starLanding(l.interstellar);
+    const message=(s.surveys?.walk?recordSurveyAction(s,action,input):undefined)??
+      (action==='interact'&&b&&(!input.busy||clinging(e))?grasp(e,b):undefined);
     if(!message)return false;
     this.hunting.tell(message,true);this.sound.toggled(true);this.refresh();void this.save();
     return true;
@@ -2724,6 +2737,11 @@ export class Expedition {
               this.hunting.draw=riding?undefined:this.inputs.drawing;
               this.hunting.rival=this.rivals.edge(s.space);this.hunting.known=this.rivals.mark;
               const {landing}=this.leaps;
+              const feet=log.exo;
+              if(feet&&clinging(feet)&&log.interstellar){
+                const b=starLanding(log.interstellar);
+                if(b&&!this.hunting.spend(gripEffort(feet,b,controls),20))letGo(feet);
+              }
               if(!riding&&!this.leaps.airborne&&!this.titans.aloft&&!this.mounts.aloft){
                 const p=homeGround(log),ground=p&&depositAt(p.x,p.z);
                 if(ground?.damage)this.hunting.suffer([{id:'climate',damage:ground.damage/60}]);
@@ -2732,14 +2750,14 @@ export class Expedition {
               if(landing?.blade&&landing.fallen>=leapTuning.plunge.minM)this.hunting.act('plunge');
               this.bay.sweep(s.bay,s.space);
               this.hunting.gear=this.gear.effects;
-              s.space=this.hunting.step(s.space,missionJD(s),1/60,!riding&&this.inputs.holding&&!this.titans.aloft&&!this.leaps.busy&&!this.mounts.aloft,this.titans.aloft,this.leaps.body,{saddle:this.mounts.saddle,ram:this.mounts.ram,hound:this.hounds.presence(s.space),party:this.party.presence(s.space)});
+              s.space=this.hunting.step(s.space,missionJD(s),1/60,!riding&&this.inputs.holding&&!this.titans.aloft&&!this.leaps.busy&&!this.mounts.aloft,this.titans.aloft,feet?.perch?{high:feet.perch.lift}:this.leaps.body,{saddle:this.mounts.saddle,ram:this.mounts.ram,hound:this.hounds.presence(s.space),party:this.party.presence(s.space)});
               if(riding&&!homeGround(s.space)){if(motor)clearRoom(s);else leaveMachine(s.provinces);}
               if(s.survivor&&s.space.exo&&(this.hunting.turn.length||s.survivor.mask.unit?.operation)&&assess(s.survivor,this.hunting,
                 s.space,this.handsAt(s.space),missionJD(s),!!this.arena.bout||!!s.racing?.run?.practice))void this.save();
               this.fieldTurn();
               const care=this.bay.step(s,this.hunting.hunt,this.hunting.turn,1/60);
               if(care){this.hunting.tell(care.message,care.ok);if(care.ok)void this.save();}
-              for(const v of this.hunting.turn)if(v.type==='hurt'&&v.damage>=canopyTuning.knockDamage)this.leaps.knock();
+              for(const v of this.hunting.turn)if(v.type==='hurt'&&v.damage>=canopyTuning.knockDamage){this.leaps.knock();if(s.space.exo)letGo(s.space.exo);}
               for(const v of this.hunting.turn)if(!riding&&v.type==='hauled'){this.leaps.reel(s.space,v.to,v.height,techTuning.hook.mps);if(this.mounts.riding)this.leaps.reset();}
               if(!s.space.exo?.onFoot)this.wrist.open=false;
               this.hunting.suffer(this.climate.step(s.space,missionJD(s),1/60,this.hunting.fires));this.hunting.breath=this.climate.breath;

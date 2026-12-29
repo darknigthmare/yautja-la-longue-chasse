@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {courseScenery} from './LaneScenery';
 import {Panels} from './Panels';
 import {CAMP_OFFSET,fieldBand,fieldX,riseAt,type FieldLayout} from './fieldLayout';
 import {clad} from './matter';
@@ -182,6 +183,10 @@ function waymarks(p:Panels,u:FieldLayout,t:Tone){
 function fieldPaint(u:FieldLayout,far:boolean){
   const p=new Panels(),v=u.survey,t=tint[u.terrain];
   apron(p,0,0,far);
+  if(u.lanes){
+    courseScenery(p,u,u.lanes,t,far);
+    return p.build('Voies de chasse · '+u.id);
+  }
   if(v)apron(p,CAMP_OFFSET.x,CAMP_OFFSET.z,far);
   for(const b of u.boxes){
     const {x,z,w,d,h,kind}=b,y=kind==='rib'||kind==='wall'?0:riseAt(v,x,z);
@@ -237,7 +242,7 @@ export function fieldArt(u:FieldLayout,parts?:T.BufferGeometry[]){
     // Panels keeps the emissive buffer last, including on an empty apron.
     object.add(new T.Mesh(g,lit||g===parts.at(-1)?
       new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}):
-      clad(new T.MeshStandardMaterial({vertexColors:true,roughness:.81,metalness:.18}),'pebble',.63,.32)));
+      clad(new T.MeshStandardMaterial({vertexColors:true,roughness:.81,metalness:u.lanes?.09:.18}),'pebble',u.lanes?1.31:.63,u.lanes?.143:.32)));
   }
   return object;
 }

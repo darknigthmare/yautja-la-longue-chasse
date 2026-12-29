@@ -5,6 +5,7 @@ import {planetaryFaunaCanObserveV4,type PlanetaryFaunaAtDepartureV4,
   type PlanetaryFaunaEncounterV4} from '../systems/planetaryFaunaV4';
 import type {blowIn} from './exoHunt';
 import {wrap} from './bodyFrame';
+import {insideLane} from './fieldLanes';
 import {FIELD_SCALE as U,fieldX,type FieldSite,type FieldXY} from './fieldAtlas';
 
 export type FieldDamage={id:string;damage:number};
@@ -69,6 +70,8 @@ export function lineClear(site:FieldSite,from:FieldXY,eye:number,to:FieldXY,high
     const u=i/n,x=from.x+(to.x-from.x)*u,z=from.z+(to.z-from.z)*u;
     const floor=site.height(x,z),y=top+(end-top)*u;
     if(y<floor+.065||y<floor+(site.solid(x,z)?.h??0))return false;
+    if(site.lanes?.decks.some(d=>Math.abs(x-d.x)<=d.w*.5&&insideLane(d,x,z)&&
+      y>=site.origin.level+d.y-d.h&&y<=site.origin.level+d.y))return false;
     const roof=site.under(x,z);
     if(roof&&y>=site.origin.level+roof.bottom&&y<=site.origin.level+roof.top)return false;
   }

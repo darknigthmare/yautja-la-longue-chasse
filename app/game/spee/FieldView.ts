@@ -5,6 +5,8 @@ import {stepBack} from './roofView';
 import type {FieldSite} from './fieldAtlas';
 import type {ExoSurface} from './exoSurface';
 import type {surveyStatus} from './fieldSurvey';
+import {LaneWater} from './LaneWater';
+import {insideLane,shoreHeight} from './fieldLanes';
 import {FieldFigures} from './FieldFigures';
 import {fieldArt} from './FieldMeshes';
 import {fieldBand,fieldLayout,fieldX,type FieldLayout} from './fieldLayout';
@@ -62,6 +64,7 @@ export class FieldView{
   private site?:FieldSite;
   private u?:FieldLayout;
   private shell?:T.Group;
+  private channel?:LaneWater;
   private detail?:T.Group;
   private crowd=new FieldFigures();
   private cue=signal();
@@ -74,6 +77,13 @@ export class FieldView{
     this.root.visible=false;this.root.matrixAutoUpdate=false;
     this.root.add(this.cue.group,this.bad.group,this.crowd.root);
   }
+  submersion(camera:T.Vector3,day:number){
+    const l=this.site?.lanes;
+    if(!this.root.visible||!this.channel||!l?.channels.length)return 0;
+    this.channel.light(day);
+    const p=vertex.copy(camera).applyMatrix4(this.inverse);
+    return p.y<0&&shoreHeight(l,p.x,p.z)<-.024?Math.max(0,-p.y):0;
+  }
   /** Stop the eye before a wall or lintel, even through the side of
    * the doorway. A solid roof also protects the player from the weather. */
   clip(p:T.Vector3,offset:T.Vector3){
@@ -82,6 +92,7 @@ export class FieldView{
     const k=stepBack(eye,offset,(x,y,z)=>{
       const u=x+p.x,v=z+p.z;
       const local=vertex.set(u,y+p.y,v).applyMatrix4(this.inverse);
+      if(g.lanes?.decks.some(d=>local.y>d.y-d.h-.09&&local.y<d.y+.09&&insideLane(d,local.x,local.z,.14)))return true;
       const roof=g.under(local.x,local.z,.14);
       if(roof&&local.y>roof.bottom-.18&&local.y<roof.top+.18)return true;
       const box=g.solid(local.x,local.z,.18);
@@ -103,11 +114,13 @@ export class FieldView{
       this.clear();this.u=fieldLayout(g);this.site=g;
       this.shell=fieldArt(this.u);
       this.root.add(this.shell);
+      if(g.lanes){this.channel=new LaneWater(g);this.root.add(this.channel.root);}
     }
     this.away=0;
     const d=Math.hypot(g.margin(x,z)>0?g.margin(x,z):0,h);
     alignSite(g,chart,this.root.matrix);this.root.matrixWorldNeedsUpdate=true;
     this.inverse.copy(this.root.matrix).invert();
+    this.channel?.update(e,still?0:time,d);
     if(d<15&&e.onFoot)this.underfoot=chart;
     if(!this.detail&&d<466){
       const parts=figures.statue({cast:g.id,layout:this.u!,style:'site'},d*d);
@@ -165,6 +178,8 @@ export class FieldView{
   }
   private clear(){
     this.crowd.dispose();
+    if(this.channel)disposeField(this.channel.root);
+    this.channel=undefined;
     if(this.detail)disposeField(this.detail);
     if(this.shell)disposeField(this.shell);
     this.site=undefined;this.u=undefined;this.detail=undefined;this.shell=undefined;

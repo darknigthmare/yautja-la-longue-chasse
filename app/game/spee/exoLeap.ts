@@ -23,7 +23,10 @@ export const thudOf = (speed: number) => Math.min(thud.most, Math.max(0, speed -
 /** Damage of a blade that falls with the hunter. */
 export const plungeDamage = (fallen: number) => Math.round(Math.min(plunge.most, plunge.damage + plunge.perM * fallen));
 
-export type LeapInput = {forward: number; right: number; sprint: boolean; heading: number; held: boolean;
+export type LeapInput = {
+  /** Height of a take-off above the soil; a descending sole may meet a one-way deck. */
+  lift?:number; support?:(point:ExoPoint,upper:number)=>number|undefined;
+  forward: number; right: number; sprint: boolean; heading: number; held: boolean;
   /** The legs of a mount instead of the hunter's: its pace, and its spring. */ mount?: {pace: number; power: number}};
 export type Landing = {
   kind: 'ground' | 'ledge' | 'wall'; /** Vertical speed on contact. */ speed: number; /** Metres from the top of the arc. */ fallen: number;
@@ -49,7 +52,7 @@ function slopeAt(at: ExoPoint, terrain: ExoTerrain) {
 }
 
 export function launch(at: ExoPoint, terrain: ExoTerrain, g: number, charge: number, i: LeapInput): Extract<Leap, {phase: 'air'}> {
-  const y = terrain.footing(at), speed = takeOff(g, charge) * Math.sqrt(i.mount?.power ?? 1), drive = Math.min(1, Math.hypot(i.forward, i.right));
+  const y = terrain.footing(at)+(i.lift??0), speed = takeOff(g, charge) * Math.sqrt(i.mount?.power ?? 1), drive = Math.min(1, Math.hypot(i.forward, i.right));
   let bearing = wrap(i.heading + (drive ? Math.atan2(i.right, i.forward) : 0));
   let pace = i.mount ? i.mount.pace + between(push, charge) * (i.mount.pace > .5 ? .5 : 0) : drive * ((i.sprint ? 7.4 : 3.85) * tuning.runKeep + between(push, charge));
   const face = slopeAt(at, terrain);
@@ -100,8 +103,9 @@ export function stepLeap(old: Leap, at: ExoPoint, terrain: ExoTerrain, g: number
     l.bearing = wrap(l.bearing + next.turn);
   }
   l.top = Math.max(l.top, l.y);
-  const point = {lat: next.lat, lon: next.lon}, ground = terrain.footing(point), step = {at: point, turn: next.turn};
-  if (l.y > ground && !ledge && !grab) return {...step, leap: l, high: l.y - ground};
+  const point = {lat: next.lat, lon: next.lon}, soil = terrain.footing(point), step = {at: point, turn: next.turn};
+  const ground = l.speed > 0 ? soil : Math.max(soil, i.support?.(point, old.y) ?? soil);
+  if (l.y > ground && !ledge && !grab) return {...step, leap: l, high: l.y - soil};
   const face = slopeAt(point, terrain);
   // On the way up a gentle rise brushes the feet without ending the leap.
   if (!ledge && !grab && l.speed > 0) { l.y = ground; return {...step, leap: l, high: 0}; }
@@ -116,7 +120,8 @@ export function foresee(at: ExoPoint, terrain: ExoTerrain, g: number, charge: nu
   // Two passes: the arc on flat ground, then the height difference found there.
   for (let n = 0; n < 2; n++) {
     p = travel(at, l.bearing, l.pace * time, terrain.radius);
-    const drop = l.y - terrain.footing(p), root = l.speed ** 2 + 2 * g * drop;
+    const floor = terrain.footing(p);
+    const drop = l.y - Math.max(floor,i.support?.(p,l.y+l.speed**2/(2*g))??floor), root = l.speed ** 2 + 2 * g * drop;
     time = root > 0 ? (l.speed + Math.sqrt(root)) / g : l.speed / g;
   }
   p = travel(at, l.bearing, l.pace * time, terrain.radius);

@@ -165,6 +165,19 @@ Les [régions](../../app/game/systems/planetaryRegionsV2.ts) fournissent les hui
 - `node --test tests/spee-field-survey.test.mjs tests/spee-field-art.test.mjs tests/spee-starflight.test.mjs` contrôle les deux voies, la géométrie, les retours, les sauvegardes et les arcs orbitaux.
 - `SPEE_V34_ALL=1 node --test tests/spee-field-survey.test.mjs tests/spee-field-art.test.mjs` parcourt physiquement les 240 voies avec un journal cumulatif et vérifie les 128 modèles de site. Les parcours pilotent la marche à partir de la boussole. Les dégâts sont comptabilisés séparément dans ce banc d’essai. Le jeu applique les dégâts au chasseur.
 
+### Les quatre voies d’une chasse
+
+Au-dessus d’Oseris-IV, Nivalis-K, Cinder-12, Naraka-Delta, Serekh-9, Pelagos-M, Mycora-V ou Acheron-Sigma, ouvre **1** en orbite stable. Lis le risque de la voie et la coupe horizontale. Les rectangles ambrés indiquent les dangers, les points clairs les prises. Le relief et les obstacles restent en place lors d’une visite libre. **Survoler l’aire de pose** engage un saut local. Tu peux reprendre les commandes, descendre et te poser. Ce repérage libre ne donne ni trophée ni droit de chasse.
+
+- Approche une prise jusqu’à voir **E**. Une pression l’engage. Avance pour monter, recule pour descendre. Une branche traversée à la montée arrête l’ascension. La course permet de la dépasser.
+- Sur une liane, balance-toi vers la gauche ou la droite. **N** lâche la ligne et ajoute l’élan au bond. **E** desserre la prise. En cas de manque de souffle, les mains lâchent aussi. La gravité du corps reprend le dessus.
+- Pour plonger dans le chenal de Pelagos-M, nage vers le fond en baissant le regard. Relâche la direction pour remonter. Les cordes au-dessus des fosses se saisissent à la surface.
+- Le carnet peut être refermé. Une sauvegarde conserve l’appui, la longueur de corde, l’angle, la vitesse angulaire ou la profondeur de nage. Un bond interrompu garde la règle du vol libre et reprend sur le sol à la verticale.
+
+Les huit [plans de campagne](../../app/game/systems/worldBlueprints.ts) donnent 256 plateformes, 199 prises, 48 couverts, 35 zones dangereuses et 32 voies. Leurs abscisses et élévations suivent le rapport de 60 unités par mètre. Les 140 m de chaque plan s’inscrivent dans le terrain planétaire. Les écartements latéraux, les piles, les fonds sous-marins et la végétation de bordure relèvent de l’adaptation 3D. Le [pendule V112](../../app/game/systems/canopyTraversalV112.ts) travaille sur le corps de 72 × 116 unités par pas de 1/120 s. Les décors utilisent deux niveaux de détail, préparés en tâche de fond pour la vue rapprochée.
+
+Contrôle local avec `SPEE_V34_ALL=1 node --test tests/spee-field-traversal.test.mjs tests/spee-field-art.test.mjs`. Le test parcourt les prises atteignables depuis le sol ou l’eau et contrôle les positions de toutes les plateformes. Il échantillonne les appuis par placement direct et vérifie aussi la conservation de l’élan et le rechargement en suspension.
+
 ## Contrôles de référence
 
 | Scénario | Critère contrôlé |

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type {Perch} from './fieldTraversal';
 import type {LeapCue, LeapScene} from './exoLeapSession';
 import {leapTuning} from './exoLeap';
 import {travel, type ExoPoint} from './exoTerrain';
@@ -43,6 +44,29 @@ export function dropPose(hunter:T.Group, a:import('./reserveFlight').Approach) {
     take(hunter,risers,a.canopy*(1-feet*.72));
     take(hunter,loaded,.83*feet*(1-smoothstep(a.landed,.06,.65)));
   } else take(hunter,seated,1-smoothstep(a.landed,.16,.71));
+}
+
+/** The stroke follows motion, the hands follow the height gained. */
+export function passagePose(hunter:T.Group,p:Perch,time:number,pace:number){
+  if(p.mode==='drop')take(hunter,falling,.81);
+  else if(p.mode==='climb')take(hunter,climbing(4.68*p.lift),1);
+  else if(p.mode==='swing'){
+    const s=p.swing!;
+    take(hunter,climbing(s.angle+.2),1);
+    const body=hunter.children[0];body.rotation.x+=s.angle*.47;
+    for(const n of [-1,1]){
+      const arm=body.getObjectByName('shoulder'+n)!;
+      arm.rotation.x=2.19+.23*n;arm.rotation.z=-n*.16;
+    }
+  }else if(p.mode==='swim'){
+    const drive=T.MathUtils.clamp(pace/2.5,0,1),cycle=time*4.9;
+    take(hunter,{lean:-.27-.88*drive,drop:.02,joints:s=>{
+      const beat=cycle+s*Math.PI/2;
+      return {shoulder:[.95+1.51*Math.sin(beat),s*(.78+.61*Math.cos(beat))],
+        elbow:[.63+.52*Math.cos(beat),0],hip:[.31+.46*Math.sin(beat),s*.21],
+        knee:[-.63-.41*Math.sin(beat+.72),0],ankle:[-.37,0]};
+    }},.94);
+  }
 }
 
 /** The body of a leap, and the mark of its landing on the ground. */

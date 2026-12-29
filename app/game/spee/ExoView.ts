@@ -72,7 +72,7 @@ import {starLanding,type StarNode} from './starflight';
 import {createShip,landingConfiguration,setShipFlying} from './models';
 import type {World} from './World';
 import {CanopyTrail} from './ExoCanopyView';
-import {LeapView,kicked} from './ExoLeapView';
+import {LeapView,kicked,passagePose} from './ExoLeapView';
 import {ConvoyView} from './ConvoyView';
 import {SpeederView} from './SpeederView';
 import {leanOnBars,releaseBars,gripsOnly} from './HunterSpeederModel';
@@ -356,7 +356,8 @@ export class ExoView{
     const jump=foot?hunt?.leap:undefined,flown=jump?.phase==='air';
     if(!this.rig&&reserve?.hunt.order.transport)this.rig=new ReserveRig(this.scene);
     const drop=this.rig?.update(e.underground?null:reserve,chart,yaw,e.heading,f.time,this.world.still.matches);
-    const ground=drop??(flown?pos.clone().setY(pos.y+jump.high):pos);
+    const rise=flown?jump.high:e.perch?.lift??0;
+    const ground=drop??(rise?pos.clone().setY(pos.y+rise):pos);
     const marsh=this.speeder.update(e.underground?null:hunt?.home,chart,ground,dt,this.world.still.matches);
     const truck=this.convoy.update(e.underground?null:hunt?.home,chart,ground,yaw,dt,this.world.still.matches,h);
     const bike=truck??marsh,driver=bike?.pose;
@@ -492,6 +493,15 @@ export class ExoView{
       this.flown={key:b.id,h};
       if(heat>.01&&!this.world.still.matches){const q=heat*heat*.16;c.position.x+=q*Math.sin(f.time*71);c.position.y+=q*Math.sin(f.time*89+1);}
       c.updateMatrixWorld();
+      const wetEye=this.fields.submersion(c.position,daylight(this.sky.sunlight.y));
+      if(wetEye){
+        const k=T.MathUtils.smoothstep(wetEye,0,.52);
+        air.horizon.lerp(this.tone.setHex(0x0d5362),k);
+        this.fog.color.copy(air.horizon);
+        air.uniforms.exoHaze.value+=k*(.052+.008*wetEye);
+        this.fog.density=air.uniforms.exoHaze.value;
+        air.key.intensity*=1-k*.63;
+      }
       // Everything lit on this world shares one exposure and one film curve.
       renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=air.exposure*(1+this.wrath.flash);
       if(h<26000)air.sky(renderer,c,masked);
@@ -522,6 +532,13 @@ export class ExoView{
       // Water thrown up by the hull and by the stride, wherever a river runs.
       this.spray.step(dt,size.y*renderer.getPixelRatio(),air.fill.color,air.fill.intensity,air.key);
       if(masked)this.spray.root.visible=false;
+      else if(e.perch?.mode==='swim'){
+        if(e.motion>.08&&!wetEye&&!this.world.still.matches){
+          this.tone.setHex(0x90d3c8);
+          this.spray.puff('drop',feet.x,feet.y+1.23,feet.z,this.spray.share(36*e.motion,dt),
+            {ring:.54,speed:.58,rise:.83,tint:this.tone});
+        }
+      }
       else if(!e.underground&&!at&&h<22&&Math.abs(this.terrain.stream(at3.x,at3.y,at3.z))<.95){
         this.tone.copy(soil.streamLit.value).lerp(this.froth,.6);
         if(!foot)this.spray.wash(pos.x,pos.y,pos.z,h,22,true,this.tone,dt);
@@ -560,9 +577,12 @@ export class ExoView{
       if(bike){if(this.hunter.visible)leanOnBars(this.hunter,bike);}
       else if(hang)this.onHide(hang);
       else if(seat){if(this.hunter.visible)sit(this.hunter,seat,yaw,chart!.yaw(e,seat.rider.heading),f.time);}
-      else if(chart&&!airdrop&&this.hunter.visible)this.onWall(e,chart,at||flown?undefined:wallAt(e,this.terrain),dt);
+      else if(chart&&!airdrop&&this.hunter.visible)this.onWall(e,chart,at||flown||e.perch?undefined:wallAt(e,this.terrain),dt);
       if(session)session.limbs=chart&&!at&&!hang&&!seat&&!bike&&h<60?this.life.limbs(e):[];
-      if(!hang&&!seat&&!bike&&this.hunter.visible)this.leap.pose(this.hunter);
+      if(!hang&&!seat&&!bike&&this.hunter.visible){
+        this.leap.pose(this.hunter);
+        if(e.perch)passagePose(this.hunter,e.perch,this.world.still.matches?0:f.time,e.motion);
+      }
       this.hand+=(Number(!!hunt?.mounts?.offering&&foot)-this.hand)*(1-Math.exp(-dt*5));
       if(this.hand>.01&&!seat&&!hang&&!bike)offer(this.hunter,this.hand);
       this.bow+=(Number(!!hunt?.mission?.bowing&&foot)-this.bow)*(1-Math.exp(-dt*3.5));
@@ -664,8 +684,8 @@ export class ExoView{
         craft:this.craft.visible?this.craft.position:undefined,clearings:this.life.clearings});
       else this.grass.root.visible=false;
       this.tone.copy(air.fill.color).lerp(air.key.color,.35);
-      this.rain.update(weather,yawOf,pos.y,this.tone,f.time,dt,!masked&&!(at&&at.underground)&&h<700,tier==='eco');
-      const climate=climateOf(b),blown=weather.fury>.02&&!(at&&at.underground)&&h<700;
+      this.rain.update(weather,yawOf,pos.y,this.tone,f.time,dt,!masked&&!wetEye&&!(at&&at.underground)&&h<700,tier==='eco');
+      const climate=climateOf(b),blown=weather.fury>.02&&!wetEye&&!(at&&at.underground)&&h<700;
       this.grains.update(weather,yawOf,pos.y,this.tone,f.time,dt,blown&&!masked&&!!climate.grain,tier==='eco',(climate.grain??'dust') as Grain);
       this.veil.update(weather,climate.tint,yawOf,pos.y,this.tone,f.time,dt,blown&&!masked);
       renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;

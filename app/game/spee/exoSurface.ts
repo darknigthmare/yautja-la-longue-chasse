@@ -1,3 +1,4 @@
+import {clinging,settleFeet,validPerch,type Perch} from './fieldTraversal';
 import {struckSoil,digVersion,DIG_LIMIT,digsOn,editSites,validCluster} from './digSites';
 import type {RegionResidentVisitV68} from '../systems/homeworldRegionsV68';
 import {apron,padContact} from './convoyPad';
@@ -35,7 +36,7 @@ export type ExoAction='land'|'interact'|'dig'|'bore'|'carve'|'collapse'|'trench'
 type Skiff=ExoPoint&{heading:number};
 export type ExoSurface=Skiff&{
   body:string;phase:'approach'|'flight'|'landed'|'foot'|'ascent';onFoot:boolean;underground?:boolean;
-  pitch:number;altitude:number;floor:number;motion:number;alert:number;ship:Skiff|null;
+  pitch:number;altitude:number;floor:number;motion:number;alert:number;ship:Skiff|null;perch?:Perch;
 };
 export {DIG_LIMIT} from './digSites';
 export const BOARD_RANGE=12;
@@ -83,6 +84,7 @@ export function exoCommand(log:SpaceLog,action:ExoAction,cold?:SystemPage,protec
   f.warning='';
   const terrain=makeTerrain(b,log.exoDigs,f.systemId,log.exoGalleries);
   const passage=e.onFoot&&terrain.passage(e,e.underground);
+  if(e.perch)return block('Reprenez pied avant la manœuvre.');
   const remains=()=>ruinHere({system:f.systemId,body:b.id},e,terrain);
   // Whoever built these stones, nobody digs under them.
   if((action==='trench'||action==='backfill')&&passage)return block('Revenez à la surface pour terrasser.');
@@ -204,8 +206,9 @@ function tick(log:SpaceLog,b:StarNode,c:Controls,dt:number,guest?:Visit|null,ind
     e.altitude=Math.max(e.altitude,citySky(ground.cityAt(e)),clearance);
   };
   clear();
+  if(clinging(e)){e.motion=0;return;}
   const input=Math.min(1,Math.hypot(c.right,c.forward));
-  const top=e.onFoot?(c.sprint?7.4:3.85)*(c.stride??1):(c.sprint?3:1)*Math.min(45000,32+.56*e.altitude),{ride}=c;
+  const top=e.onFoot?(e.perch?.mode==='swim'?c.sprint?3.1:1.75:c.sprint?7.4:3.85)*(c.stride??1):(c.sprint?3:1)*Math.min(45000,32+.56*e.altitude),{ride}=c;
   e.motion=ride&&e.onFoot?clamp(ride.pace,0,reins.topMps):input*top;
   if(!e.motion)return;
   f.warning='';
@@ -265,7 +268,11 @@ export function stepExo(log:SpaceLog,c:Controls,seconds:number,controlled?:Resid
   if(!b||log.exo?.body!==b.id||seconds<=0||
     ![seconds,c.yaw,c.pitch,c.lift,c.right,c.forward].every(Number.isFinite))return;
   const duration=Math.min(60,seconds),steps=Math.ceil(duration*60);
-  for(let i=0;i<steps&&log.exo;i++)tick(log,b,c,duration/steps,guest,indoors,visits,parked,run);
+  for(let i=0;i<steps&&log.exo;i++){
+    const floor=log.exo.floor;
+    tick(log,b,c,duration/steps,guest,indoors,visits,parked,run);
+    if(!indoors&&log.exo?.onFoot)settleFeet(log.exo,b,c,duration/steps,floor);
+  }
   stepBiosphere(log,duration,controlled,around);
 }
 
@@ -307,11 +314,12 @@ export function validExo(log:SpaceLog):boolean{
   if(!validWorks(log))return false;
   if(e===undefined)return true;
   const b=f&&starLanding(f);
-  if(!b||!f||f.synchronous||log.interior||log.boarding||f.mode!=='coast'||norm(f.velocity)!==0||!record(e,e?.underground===undefined?12:13)||!point(e)||b.id!==e.body||
+  if(!b||!f||f.synchronous||log.interior||log.boarding||f.mode!=='coast'||norm(f.velocity)!==0||!record(e,12+Number(e?.underground!==undefined)+Number(e?.perch!==undefined))||!point(e)||b.id!==e.body||
     !['approach','ascent','flight','landed','foot'].includes(e.phase)||!finite(e.heading,-pi,pi)||
     !finite(e.pitch,-1.28,1.26)||!finite(e.alert,0,6)||!finite(e.altitude,0,b.radius*2+1000)||
     !finite(e.floor,-relief.floorLimit,relief.floorLimit)||!validFloor(log,b)||
     !finite(e.motion,0,e.onFoot?reins.topMps:135000)||e.onFoot!==(e.phase==='foot'))return false;
+  if(e.perch!==undefined&&!validPerch(e,b))return false;
   if(e.onFoot)return e.altitude===0&&!!e.ship&&record(e.ship,3)&&point(e.ship)&&
     finite(e.ship.heading,-pi,pi)&&rangeTo(e,e.ship,b.radius).distance>=6;
   return e.ship===null&&(e.phase!=='landed'||e.altitude===0&&e.motion===0);

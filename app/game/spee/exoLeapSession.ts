@@ -1,3 +1,4 @@
+import {clinging,landingDeck,restOnDeck,releaseVelocity} from './fieldTraversal';
 import {chargeOf, crouch, foresee, gravityOf, launch, leapCost, leapTuning, roomToLeap, stepLeap, EARTH_G, type Landing, type Leap, type LeapInput} from './exoLeap';
 import {begin as setOff, canopyTuning, caught, facingBark, nextLimb, placeOf, road, steer, treeAhead, type Canopy, type CanopyMove, type Limb} from './exoCanopy';
 import {makeTerrain, rangeTo, travel, wrap, type ExoPoint, type ExoTerrain} from './exoTerrain';
@@ -69,7 +70,21 @@ export class ExoLeapSession {
     const entry=p?.terrain.fields?.locate(p.e);
     if(entry?.site.under(entry.x,entry.z,1.4))return false;
     if (!p || this.leap || p.e.underground || p.terrain.passage(p.e, p.e.underground) || !roomToLeap(p.e, p.e.ship, p.b.radius) || breath?.tied) return false;
-    const tree = this.way === undefined && treeAhead(this.limbs, p.e, p.b.radius);
+    if(p.e.perch?.mode==='drop'||p.e.perch?.mode==='swim')return false;
+    if(clinging(p.e)){
+      const charge=canopyTuning.offCharge;
+      if(breath&&!breath.spend(leapCost(charge),leapTuning.restTicks))return false;
+      const v=releaseVelocity(p.e);
+      const leg=launch(p.e,p.terrain,p.g,charge,{...this.drive,heading:p.e.heading,lift:p.e.perch!.lift});
+      if(v&&entry){
+        const angle=leg.bearing-entry.site.origin.heading,x=Math.cos(angle)*leg.pace+v.x,z=Math.sin(angle)*leg.pace;
+        leg.bearing=wrap(entry.site.origin.heading+Math.atan2(z,x));
+        leg.pace=Math.min(19,Math.hypot(x,z));leg.speed+=v.y;
+      }
+      this.leap=leg;this.height=p.e.perch!.lift;delete p.e.perch;
+      this.cues.push({type:'leap',charge});return true;
+    }
+    const tree = this.way === undefined && !entry?.site.lanes && treeAhead(this.limbs, p.e, p.b.radius);
     if (tree) {
       if (breath && !breath.spend(canopyTuning.cost.climb, canopyTuning.restTicks)) return false;
       this.enter(setOff('climb', facingBark(tree, p.e, p.b.radius), {lat: p.e.lat, lon: p.e.lon, y: p.terrain.footing(p.e)}, p.b.radius, false));
@@ -150,7 +165,7 @@ export class ExoLeapSession {
     this.drive = {...this.drive, forward: legs ? 1 : c.forward, right: legs ? 0 : c.right, sprint: c.sprint, mount: legs && {pace: legs.pace, power: legs.power}};
     this.way = legs?.heading;
     if (!this.leap || legs && this.leap.phase === 'crouch') return c;
-    return {...c, forward: 0, right: 0, sprint: false, ...c.ride && {ride: {...c.ride, pace: 0}}};
+    return {...c, forward: 0, right: 0, sprint: false, ...this.airborne&&{airborne:true}, ...c.ride && {ride: {...c.ride, pace: 0}}};
   }
 
   step(log: SpaceLog, seconds: number, held: boolean, breath: Breath) {
@@ -161,16 +176,19 @@ export class ExoLeapSession {
     const {e, terrain, g, b, world} = p, ticks = Math.max(1, Math.round(seconds * leapTuning.hz)), near = ruinHere(world, e, terrain);
     const fieldBlocked=(from:ExoPoint,to:ExoPoint)=>{
       const q=terrain.fields?.locate(to,1);
-      return !!q&&(q.site.blocked(q.site.local(from),q)||!!q.site.under(q.x,q.z,.65));
+      return !!q&&(q.site.blocked(q.site.local(from),q,.46,this.leap?.phase==='air'?this.leap.y:-Infinity)||!!q.site.under(q.x,q.z,.65));
     };
     const blocked = (from: ExoPoint, to: ExoPoint) => fieldBlocked(from,to) || !!e.ship && rangeTo(to, e.ship, b.radius).distance < leapTuning.shipM || !!near && ruinBlocks(near, from, to, b.radius) || !!terrain.passages.length && !!terrain.passage(to, false);
     for (let n = 0; n < ticks && this.leap; n++) {
       if (this.cable) { this.haul(e, terrain, b.radius, blocked); continue; }
       if (this.canopy) { this.crown(e, terrain, b.radius, breath); continue; }
       const dived: boolean = this.leap.phase === 'air' && this.leap.dive;
-      const next = stepLeap(this.leap, e, terrain, g, {...this.drive, heading: this.way ?? e.heading, held}, blocked);
+      const top=this.leap.phase==='air'?this.leap.y:undefined;
+      const next = stepLeap(this.leap, e, terrain, g, {...this.drive, heading: this.way ?? e.heading, held,
+        lift:e.perch?.lift,support:this.way===undefined?(point,y)=>landingDeck(b,point,y)?.height:undefined}, blocked);
       if (next.left) {
         if (breath && !breath.spend(leapCost(next.left.charge), leapTuning.restTicks)) return this.reset();
+        if(e.perch){next.high=e.perch.lift;delete e.perch;}
         this.cues.push({type: 'leap', charge: next.left.charge});
       }
       this.leap = next.leap; this.height = next.high;
@@ -180,6 +198,7 @@ export class ExoLeapSession {
       if (l?.phase === 'air' && l.speed < 1 && !l.dive && !l.blade && l.ticks > 14 && this.way === undefined && this.limbs.length) {
         const limb = caught(this.limbs, e, l.y, b.radius); if (limb) { this.enter({...setOff('hop', limb, {lat: e.lat, lon: e.lon, y: l.y}, b.radius, false), seconds: .16}); continue; }
       }
+      if(next.landing&&this.way===undefined&&top!==undefined&&next.landing.kind==='ground')restOnDeck(b,e,top);
       if (next.landing) { this.done = next.landing; this.cues.push({type: 'land', ...next.landing}); }
     }
   }
@@ -195,7 +214,8 @@ export class ExoLeapSession {
     if (!l || !p) return null;
     const charge = chargeOf(l), air = l.phase === 'air' ? l : null;
     return {phase: l.phase, high: this.height, charge, ticks: l.ticks, speed: air?.speed ?? 0, pace: air?.pace ?? 0, bearing: air?.bearing ?? p.e.heading, dive: !!air?.dive, blade: !!air?.blade,
-      aim: air ? null : foresee(p.e, p.terrain, p.g, charge, {...this.drive, heading: this.way ?? p.e.heading}),
+      aim: air ? null : foresee(p.e, p.terrain, p.g, charge, {...this.drive, heading: this.way ?? p.e.heading,
+        lift:p.e.perch?.lift,support:this.way===undefined?(point,y)=>landingDeck(p.b,point,y)?.height:undefined}),
       ...this.canopy && {canopy: {kind: this.canopy.kind, k: this.canopy.k, limb: this.canopy.limb, foot: this.canopy.foot, road: road(this.limbs, this.canopy.limb, p.e.heading, p.b.radius, this.canopy.last)}}};
   }
   readout(log: SpaceLog) {

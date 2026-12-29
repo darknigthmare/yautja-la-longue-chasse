@@ -4,6 +4,7 @@ import {planetaryRegionsV2,type PlanetaryRegionV2} from '../systems/planetaryReg
 import {planetaryLogisticsV4,planetaryRegionProgressV4,planetaryRegionAvailableV4} from '../systems/planetaryJournalV4';
 import {planetaryFaunaEncountersV4} from '../systems/planetaryFaunaV4';
 import {CAMP_OFFSET,fieldAtlas,fieldBand,fieldX,type FieldSite} from './fieldAtlas';
+import {lane} from './fieldLanes';
 import {activeSurvey} from './fieldSurvey';
 import {ARC_COST} from './orbitalArc';
 import type {Expedition,Frame} from './Expedition';
@@ -165,6 +166,44 @@ function OpenWalk({game,f,body:b,trip:c}:{body:StarNode;trip:NonNullable<ReturnT
   </div>;
 }
 
+/** Terrain survey only. No target, patrol or hidden evidence on this chart. */
+function Course({site,game}:{site:FieldSite;game:Expedition}){
+  const [index,focus]=useState(0),[message,warn]=useState('');
+  const w=site.blueprint!,l=site.lanes!,r=w.routes[index],z=lane(w,r.id);
+  const x=fieldX(r.startX),end=fieldX(r.endX);
+  return <section data-course={site.mission}>
+    <div className={sheet.pads}>
+      <code>{coords(site.parking())}</code>
+    <button className={base.primary} data-order="preview" onClick={()=>warn(game.fieldOrder({do:'preview',bodyId:site.body}))}>
+      Survoler l’aire de pose · {ARC_COST} %
+    </button>
+    {message&&<strong role="status">{message}</strong>}
+    </div>
+    <svg viewBox="-12 -23 186 63" className={sheet.plan} role="img" aria-label="Les quatre voies de la réserve">
+      {l.channels.map((p,i)=><rect key={i} x={p.lo} y={p.near} width={p.hi-p.lo} height={p.far-p.near} fill="#64c8f9" opacity=".27"/>)}
+      {w.routes.map(v=><path key={v.id} d={'M'+fieldX(v.startX)+' '+lane(w,v.id)+' H'+fieldX(v.endX)}
+        fill="none" stroke="#799ca6" strokeWidth=".31" strokeDasharray="1 .6"/>)}
+      {l.hazards.map(({x,z,w,d,source})=><rect key={source.id} x={x-w/2} y={z-d/2} width={w} height={d} fill="#ef9347" opacity=".59"/>)}
+      {l.decks.map(p=><rect key={p.source.id} x={p.x-p.w/2} y={p.z-p.d/2} width={p.w} height={p.d}
+        fill={p.source.routeId===r.id?'#51e9ce':'#698787'} opacity=".65"/>)}
+      <path d={'M0 0 L'+x+' '+z+'H'+end} fill="none" stroke="#84ffdb" strokeWidth=".53"/>
+      {l.grips.map(p=><circle key={p.source.id} cx={p.x} cy={p.z} r=".65" fill="#bffdee"/>)}
+      <circle r="9" stroke="#9bdcd0" strokeWidth=".34" fill="none"/>
+      <g fill="#ccf0ec" fontSize="3.6">
+        <text y="1" textAnchor="middle">Pose</text><text x="20" y="24">Prises</text>
+        <circle cx="17.5" cy="22.7" r=".92"/><text x="49" y="24">Danger</text>
+        <rect x="44" y="21" width="3" height="3" fill="#ef9347"/>
+        <path d="M1 22v2h10v-2" stroke="#ccf0ec" strokeWidth=".5" fill="none"/><text x="1" y="21">10 m</text>
+      </g>
+    </svg>
+    <div className={sheet.options}>{w.routes.map((v,i)=>
+      <button key={v.id} onClick={()=>focus(i)} aria-pressed={i===index}>
+        <small>Voie {i+1}　·　Risque {v.risk}/3</small>{v.label}
+      </button>)}</div>
+    <p className={css.note}>Survol libre. Les balises indiquent la voie et les prises de la carte. Tu gardes la main après le saut local. Descends avec N et pose-toi avec E. À pied, E saisit ou lâche la prise et N permet de bondir.</p>
+  </section>;
+}
+
 export function FieldDesk({game,f}:Props){
   const log=f.s.space!,flight=log.interstellar!,b=starLanding(flight),c=activeSurvey(f.s);
   const [selected,choose]=useState(0);
@@ -174,7 +213,7 @@ export function FieldDesk({game,f}:Props){
   const id=b.id,regions=planetaryRegionsV2(id),r=regions[selected];
   const journal=f.s.surveys?.log,record=ofBody(f,id);
   const supply=journal&&planetaryLogisticsV4(journal,id);
-  const site=r&&fieldAtlas(b)?.sites.find(v=>v.id===r.id);
+  const site=r&&fieldAtlas(b)?.sites.find(v=>v.id===r.id),course=d.missionId&&fieldAtlas(b)?.sites[0];
   return <div className={css.split}>
     <div className={css.list}>
       <small>{name}</small>
@@ -190,7 +229,7 @@ export function FieldDesk({game,f}:Props){
       r&&site?<Region game={game} f={f} site={site} region={r} key={r.id}/>:
       <div className={css.page}><div className={css.heading}><small>{d.access==='orbital-only'?'Observation orbitale':'Territoire de chasse'}</small>
         <h2>{name}</h2></div><p>{d.accessReason}</p>
-        <p>La navigation libre et le registre des sorties sont indépendants.</p>
+        {course?<Course site={course} game={game}/>:<p>La navigation libre et le registre des sorties sont indépendants.</p>}
       </div>}
   </div>;
 }
