@@ -48,6 +48,31 @@ test('Both helms share the same berth, with no inherited surface mission or invi
   act(s,'back');run(s,300);assert.equal(speed(helm(s.space)),0);
 });
 
+test('Terre · le repère suit le pilote au seuil du hangar comme à la séparation en orbite',()=>{
+  const pad={lat:-16.52,lon:126.28};
+  for(const phase of ['hangar','orbit']){
+    const s=createSpeeState();s.phase=phase;
+    assert.ok(pilotSpace(s,'free',pad,true));
+    if(phase==='hangar'){
+      assert.deepEqual(s.space.mark,pad);
+      assert.equal(s.space.target,null);
+      run(s,240,{...still,forward:1});act(s,'interact');
+      assert.equal(s.phase,'cockpit');act(s,'interact');
+      for(let i=0;i<1800&&s.phase==='launch';i++)step(s,still);
+    }
+    assert.equal(s.phase,'space');
+    assert.deepEqual(s.space.target,pad);
+    assert.equal(s.space.order,'manual');
+    assert.equal(s.space.mark,undefined);
+    assert.ok(isSpeeState(s));
+    run(s,150,{...still,right:1,lift:-1});
+    assert.ok(s.space.skiff.up<0);assert.deepEqual(s.space.target,pad);
+  }
+  const s=createSpeeState();s.phase='orbit';s.space=newSpace(place);s.space.mark={...pad};
+  assert.ok(pilotSpace(s,'free',place));
+  assert.equal(s.space.target,null);
+});
+
 test('Flight planning preserves exact coordinates at the dateline, both poles and an antipode',()=>{
   const log=newSpace({lat:0,lon:0});
   for(const p of [{lat:0,lon:180},{lat:0,lon:-179.999},{lat:90,lon:-52.5},{lat:-90,lon:173.9},place]){

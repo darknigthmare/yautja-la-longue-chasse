@@ -47,7 +47,7 @@ function checkSize(text:string,pages?:SystemPage[],records?:PersonalRecords,befo
 
 // Keep unknown fields out of portable files, including values inherited from
 // a different game mode. The simulation owns the actual gameplay constraints.
-const shape = {...createSpeeState(),space:undefined,sortie:undefined,solarCuts:undefined,watch:undefined,guests:undefined,bay:undefined,stable:undefined,racing:undefined,civic:undefined,provinces:undefined,surveys:undefined,survivor:undefined,records:undefined,kennel:undefined,pursuit:undefined,shipDamage:undefined,shipLife:undefined,hullWalk:undefined,underway:undefined};
+const shape = {...createSpeeState(),space:undefined,sortie:undefined,solarCuts:undefined,watch:undefined,guests:undefined,bay:undefined,stable:undefined,racing:undefined,civic:undefined,provinces:undefined,surveys:undefined,earthDuty:undefined,survivor:undefined,records:undefined,kennel:undefined,pursuit:undefined,shipDamage:undefined,shipLife:undefined,hullWalk:undefined,underway:undefined};
 function checkState(state: unknown, legacy=false): asserts state is SpeeState {
   const known = (obj: object, model: object) => Object.keys(obj).every(k => Object.hasOwn(model, k));
   if (!isSpeeState(state) || !known(state, shape) || !known(state.manifest, shape.manifest) ||

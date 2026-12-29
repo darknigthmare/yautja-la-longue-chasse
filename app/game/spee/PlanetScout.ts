@@ -150,6 +150,21 @@ function touch(upper:T.Object3D,forearm:T.Object3D,target:T.Vector3,pole:T.Vecto
   forearm.quaternion.slerp(joint.invert().multiply(aimHand(finger,pole)),weight);
 }
 
+/** The visible blades slide out along the forearm. The first-person pair
+ * shares its geometry with the one attached to the full right arm. */
+function fieldBlades(){
+  const p=new Panels();
+  for(const z of [-.04,.04]){
+    const rings:[number,number,number][][]=[];
+    for(const [y,x,w] of [[-.31,.091,.022],[-.48,.104,.021],[-.69,.105,.017],[-.82,.095,.011],[-.896,.053,.001]]){
+      rings.push([[x-w,y,z],[x,y,z-.007],[x+w,y,z],[x,y,z+.007]]);
+    }
+    p.loft(0xb7c7c5,rings);
+    p.beam(0x455860,[.098,-.345,z],[.105,-.631,z],.007);
+  }
+  return p.build('Lames de chasse',{roughness:.27,metalness:.65});
+}
+
 export class PlanetScout {
   private readonly kit:ReturnType<typeof fieldScout>;
   readonly scout:T.Group;
@@ -163,6 +178,7 @@ export class PlanetScout {
   private arm!:T.Object3D;
   private index!:T.Object3D;
   private readonly palm=new T.Vector3();
+  private blades=fieldBlades();
   private lift=0;
   private scanTime=0;
   private active=false;
@@ -172,6 +188,8 @@ export class PlanetScout {
     this.kit=fieldScout(id);this.scout=this.kit.scout;
     const part=(n:string)=>this.scout.getObjectByName(n)!;
     this.left=part('shoulder-1');this.wrist=part('elbow-1');this.right=part('shoulder1');this.glove=part('elbow1');
+    this.blades.visible=false;
+    this.glove.add(this.blades);
     this.view.name='planet-hands';
     this.lend();
     this.view.visible=false;
@@ -220,6 +238,30 @@ export class PlanetScout {
       shoulder.rotation.x+=.018*breath-.142*run*s*step-.29*run;
       elbow.rotation.set(elbow.rotation.x+.46*run+.083*motion*cos(phase)*s,0,0);
     }
+    const stance=f.pursuit,action=stance?.action,beat=stance?.beat??0;
+    const slash=(action==='finish'||action==='strike'||action==='pursue'?beat:0);
+    const parry=action==='parry'?beat:0,feint=action==='feint'?beat:0;
+    const dodge=action==='dodge'?beat:0;
+    const ready=(stance?.guard??0)*(1-hand)*(1-brace)*(1-read);
+    const held=!!stance?.bound;
+    if(held||ready>.002){
+      const body=this.scout.children[0];
+      body.rotation.y+=ready*(.16+.5*slash-.42*feint);
+      body.rotation.x-=ready*(.11+.26*slash+.23*dodge);
+      body.rotation.z+=ready*(.44*dodge-.14*parry);
+      for(const [shoulder,elbow,s] of [[this.left,this.wrist,-1],[this.right,this.glove,1]] as const){
+        const attack=s>0?slash:feint;
+        const aim=held?.29:.48+.9*attack+.5*parry+.26*feint;
+        const strength=held?1:ready;
+        shoulder.rotation.x=T.MathUtils.lerp(shoulder.rotation.x,aim,strength);
+        shoulder.rotation.z=T.MathUtils.lerp(shoulder.rotation.z,s*(held?-.32:.39+.43*attack-.3*parry),strength);
+        shoulder.rotation.y=T.MathUtils.lerp(shoulder.rotation.y,s*(held?.14:.18+.39*parry),strength);
+        elbow.rotation.x=T.MathUtils.lerp(elbow.rotation.x,held?1.08:.95-.65*attack+.57*parry,strength);
+      }
+    }
+    this.blades.visible=ready>.05;
+    this.blades.scale.y=Math.max(.001,ready);
+    this.blades.position.y=-.31*(1-ready);
     if(read>.001){
       this.left.quaternion.slerp(readShoulder,read);
       this.wrist.quaternion.slerp(readShoulder.clone().invert().multiply(readForearm),read);
@@ -291,8 +333,19 @@ export class PlanetScout {
       .lerp(centre.addScaledVector(new T.Vector3(-1,0,0).applyQuaternion(this.arm.quaternion),.053*(1-tapDown)),reach)
       .lerp(new T.Vector3(.153*width,.077,-.224),hand)
       .lerp(new T.Vector3(.142*width,-.226,-.47/scale),brace);
+    const pair=this.index.getObjectByName('Lames de chasse');
+    if(pair){
+      pair.visible=this.blades.visible;
+      pair.scale.copy(this.blades.scale);pair.position.copy(this.blades.position);
+    }
     this.index.quaternion.copy(subjectiveTouch);
-    this.index.position.addScaledVector(subjectiveTip,-fingertip);
+    if(ready>.01){
+      const direction=new T.Vector3(-.24-.48*slash,.294+.39*parry-.37*slash,-1).normalize();
+      const hold=new T.Quaternion().setFromUnitVectors(down,direction);
+      this.index.quaternion.slerp(hold,ready);
+      tip.lerp(new T.Vector3((.324-.194*slash)*width,-.262+.11*(parry+slash)+.12*swing,-(.546+.27*slash)/scale),ready);
+    }
+    this.index.position.addScaledVector(ready>.01?down.clone().applyQuaternion(this.index.quaternion):subjectiveTip,-fingertip);
   }
 
   board(progress:number,mount:ReturnType<typeof mounting>,seat:number){

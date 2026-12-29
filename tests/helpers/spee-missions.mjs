@@ -6,6 +6,29 @@ import {build} from 'esbuild';
  * a geometry probe may be placed by a fixture. */
 const {outputFiles}=await build({
   stdin:{resolveDir:fileURLToPath(new URL('../../app/game/spee/',import.meta.url)),contents:`
+    export * from './earthLedger';
+    export * from './earthScenery';
+    export * from './earthCast';
+    export * from './earthShallows';
+    export * from './EarthKit';
+    export * from './EarthPursuit';
+    export {EarthCamp} from './EarthCamp';
+    export * from './earthDutySession';
+    export * from './earthTraverse';
+    export * from './earthPath';
+    export * from './earthContact';
+    export * from './earthRecon';
+    export * from './earthRegister';
+    export * from './earthOrders';
+    export {floodFor} from './earthFlood';
+    export {stepFlight,flightAction,newFlight,flightFrame,isPlanetFlight} from './planetFlight';
+    export {surfacePoint} from './planetSurface';
+    export {inverseGeo,advanceGeo} from './planetGeodesy';
+    export * from '../systems/earthFieldContracts';
+    export * from '../systems/earthFieldHunts';
+    export {earthPackRecall,earthPackInteraction,earthPackAtHome} from '../systems/earthPackOuting';
+    export {earthTargetReading} from '../systems/earthTargetMarks';
+    export {earthArgosRemainingGear} from '../systems/earthArgosEscape';
     export {createSpeeState,pilotSpace,step,isSpeeState,missionJD,neutral} from './simulation';
     export {starTarget,starCommand,zenithJump,starLanding} from './starflight';
     export {departSystem,navigate} from './navigation';

@@ -88,3 +88,14 @@
   .data~.strip button{font-size:11px;padding:4px 5px}
   .data~.centre{max-width:41vw}
 }
+
+@media(max-width:670px),(max-height:520px){
+  .top[data-planet-shelf]{gap:6px;padding:6px 9px}
+  .panel .top[data-planet-shelf] small,.top[data-planet-shelf] kbd{display:none}
+  .top[data-planet-shelf] h2{font-size:16px}
+  .panel .top[data-planet-shelf] button{font-size:12px;min-height:35px;padding:6px}
+}
+@media(max-width:445px){
+  .panel .top[data-planet-shelf]{flex-wrap:wrap;justify-content:center}
+  .top[data-planet-shelf] h2{font-size:15px}
+}

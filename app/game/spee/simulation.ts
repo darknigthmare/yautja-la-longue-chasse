@@ -1,3 +1,4 @@
+import {validDuty,type EarthDuty} from './earthLedger';
 import {trailOrbit,trailStride} from './trailHost';
 import {validSurveys,surveyOrbit,surveyPace,type SurveyBook} from './fieldSurvey';
 import {archiveSurvey} from './regionalSurvey';
@@ -82,6 +83,7 @@ export const SOCKET=WINCH_SOCKET;
 export const ORBIT_HEIGHT=408000;
 export interface SpeeState {
   records?:PersonalRecords;
+  earthDuty?:EarthDuty;
   survivor?:Survivor;
   watch?:Watch;
   shipLife?:ShipLife;
@@ -223,6 +225,7 @@ export function isSpeeState(value:unknown):value is SpeeState {
   if(s.pursuit!==undefined&&!validReserve(s,s.pursuit))return false;
   if(s.civic!==undefined&&!validCivic(s,s.civic))return false;
   if(s.records!==undefined&&!validPersonalRecords(s.records))return false;
+  if(s.earthDuty!==undefined&&!validDuty(s.earthDuty))return false;
   if(s.survivor!==undefined&&!validSurvivor(s.survivor))return false;
   if((s.sortie?.release==='spear'||s.sortie?.drop?.kind==='spear'||s.sortie?.spear)&&!hasLauncher(s))return false;
   if(s.racing!==undefined&&!validRacing(s,s.racing))return false;
@@ -479,12 +482,17 @@ export function takeHelm(s:SpeeState){
   s.third=s.underway==='third';delete s.underway;
   enter(s,'space');return true;
 }
-export function pilotSpace(s:SpeeState,mode:'carrier'|'free',at:{lat:number;lon:number}){
+export function pilotSpace(s:SpeeState,mode:'carrier'|'free',at:{lat:number;lon:number},marked=false){
   if(s.underway||s.shipLife&&s.shipLife.pressure!==1||s.shipLife?.cycle)return false;
   if(s.visited||s.location!=='earth'||destination(s)!=='earth'||!['hangar','cockpit','orbit'].includes(s.phase)||
     (mode==='carrier'&&s.phase==='orbit'))return false;
   const log=s.space??newSpace(at);
-  if(!validSpace(log))return false;
+  const mark=mode==='free'&&marked?{lat:at.lat,lon:at.lon}:undefined;
+  if(!validSpace(mark?{...log,mark}:log))return false;
+  // From orbit, separate() runs in this very call. Hand over the fix
+  // before separation, exactly as for a departure through the hangar.
+  if(mark)log.mark=mark;
+  else if(mode==='free')delete log.mark;
   s.space=log;
   log.free=true;log.order='manual';log.boost=false;log.target=null;log.warning='';
   s.insertion='ship';s.third=true;s.abort=false;

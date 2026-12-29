@@ -5,6 +5,7 @@ import {earthSites,earthContracts,earthThreads,levels,fieldReading} from './eart
 import {FrontierRoutes} from './FrontierRoutes';
 import {FieldDesk,PlateLine} from './FieldDesk';
 import {planetaryDestinationV1} from '../systems/planetaryDestinationsV1';
+import {EarthCampaignBook} from './EarthCampaignBook';
 import {FieldOrders,FieldWarnings} from './FieldOrders';
 import {RESERVE_ID} from './exoReserve';
 import {HOME_ID} from './exoHome';
@@ -43,18 +44,22 @@ function age(jd:number,observed:number){
 }
 const kinds={'asteroid-belt':'Ceinture',planet:'Planète',moon:'Lune','gas-giant':'Géante',station:'Station',anomaly:'Anomalie'};
 export function ExpeditionAtlas({game,f}:Props){
+  const [contracts,toggle]=useState(!!f.dutyId);
   return <section className={css.shade} role="dialog" aria-modal="true" aria-label="Registre de navigation" data-directory={f.directory}>
     <div className={css.panel}>
-      <div className={css.top}>
+      <div className={css.top} data-planet-shelf={f.directory==='earth'||undefined}>
         <div><small>SPEE　/　{f.directory==='earth'?'T-AN-30':'Navigation'}</small>
-          <h2>{f.directory==='earth'?'Registre des Anciens':f.directory==='sites'?'Carnet de surface':'Routes interstellaires'}</h2></div>
+          <h2>{f.directory==='earth'?contracts?'Pistes de Terre':'Registre des Anciens':f.directory==='sites'?'Carnet de surface':'Routes interstellaires'}</h2></div>
         <div>
+          {f.directory==='earth'&&<button data-earth-contracts="" aria-pressed={contracts} onClick={()=>toggle(!contracts)}>
+            {contracts?'Reconnaissances':'Contrats de terrain'}
+          </button>}
           {f.directory==='galaxy'&&!f.s.space?.body&&!f.s.space?.voyage&&
             <button data-spee-action="orbital-register" onClick={()=>game.directoryMode('earth')}>Registre Terre</button>}
           <button autoFocus onClick={()=>game.directoryMode(null)}><kbd>Échap</kbd>Retour</button>
         </div>
       </div>
-      {f.directory==='earth'?<EarthBook game={game} f={f}/>:f.directory==='sites'?<FieldDesk game={game} f={f}/>:<Routes game={game} f={f}/>}
+      {f.directory==='earth'?contracts?<EarthCampaignBook f={f} game={game}/>:<EarthBook game={game} f={f}/>:f.directory==='sites'?<FieldDesk game={game} f={f}/>:<Routes game={game} f={f}/>}
     </div>
   </section>;
 }
@@ -73,7 +78,7 @@ function EarthBook({f,game}:Props){
     game.registerSite(id,order);
   };
   const known=done||r.trip?.id===id&&r.trip.scanned;
-  const locked=!!(flight?.operation||flight?.landing||flight?.recall);
+  const locked=!!(f.dutyId||flight?.operation||flight?.landing||flight?.recall);
   return <div className={css.split}>
     <div className={css.list}>
       <small>{r.reports.length} / 20 relevés · Indice {r.index} / 100</small>
@@ -97,7 +102,7 @@ function EarthBook({f,game}:Props){
       </div>
       {done?<strong>Rapport déposé · {done.seen?'Image transmise':'Passage discret'}</strong>:
         <button className={base.primary} disabled={!!busy||locked||!!r.trip?.order} data-spee-action="earth-trip" onClick={()=>start()}>
-          {r.trip?.order?'Contrat en cours':busy?'Rapport en attente de retour':locked?'Termine la manœuvre en cours':flight?flight.onFoot?'Suivre le relevé':'Marquer le point':orbital?'Viser depuis l’orbite':'Départ en survol'}　↗
+          {r.trip?.order?'Contrat en cours':busy?'Rapport en attente de retour':f.dutyId?'Piste engagée · '+f.dutyId:locked?'Termine la manœuvre en cours':flight?flight.onFoot?'Suivre le relevé':'Marquer le point':orbital?'Viser depuis l’orbite':'Départ en survol'}　↗
         </button>}
       <FieldOrders r={r} site={id} locked={locked||replace!==null} onSelect={start}/>
       {replace!==null&&<div className={css.card}>

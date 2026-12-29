@@ -53,6 +53,7 @@ export function EarthEntry({f,game}:View){
   </>;
 }
 
+import {EarthDutyHud} from './EarthDutyHud';
 import {MaskSignal,maskAction} from './MaskSignal';
 
 export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
@@ -155,6 +156,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
     </section>
   </div>;
   if(chart)return <PlanetChart here={s} hull={expeditionHull(f.s)} onGo={p=>game.planetTarget(p)} onClose={()=>game.planetAction('chart')}/>;
+  const tracking=planet.duty&&s.onFoot&&!recall.active&&!moving&&!op.active;
   const status=deploying?delivery!.name:moving?deckName[s.deck!]:s.onFoot?'À pied':s.landing?'Atterrissage':s.assist==='ascend'?'Ascension':s.assist==='descend'?'Descente':s.braking?'Freinage':s.auto?'Guidage':s.agl>=100000?'Vol spatial':s.agl>=11000?'Haute atmosphère':'Vol libre';
   return <section className={css.hud} data-planet-delivery={delivery?.phase} data-planet-load={delivery?.kind} data-planet-water={water} data-operation={op.phase} data-recall={recall.phase}
     data-reconstruction={reconstructed?.id} data-street-tiles={streets.loaded} data-planet-deck={info.deck} data-dem-source={terrain?.source} data-records={planet.recordCount} data-planet-phase={s.onFoot?'foot':'flight'} data-planet-manual={s.manual} data-flight-altitude={s.altitude} data-planet-auto={s.auto} data-planet-assist={s.assist??'off'}>
@@ -172,9 +174,10 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       <button aria-pressed={f.audible} aria-label="Son" onClick={()=>game.audio()}><Icon id={f.audible?'sound':'mute'}/></button>
       <button aria-label="Pause" onClick={()=>game.pause()}><Icon id="pause"/></button>
     </header>
+    {tracking?<EarthDutyHud planet={planet} game={game}/>:<>
     {s.mask&&<>
       <section className={css.reading}>
-        <small>{status}</small><strong title={place}>{place}</strong>
+        <small>{status}</small>{planet.duty&&<small data-duty-flight={planet.duty.c.id}>◎ {planet.duty.c.id} · {planet.duty.c.region}</small>}<strong title={place}>{place}</strong>
         {around&&<small data-planet-place>{around}</small>}
         <small data-planet-position>{coordinates(s)}</small>
         <small>{clock?<span data-local-clock={city?.zone}>{clock.stamp} locale</span>:utc(s.jd).slice(11)+' UTC'} · {sun.y<0?'Nuit':'Jour'} · {heading(s.heading)}</small>
@@ -285,6 +288,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       </div>
       <small className={css.hint}>{deploying?'ZQSD / WASD · Trajectoire　 Espace / C · Freiner / plonger':aboard?'E · Descente　 V · Vue':tunnel?'ZQSD / WASD · Marchez vers l’une des deux issues　 Maj · Courir':`ZQSD / WASD · Déplacement　 ${s.onFoot?'Maj · Courir':'Espace / C · Altitude'}`}　 Flèches ou glisser · Regard　 Échap · Aide</small>
     </section>
+    </>}
     {pad}
     <small className={css.credit}>{surfaceWater.hasData()?surfaceWaterCredit.source+' · ':''}{localities.hasData()?'GeoNames · CC BY 4.0 · ':''}{fabric.hasData()?'WSF 3D · DLR · CC BY 4.0 · ':''}{streets.mode==='world'?'OpenFreeMap · OpenMapTiles · Overture Maps Foundation · ':''}© OpenStreetMap contributors</small>
   </section>;

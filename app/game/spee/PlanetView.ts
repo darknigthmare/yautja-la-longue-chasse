@@ -10,6 +10,7 @@ import {planetStreets} from './planetStreets.ts';
 import {SkylineView} from './SkylineView.ts';
 import {PlanetCity} from './PlanetCity.ts';
 import {StreetFurniture,furnished} from './StreetFurniture.ts';
+import {EarthPursuit} from './EarthPursuit';
 import {EarthLandmarks} from './EarthLandmarks.ts';
 import {FieldObjects} from './FieldObjects.ts';
 import {EarthMonuments} from './EarthMonuments.ts';
@@ -155,6 +156,7 @@ export class PlanetView {
   private skyline=new SkylineView();
   private street=new StreetFurniture();
   readonly landmarks=new EarthLandmarks();
+  readonly pursuit=new EarthPursuit();
   readonly monuments=new EarthMonuments();
   private field=new FieldObjects();
   private fauna=new PlanetFauna();
@@ -200,7 +202,7 @@ export class PlanetView {
     this.clouds.renderOrder=500;
     this.clouds.frustumCulled=this.globe.frustumCulled=false;
     this.fill.position.set(-.6,.4,-.78);
-    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.surface.mesh,this.ground.root,this.skyline.root,this.city.root,this.street.root,this.field.root,this.landmarks.root,this.monuments.root,this.fauna.root,this.spray.root,this.clouds,this.precipitation.mesh);
+    this.backdrop.add(this.visibility.preload,this.globe,this.stars,this.indirectStars.mesh,this.surface.mesh,this.ground.root,this.skyline.root,this.city.root,this.street.root,this.field.root,this.landmarks.root,this.pursuit.root,this.monuments.root,this.fauna.root,this.spray.root,this.clouds,this.precipitation.mesh);
     this.spray.root.matrixAutoUpdate=false;
     this.key.shadow.mapSize.set(2048,2048);this.key.shadow.normalBias=.03;this.key.shadow.bias=-.0004;this.key.shadow.radius=2.2;
     this.scene.add(this.key,this.key.target,this.ambient,this.fill,this.backdrop,this.actors.root);
@@ -250,16 +252,16 @@ export class PlanetView {
     c.near=.075;
     c.far=1_550_000;
     c.updateProjectionMatrix();
-    const h=f.altitude;
+    const h=f.altitude,lower=(f.pursuit?.low??0)*.39;
     if(!f.third){
-      c.position.set(0,h+(f.onFoot?1.86:this.actors.eye.y),0);
+      c.position.set(0,h+(f.onFoot?1.86-lower:this.actors.eye.y),0);
       c.rotation.set(f.pitch,-f.heading,0,'YXZ');
     }else{
       // Follow the look direction without clipping through the ground when
       // the player pitches up. The chase arm widens on narrow displays.
       const orbit=T.MathUtils.smoothstep(h,120_000,9_000_000);
       const distance=f.passenger?18:f.onFoot?4.3:T.MathUtils.clamp(21/Math.min(1,c.aspect),21,31)+26*orbit;
-      const pivot=f.passenger?2.45:f.onFoot?1.48:2.35;
+      const pivot=f.passenger?2.45:f.onFoot?1.48-lower:2.35;
       // Keep the ground track in the centre and the hull in the lower third.
       // Looking straight down from orbit, move ahead of the ship far enough
       // that its silhouette cannot hide the entire Earth.
@@ -273,6 +275,20 @@ export class PlanetView {
         c.position.y=Math.max(c.position.y,floor+.54);
       }
       c.rotation.set(-Math.atan2(c.position.y-h-pivot,back)+offset,-f.heading,0,'YXZ');
+      // Keep the entire contact point in sight at blade range. The player's
+      // heading is untouched. Only the view slides behind the right shoulder.
+      const close=f.pursuit?.guard??0;
+      if(close>.002&&f.onFoot&&!f.passenger&&!f.deck){
+        const ahead=2.12,lateral=Math.min(2.15,1.43+.58*c.aspect);
+        const s=Math.sin(f.heading),v=Math.cos(f.heading);
+        const u=f.pitch-.175,z=2.61*Math.cos(u),y=Math.max(.92,1.49-lower-2.95*Math.sin(u));
+        const x=-s*z+v*lateral,w=v*z+s*lateral;
+        const to=new T.Vector3(x,Math.max(h+y,here.project(x,w).y+.51),w);
+        const q=new T.Quaternion().setFromEuler(new T.Euler(
+          -Math.atan2(to.y-h-1.024+lower,Math.hypot(z+ahead,lateral))+.43*f.pitch,
+          Math.atan2(lateral,z+ahead)-f.heading,0,'YXZ'));
+        c.position.lerp(to,close);c.quaternion.slerp(q,close);
+      }
     }
     // The survey clock starts at zero while orbital time is mission time.
     // Carry only the animation phase across the change, never the JD.
@@ -309,8 +325,8 @@ export class PlanetView {
     const inside=!f.onFoot&&!f.payload&&!f.third;
     if(this.frames++%12&&inside===this.hollow)return;
     this.hollow=inside;
-    kindle(this.field.root);kindle(this.landmarks.root);
-    for(const root of [this.city.root,this.field.root,this.landmarks.root,this.monuments.root,this.fauna.root,this.actors.root])root.traverse(o=>{
+    kindle(this.field.root);kindle(this.landmarks.root);kindle(this.pursuit.root);
+    for(const root of [this.city.root,this.field.root,this.landmarks.root,this.pursuit.root,this.monuments.root,this.fauna.root,this.actors.root])root.traverse(o=>{
       if(!(o instanceof T.Mesh)||o instanceof T.Points)return;
       const m=([o.material].flat() as T.Material[])[0],solid=!m.transparent&&!(m instanceof T.MeshBasicMaterial);
       // From the seat, the hull would only darken its own cabin.
@@ -363,7 +379,7 @@ export class PlanetView {
   // The planet and its vehicle are the same render objects on both sides
   // of 120 km. Only the distant cartographic sky is faded above 160 km.
   renderOrbital(frame:ShuttleFrame,orbit:Orbit,afterSky?:OrbitalPass['afterSky']){
-    this.landmarks.root.visible=false;
+    this.landmarks.root.visible=false;this.pursuit.root.visible=false;
     this.render(frame,undefined,{orbit,afterSky});
     return this.helmCamera;
   }
@@ -448,6 +464,7 @@ export class PlanetView {
     stars.localFrame.value.setFromMatrix4(here.inverse);
     stars.pixelRatio.value=r.getPixelRatio();
     const daylight=T.MathUtils.smoothstep(this.sun.y,-.19,.08);
+    this.pursuit.illuminate(daylight);
     stars.exposure.value=(1-orbital)*(1-daylight*(1-T.MathUtils.smoothstep(c.position.y,15000,60000)));
     u.globeOpacity.value=1-orbital;
     this.globe.material.transparent=this.stars.material.transparent=orbital>0;
@@ -577,7 +594,7 @@ export class PlanetView {
     this.tunnel?.dispose();
     this.actors.dispose();
     this.city.dispose();this.skyline.dispose();this.street.dispose();
-    this.landmarks.dispose();this.monuments.dispose();
+    this.landmarks.dispose();this.pursuit.dispose();this.monuments.dispose();
     this.field.dispose();
     this.fauna.dispose();
     this.spray.dispose();

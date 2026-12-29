@@ -15,6 +15,7 @@ const RIGHT=new T.Vector3(1,0,0);
 // rendering clock nor the physical flight history is reset at the air limit.
 export type ShuttleFrame=PlanetFrame & {
   visor?:import('./visor').MaskKit;
+  pursuit?:{low:number;guard:number;bound:boolean;action?:string;beat:number};
   outfit?:import('./yautjaFittings').DressView;
   stick?:Stick & {braking:boolean};
   orbital?:{helm:Helm;jets?:Jets;brake:number;pulse:number};

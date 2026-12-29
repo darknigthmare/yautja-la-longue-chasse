@@ -3,7 +3,7 @@ import {ModelStream} from './modelStream.ts';
 import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type {EarthSpecies} from './planetEcology.ts';
 
-import {herdFile, herdUrl} from './earthModels.ts';
+import {herdFile, skinUrl} from './earthModels.ts';
 export {herdFile, herdFiles} from './earthModels.ts';
 
 const {atan2, acos, asin, sin, cos, hypot} = Math, {clamp, lerp} = T.MathUtils;
@@ -110,10 +110,18 @@ export class EarthHerd {
     group.traverse(o => {
       if ((o as T.Bone).isBone) bones.set(o.name, o as T.Bone);
       const mesh = o as T.SkinnedMesh;
-      if (mesh.isSkinnedMesh) { levels[Number(mesh.name.slice(-1))] = mesh; mesh.frustumCulled = false; }
+      if (mesh.isSkinnedMesh) {
+        levels[Number(mesh.name.slice(-1))] = mesh;
+        // A conservative pose envelope, centred on the animal's pivot.
+        // Never skin every vertex on the CPU to test a camera frustum.
+        if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
+        const rest = mesh.geometry.boundingSphere!;
+        mesh.boundingSphere = new T.Sphere(new T.Vector3(), rest.center.length() + rest.radius * 1.65 + .45);
+        mesh.frustumCulled = true;
+      }
     });
     const at = (id: string) => new T.Vector3().setFromMatrixPosition(bones.get(id)!.matrixWorld);
-    const legs = [0, 1, 2, 3].map((i): Leg => {
+    const legs = (bones.has('leg0')?[0, 1, 2, 3]:[]).map((i): Leg => {
       const hip = bones.get('leg' + i)!, shin = bones.get('shin' + i)!, z = kind.feet.get('shin' + i) ?? at('shin' + i).z;
       const h = at('leg' + i), k = at('shin' + i), a = hypot(k.y - h.y, k.z - h.z), b = hypot(k.y, z - k.z), bend = i % 2 ? -1 : 1;
       const [thigh, shank] = reach(-h.y, z - h.z, a, b, bend);
@@ -131,8 +139,14 @@ export class EarthHerd {
   begin() { for (const b of this.bodies) b.used = false; }
   /** The body of an animal, or nothing while its file is on its way. */
   take(id: string, species: EarthSpecies, young: boolean): Body | null {
-    const name = herdFile(species, young), kind = this.kinds.get(name);
-    if (kind === undefined) this.files.request(herdUrl(name), model => this.adopt(name, model));
+    return this.takeNamed(id,herdFile(species,young));
+  }
+  preload(name:string) {
+    if (!this.kinds.has(name)) this.files.request(skinUrl(name), model => this.adopt(name, model));
+  }
+  takeNamed(id:string,name:string):Body|null{
+    const kind = this.kinds.get(name);
+    if (!kind) this.preload(name);
     if (!kind) return null;
     let body = this.owners.get(id);
     if (body?.name !== name || body.used) {

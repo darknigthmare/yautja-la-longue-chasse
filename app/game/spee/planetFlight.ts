@@ -31,6 +31,7 @@ import { localSun, sunPosition } from './physics.ts';
 
 export type FlightControls={
   forward:number;right:number;lift:number;yaw:number;pitch:number;sprint:boolean;roll?:number;
+  decor?:(p:LatLon)=>{tree:LatLon;keep:number}|undefined;
 };
 export type FlightAction=DeliveryMode|'ship'|'interact'|'view'|'thermal'|'cloak'|'mask'|'fast'|'guide'|'brake'|'turn'|'back'|'ascend'|'descend'|'operation'|'recall'|'pilot';
 export type PlanetFlight=Omit<PlanetFrame,'payload'|'dt'|'scan'|'entryHeat'|'recall'|'railway'|'passenger'|'passage'> & {
@@ -496,7 +497,7 @@ function walk(s:PlanetFlight,c:FlightControls,dt:number,flood?:Flood) {
     const d=Math.min(left,.4);
     let p=advanceGeo(s,course,d);
     // A trunk, a lamp post or a kiosk turns the walker aside; it never holds them, and never hides the place they return to.
-    const trunk=(s.deck?null:trunkAt(p,ship,yards)??fittingAt(p))??supportAt(p,s.altitude);
+    const trunk=(s.deck?null:trunkAt(p,ship,yards)??fittingAt(p)??c.decor?.(p))??supportAt(p,s.altitude);
     if(trunk&&!(returning&&inverseGeo(trunk.tree,goal).metres<trunk.keep+.4)){
       const from=inverseGeo(trunk.tree,s).heading,side=Math.sin(inverseGeo(trunk.tree,p).heading-from)<0?-1:1;
       p={...advanceGeo(trunk.tree,from+side*d/trunk.keep,trunk.keep+.01),heading:p.heading};

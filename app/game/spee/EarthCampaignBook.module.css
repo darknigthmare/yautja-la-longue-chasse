@@ -1,0 +1,38 @@
+.shell{min-width:0}
+.shell .index{padding:0 6px 6px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.filters{display:grid;grid-template-columns:1.15fr 1fr;gap:6px;padding:8px 0}
+.filters input,.filters select{min-width:0;width:100%;min-height:36px;font:500 13px/1.26 system-ui;padding:6px}
+.filters input{grid-column:1/-1;color:inherit;background:#06131b;border:1px solid var(--line);border-radius:4px;user-select:text}
+.filters input::placeholder{color:#98b1c0}
+.list{overflow:auto;overscroll-behavior:contain}
+.shell .index .list button{grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:14px;line-height:1.32;padding:8px 10px;overflow-wrap:anywhere}
+.shell .index .list button small{display:block;color:#a6bec6;letter-spacing:0;font:500 12px/1.35 system-ui;text-transform:none;padding:0;margin:2px 0 0}
+.shell .index .list button[aria-pressed=true] small{color:#82edcd}
+.shell .index button.resume{font-size:13px;font-weight:650;color:#ffcf8b;min-height:33px;padding:5px 10px}
+.shell .page{min-width:0;overflow-wrap:anywhere}
+.shell .page article{padding-bottom:8px}
+.status{display:flex;flex-wrap:wrap;gap:5px 18px;font:500 12px ui-monospace,monospace;color:#c0d8dd;padding:0 0 13px;margin:0 0 15px;border-bottom:1px solid var(--line)}
+.status small{font:inherit;color:var(--mint)}
+.map{background:linear-gradient(90deg,transparent 97%,#25455177 98%) 0 0/24px 24px,#02121aa9;padding:12px;margin:20px 0 8px;border-block:1px solid var(--line)}
+.map svg{width:100%;max-height:102px;display:block}
+.launch{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.shell .page .launch button{flex:auto;width:auto;white-space:normal;height:auto;line-height:1.35}
+.shell .page small{color:#8fced0;font:500 12px/1.45 system-ui}
+.shell .page ol{margin:12px 0;padding-inline-start:24px}
+.shell .page li{font-size:14px}
+.shell .page li::marker{font:600 12px ui-monospace,monospace;color:var(--mint)}
+@media(max-width:630px) and (orientation:portrait){
+  .shell.shell{grid-template-rows:min(39%,214px) minmax(0,1fr)}
+  .filters{grid-template-columns:1.35fr 1.1fr 1fr;gap:3px;padding:4px 0}
+  .filters input{grid-column:auto}
+  .filters :is(input,select){font-size:12px;padding:5px 3px}
+  .shell .index .list button{padding:5px 9px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .shell.shell{grid-template-columns:34% minmax(0,1fr)}
+  .shell .index{overflow:auto}
+  .list{overflow:visible}
+  .shell .page{padding:13px}
+  .status{margin-bottom:8px;padding:0 0 8px}
+  .shell .page article p{margin:8px 0;font-size:14px}
+}

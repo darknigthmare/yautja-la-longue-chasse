@@ -221,10 +221,43 @@ Les silhouettes articulées, leurs volumes en profondeur et les huit trophées e
 - Le pilote d’essai reprend le carnet entre les huit départs. Chaque sortie commence avec un chasseur reposé, dans une nouvelle simulation du vol. Les trajets orbitaux sont accélérés. Au sol, le chasseur marche, combat, accomplit le rite et embarque par les commandes du moteur. Les durées de ce parcours sont des mesures de simulation.
 - Les contrôles de sauvegarde portent sur les étapes, les positions, les états des combattants, les délais de la navette et les justificatifs du garage. Un justificatif incohérent entraîne le refus de l’import.
 
+### Pistes de Terre
+
+Depuis la carte terrestre, ouvre **Y → Contrats de terrain**. En vol spatial autour de la Terre, passe par **Y → Registre Terre**. La recherche porte sur les régions, les titres, les cibles et les numéros des fiches. Le filtre **Ouvertes** conserve les pistes dont les conditions de départ sont remplies.
+
+1. Consulte la carte du contrat. Choisis **Préparer le départ au hangar** pour rejoindre la coque à pied. La séparation transfère le repère à la navette. Le pilote garde la main sur le cap et la descente. Depuis l’orbite, le repère accompagne aussi une séparation immédiate. **Survol libre** permet de repartir au-dessus du secteur et demande confirmation avant de remplacer un vol indépendant.
+2. En approche, les contrôles de pente, d’obstacles, de bâtiments, de gués et de pose se répartissent sur plusieurs images. La piste essaie d’abord seize orientations autour du repère. Si aucun passage ne convient, elle recherche une clairière voisine. Le registre signale tout échec. La première entrée à pied fixe le tracé pour la sortie.
+3. Suis le cap au sol. Rejoins les repères en marchant, y compris les détours du plan. L’équipement, le relief et l’eau influencent le passage. **Détails** déplie la carte locale. Les touches **1 à 9** et les boutons de la visière servent aux gestes, à l’observation, aux ordres de groupe et aux décisions. Un filtre de visée ou un changement de posture conserve le délai déjà écoulé.
+4. Dans un duel, pare la charge, feinte la garde, esquive le danger ou coupe la fuite. Une menace laisse 2,4 secondes. L’ouverture dure 1,5 seconde. Oriente la vue avant de frapper. La lame porte à 2,55 m, le filet à 6,5 m. Le temps écoulé peut faire perdre l’ouverture ou infliger une blessure. Le coup et le choix final restent à la main du joueur.
+5. Pour déposer la fiche, atteins une sortie, scelle le relevé et remonte à bord à proximité du site. Le registre conserve les prises, les choix, les pages du Patient et les marques de l’Ancien dans la partie. Les 26 exercices de reconnaissance gardent leur historique distinct. Les relevés 01A, 02A et 03A servent de prérequis. Une reconnaissance de 04A laisse le sort de Carver en suspens.
+
+**La troupe du delta.** À l’Okavango, choisis le crépuscule ou la nuit sur la fiche 01B. Observe les lionnes depuis les repères puis reviens par la levée avant de déposer le relevé. La crue coupe le raccourci.
+
+**ARGOS.** À Norilsk, le brouillage et les conditions du duel comptent. En cas de capture, retrouve ta liberté, les casiers et les captifs dans les six pièces de la base. Le compte à rebours avance par tranches de quinze secondes de jeu. Au bout de quinze minutes, le clan peut intervenir. La dette et le matériel encore retenu persistent après la sortie. Une expédition de récupération permet de rejoindre les consignes puis le toit.
+
+**Rangs et chronique.** Les épreuves 06C, 12C et 18C du registre de reconnaissance ouvrent les grades de terrain. Après les deux dernières, une confirmation permet de franchir successivement les ellipses E3 et E4. Elles déterminent l’accès aux départs et aux gages de la chronique. Le globe conserve sa date de simulation, son relief et ses images actuelles.
+
+#### Repères, sources et limites
+
+Les [fiches de campagne](../campagne/TERRE_FICHES_MISSIONS_20261122.md), les [règles du journal](../../app/game/systems/earthFieldJournal.ts) et le [repérage de la troupe](../../app/game/systems/earthLionSurveyV174.ts) déterminent les parcours et les issues. Chaque case de la grille héritée occupe cinq mètres sur la tangente locale WGS84. Le départ à pied commence à 24 m du point de pose. Vingt régions reprennent les coordonnées du registre. Pour New York, le rendez-vous sur la Great Lawn de Central Park est un choix de mise en scène SPEE.
+
+Les objets d’enquête, la base, les protagonistes et les crues de scénario sont des ajouts de jeu. Leur placement suit le terrain chargé. Les eaux de mission disparaissent avec le camp et la Terre reste protégée du terrassement. Les douze [modèles articulés](../../scripts/blender/spee_faune_terre.py) complètent les animaux du dépôt avec trois niveaux de détail chacun. Les tenues humaines et les bâtiments des missions restent des interprétations des fiches.
+
+Pour rejouer les contrôles locaux depuis la racine du dépôt avec les médias du jeu, lance
+
+```sh
+SPEE_EARTH_ALL=1 node --test tests/spee-earth-duty.test.mjs tests/spee-earth-herd.test.mjs tests/spee-space.test.mjs
+```
+
+Le contrôle de marche prépare les prérequis de reconnaissance puis place la coque à trois mètres du sol. Les commandes de déplacement, de visée et de combat font le reste jusqu’à la remontée. Les tests de sortie du hangar et de franchissement de l’atmosphère s’exécutent séparément.
+
 ## Contrôles de référence
 
 | Scénario | Critère contrôlé |
 |---|---|
+| Contrats de Terre | [144 parcours](../../tests/fixtures/spee-terre-v171.json) dans 21 régions. 361 objectifs et 55 duels. Sur le relief fourni, les seize orientations suffisent dans chaque cas. 42 172 pas de 100 ms pour le parcours de référence, 4 082 ordres, 50 trophées. |
+| ARGOS | Deux issues après capture. Évasion par les pièces de la base, puis sur une autre partie, sauvetage et retour pour le matériel. |
+| Registre terrestre | Dans Chromium, départ préparé vers le Kimberley et repère vérifié au hangar. Contrôle du registre, de la marche et du duel à quinze formats de 320 × 568 à 1 180 × 736. |
 | Noms de lieux | 1 306 380 repères naturels et 2 224 884 entrées de recherche reliés aux mêmes points. Sélection du Fuji, du Vinson, de l’Ararat et de l’Everest dans le navigateur. |
 | Relief connecté | 57 réponses réelles décodées dans dix fenêtres, dont deux changements de maille et le méridien 180°. 5 000 points de raccord sur des pentes synthétiques. Grenoble en vol après coupure du réseau et 12 lectures du cache dans Chromium. |
 | Couleurs de surface | 74 images, 68 729 475 pixels couverts sur 68 740 866. Contrôle du Fuji, du Vinson, de Paris et de l’Everest hors connexion. Les normales de pente sont interpolées entre les anneaux. Les points de contact et le budget de 194 024 octets GPU par anneau restent inchangés. |

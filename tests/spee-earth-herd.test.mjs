@@ -4,11 +4,14 @@ import test from 'node:test';
 import * as T from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {EarthHerd, herdFile, herdFiles, reach} from '../app/game/spee/EarthHerd.ts';
+import {quarryFiles,quarry,packQuarry,skinUrl,wildlifeModels} from '../app/game/spee/earthModels.ts';
+import {earthAsset} from '../app/game/spee/localMedia.ts';
+import {models} from '../scripts/spee-offline-models.mjs';
 import {bedrock, ores, pebble} from '../app/game/spee/fieldStone.ts';
 
 /** The real file without its pictures, which Node cannot decode. */
 async function load(name) {
-  const bytes = readFileSync(new URL('../public/game/models/faune/' + name + '.glb', import.meta.url)), size = bytes.readUInt32LE(12);
+  const bytes = readFileSync(new URL('../public' + skinUrl(name), import.meta.url)), size = bytes.readUInt32LE(12);
   const json = JSON.parse(bytes.subarray(20, 20 + size).toString());
   delete json.images; delete json.textures; delete json.samplers;
   json.extensionsUsed = json.extensionsUsed?.filter(e => !e.includes('webp')); json.extensionsRequired = json.extensionsRequired?.filter(e => !e.includes('webp'));
@@ -70,5 +73,65 @@ test('stones and ores are closed, finite and of unit size', () => {
     assert.ok(geo.attributes.position.array.every(Number.isFinite) && geo.attributes.normal.array.every(Number.isFinite), name);
     assert.ok(geo.boundingSphere.radius > .8 && geo.boundingSphere.radius < 1.4, name + ' ' + geo.boundingSphere.radius);
     assert.equal(geo.attributes.color.count, geo.attributes.position.count);
+  }
+});
+
+test('Terre · les peaux de la chasse existent au bon chemin en ligne et hors ligne',async()=>{
+  const keys=[...quarryFiles,...Object.values(quarry),...Object.values(packQuarry).flat(),'elephant','hippopotame'];
+  assert.equal(new Set(wildlifeModels).size,wildlifeModels.length);
+  for(const name of new Set(keys)){
+    const path=skinUrl(name);
+    assert.ok(wildlifeModels.includes(path),path);
+    assert.equal(earthAsset(path),path);
+    assert.equal(models.filter(p=>p===path).length,1);
+    const herd=new EarthHerd();
+    herd.adopt(name,await load(name));
+    herd.begin();
+    const m=herd.takeNamed('cible',name);
+    assert.ok(m.bones.get('head')&&m.bones.get('neck'));
+    assert.equal(m.levels.length,3);
+    const counts=m.levels.map(k=>k.geometry.index.count/3);
+    assert.ok(counts[0]>counts[1]&&counts[1]>counts[2],name);
+    const reptile=['vieux-fitzroy','caiman','alligator'].includes(name);
+    const snake=['python','anaconda'].includes(name);
+    assert.equal(m.legs.length,snake?0:4);
+    if(reptile)assert.ok(m.bones.has('tail3')&&m.bones.has('jaw'));
+    if(snake)assert.ok(m.bones.has('s0')&&m.bones.has('s6'));
+    const mesh=m.levels[0],g=mesh.geometry;
+    g.computeBoundingBox();
+    const box=g.boundingBox,span=new T.Vector3();
+    box.getSize(span);
+    if(quarryFiles.includes(name)){
+      // Check the actual geometry after the Blender script has mirrored both flanks.
+      assert.ok(counts[0]<20000&&counts[1]<6000&&counts[2]<1700,name);
+      assert.ok(counts[2]<counts[0]*.1,name+' · réduction à distance');
+      assert.ok(Math.abs(box.min.y)<.015,name+' '+box.min.y);
+      assert.ok(span.z>1.3&&span.z<6.12,name+' '+span.z);
+    }
+    if(name==='vieux-fitzroy')assert.ok(Math.abs(span.z-6.04)<.015);
+    if(name==='buffle')assert.ok(span.y>1.64&&span.y<1.78);
+    for(let i=0;i<3;i++){
+      herd.pose(m,still({level:i,run:.45,neck:.09,yaw:.03}));
+      assert.equal(m.levels.findIndex(o=>o.visible),i);
+      assert.equal(m.levels.filter(o=>o.visible).length,1);
+      m.group.updateMatrixWorld(true);
+      for(const b of m.bones.values())assert.ok(b.matrixWorld.elements.every(Number.isFinite),name);
+      const shell=m.levels[i];
+      assert.ok(shell.frustumCulled&&shell.boundingSphere?.radius>0);
+      shell.skeleton.update();
+      const p=new T.Vector3(),position=shell.geometry.attributes.position;
+      for(let j=0;j<position.count;j++){
+        shell.applyBoneTransform(j,p.fromBufferAttribute(position,j));
+        assert.ok(shell.boundingSphere.containsPoint(p),name+' LOD'+i+' · hors volume');
+      }
+    }
+    if(reptile){
+      const jaws=corners(m,'jaw');
+      assert.ok(jaws.length>=9,name+' · mâchoire');
+      m.bones.get('jaw').rotation.x=.45;
+      assert.ok(mean(jaws).y-mean(corners(m,'jaw')).y>.018,name);
+    }
+    herd.end();herd.begin();herd.end();herd.dispose();
+    assert.equal(herd.root.children.length,0);
   }
 });

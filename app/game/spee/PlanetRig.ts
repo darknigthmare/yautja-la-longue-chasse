@@ -167,7 +167,7 @@ function walkingRig(scout:T.Group) {
   const inverse=new T.Quaternion(),footRotation=new T.Quaternion(),direction=new T.Quaternion();
   const size=scout.scale;
   const axis=new T.Vector3(),along=new T.Vector3(),lateral=new T.Vector3();
-  return (ground:ContactPlane,heading:number,phase:number,distance:number,course:number,board?:ReturnType<typeof boardingSurface>)=>{
+  return (ground:ContactPlane,heading:number,phase:number,distance:number,course:number,board?:ReturnType<typeof boardingSurface>,crouch=0)=>{
     const k=size.x,upper=.45*k,lower=.44*k,sole=.075*k;
     direction.setFromAxisAngle(UP,heading);
     axis.set(0,0,1).applyQuaternion(direction).applyQuaternion(scout.quaternion);
@@ -195,6 +195,7 @@ function walkingRig(scout:T.Group) {
       const reach=Math.sqrt(Math.max(0,(upper+lower)**2-(x-origin.x)**2-(z-origin.z)**2));
       pelvis=Math.min(pelvis,target.y+reach-origin.y);
     }
+    pelvis-=crouch*k;
     body.position.y+=pelvis/k;
     body.getWorldQuaternion(inverse).invert();
     for(const {hip,knee,boot,origin,target,normal} of legs){
@@ -487,7 +488,7 @@ export class PlanetActors {
     if(!scout.visible||lift>0) return hover;
     const support=this.support(f,exiting);
     const distance=exiting||!moving?0:Math.min(.53,speed*Math.PI/(20*cadence));
-    this.plantFeet(support,this.strideAngle,this.stride*10,distance,back?course+Math.PI:course,exiting&&this.berth?boardingSurface(ship,this.berth.angle,support):undefined);
+    this.plantFeet(support,this.strideAngle,this.stride*10,distance,back?course+Math.PI:course,exiting&&this.berth?boardingSurface(ship,this.berth.angle,support):undefined,(f.pursuit?.low??0)*.34);
     if(this.contact.visible){
       const offset=clamp(.65/(.4+Math.max(0,sun.y)),.2,1.3);
       const x=-sun.x*offset*.48,z=-sun.z*offset*.48;

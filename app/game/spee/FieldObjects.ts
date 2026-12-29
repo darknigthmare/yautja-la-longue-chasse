@@ -131,7 +131,7 @@ export class FieldObjects {
         this.draw.bind(this,this.strips),this.draw.bind(this,this.rods));
       else this.station(site.outpost);
     }
-    if(frame.onFoot)for(const d of fieldDeposits(frame,state,37)){
+    if(frame.onFoot&&!this.onPursuit)for(const d of fieldDeposits(frame,state,37)){
       place(d,d.height);
       const seed=Number(d.id.split('.')[1])%73,light=tints[d.material];
       this.draw(this.shadows,0xffffff,0,.019,0,.62,1,.48);
@@ -154,7 +154,8 @@ export class FieldObjects {
     }
   }
 
-  update(frame:PlanetFrame){
+  private onPursuit=false;
+  update(frame:PlanetFrame&{pursuit?:unknown}){
     const state=fieldKit().snapshot();
     this.root.visible=frame.onFoot||frame.agl<650&&state.sites.length>0;
     if(!this.root.visible){this.anchor=undefined;this.maps.length=0;return;}
@@ -162,8 +163,9 @@ export class FieldObjects {
     let index=0,mapChanged=streamedRegions.size!==this.maps.length;
     for(const survey of streamedRegions.values())if(survey!==this.maps[index++])mapChanged=true;
     const here=tangent(frame.lat,frame.lon);
-    if(!this.anchor||this.stored!==state||this.foot!==frame.onFoot||mask!==this.mask||
+    if(!this.anchor||this.onPursuit!==!!frame.pursuit||this.stored!==state||this.foot!==frame.onFoot||mask!==this.mask||
        this.dem!==planetDemRevision()||mapChanged||inverseGeo(this.anchor,frame).metres>(frame.onFoot?3:80)){
+      this.onPursuit=!!frame.pursuit;
       this.rebuild(frame,state,mask,here);
     }
     this.root.matrix.multiplyMatrices(here.inverse,this.chart!.matrix);

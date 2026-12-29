@@ -31,6 +31,7 @@ const captured=(g:T.Group)=>{
 };
 type FigurePlan=Pick<ContactPlan,'id'|'name'|'height'|'width'|'ranged'|'speed'|'kind'>;
 type Attire={look?:string;who?:Who};
+type Posture={unarmed?:boolean;low?:boolean};
 const uniform=(p:FigurePlan):Who=>p.kind==='common--colonial-patrol'?
   {body:'proie-milicien',weapon:'lourd',skin:'#9a7850',coat:'#47513d',legs:'#455039',hair:'#48371e'}:
   {body:'proie-mercenaire',weapon:'court',skin:'#ccaf75',coat:'#d6c6a9',legs:'#b5b39a',hair:'#cfae7c'};
@@ -78,7 +79,7 @@ export function makeFigure(parent:T.Group,p:FigurePlan,attire?:Attire){
   if(beam)parent.add(beam);
   let mode:Contact['state']='patrol',gait=0,motion=0,laid=0,previous:FieldXY|undefined;
   const now={...poses.rest};
-  function show(a:Contact,pilot:FieldXY,visible:boolean,ground:(x:number,z:number)=>number,time:number,dt:number){
+  function show(a:Contact,pilot:FieldXY,visible:boolean,ground:(x:number,z:number)=>number,time:number,dt:number,posture?:Posture){
     const d=distance(pilot,a),past=previous;
     root.visible=visible&&d<125;
     if(beam)beam.visible=false;
@@ -116,13 +117,24 @@ export function makeFigure(parent:T.Group,p:FigurePlan,attire?:Attire){
       if(!moving)bend(trunk,now,0,time);
       if(!foe){
         const aim=action?.53+windup*.47:strike;
-        body.userData.gun.visible=!!a.hp;
+        body.userData.gun.visible=!!a.hp&&!posture?.unarmed;
         if(!body.userData.skin)bear(body,aim,1-motion,strike);
         if(aim>.48)trunk.rotation.y=0;
-        wearPose(body,d,!!a.hp,aim,strike,time);
+        wearPose(body,d,!!a.hp&&!posture?.unarmed,aim,strike,time);
       }
       body.rotation.set(0,-Math.PI/2,0);
       body.rotateX(laid*1.52);body.position.y=sole+.142*laid;
+      if(posture?.low&&a.hp){
+        // Flex both joints so that the shortened leg still reaches the ground.
+        const lean=foe?.67:.47;
+        body.position.y-=p.height*.4*(1-Math.cos(lean));
+        trunk.rotation.x-=.21;
+        for(const s of [-1,1]){
+          const hip=trunk.getObjectByName('hip'+s),knee=trunk.getObjectByName('knee'+s);
+          if(hip&&knee){hip.rotation.x=lean;knee.rotation.x=-lean*2;}
+        }
+        if(!foe)wearPose(body,d,!posture.unarmed,.15,0,time);
+      }
     }
     plate.visible=action||a.scanned!==null&&mode!==a.state&&!!a.hp;
     plate.scale.setScalar(Math.max(.43,p.width*.51)*(action?1.52-windup*.52:1));

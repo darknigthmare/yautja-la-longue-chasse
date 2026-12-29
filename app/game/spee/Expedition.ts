@@ -120,6 +120,8 @@ import {openSystem,type SystemPage} from './systemMemory';
 import {courier,readyOrbit,tether,triangulate,towTime} from './wreckOrbit';
 import {boardCommand,boardLook,type BoardCommand} from './boarding';
 import {BOARD_RANGE,LAND_HEIGHT,validWorks,exoCommand,exoLook,type ExoAction} from './exoSurface';
+import {EarthDutySession,surveyProof} from './earthDutySession';
+import type {DutyCommand} from './earthLedger';
 import {activeSite,advanceRegister,fieldReading,acceptOrder,abandonField,assignSite,earthSites,inspectMark,keepRegister,readRegister} from './earthRegister';
 import {starCommand,starInfo,starLanding,starLook,starTarget,zenithJump,STAR_RETURN_COST,starEntryCost,type StarAction} from './starflight';
 import {logAction,surveyRange,sweepSystem} from './galaxyRoutes';
@@ -324,6 +326,7 @@ export class Expedition {
   private book=false;
   private directory:'earth'|'galaxy'|'sites'|null=null;
   private register=readRegister();
+  private duty=new EarthDutySession();
   private registerWarning=false;
   private keepField(){
     this.registerWarning=!keepRegister(this.register);
@@ -441,26 +444,82 @@ export class Expedition {
     if(turn.save)void this.save();
   }
   registerSite(id:number,order?:string){
-    if(this.directory!=='earth')return;
+    if(this.directory!=='earth'||this.duty.active)return;
     if(!id){abandonField(this.register);this.keepField();this.directoryMode(null);return;}
     const site=earthSites[id-1];
     if(!site||!(order?acceptOrder(this.register,order):assignSite(this.register,id)))return;
     const point={lat:site.lat,lon:site.lon};
     this.keepField();this.directoryMode(null);
+    this.earthCourse(point,false);
+  }
+  /** Hangar first for a contracted departure. A free survey is also available
+   * explicitly, with its own backup. No order engages automatic piloting. */
+  private earthCourse(point:{lat:number;lon:number},hangar:boolean){
     const flight=this.globeFlight;
     const log=this.state.space;
     if(!flight&&this.state.phase==='space'&&log){
       this.probe({...point,altitude:0});
-      setCourse(log,point);log.order='manual';log.mark=point;
+      setCourse(log,point);log.order='manual';
+      if(!log.skiff)log.mark={...point};
       this.active=true;this.last=0;void this.save();
+    }else if(!flight&&hangar){
+      this.probe({...point,altitude:0});
+      if(pilotSpace(this.state,'free',point,true)){
+        this.active=this.started=true;this.last=0;this.home();
+      }else this.refusal='Le contrat reste au registre · Vérifiez le sas et la pression avant le départ.';
+      void this.save();
     }else if(!flight){
       this.probe({...point,altitude:0});
       this.openPlanet(false,true);
-    }else if(!flight.onFoot){
-      setFlightTarget(flight,point);flight.auto=false;
+      if(!this.globeFlight&&this.duty.active)void this.save();
+    }else{
+      if(!flight.onFoot){setFlightTarget(flight,point);flight.auto=false;}
       this.rememberFlight();
     }
     this.refresh();
+  }
+  earthPlan(order:Parameters<EarthDutySession['plan']>[2]|'resume',overflight=false){
+    if(this.directory!=='earth'||this.paused||this.busy)return;
+    const f=this.globeFlight;
+    if(order!=='resume'){
+      if(order.kind!=='withdraw'&&(f?.landing||f?.recall||f?.operation||f?.drop&&!f.onFoot))return;
+      if(!this.duty.plan(this.state,this.register,order))return;
+      this.duty.take();
+    }
+    const route=this.duty.ground();
+    if(route){
+      this.directoryMode(null);
+      this.earthCourse(route.g.pad,!overflight);
+      return;
+    }
+    if(f)this.rememberFlight();
+    if(!f||this.state.space?.order!=='surface')void this.save();
+    this.refresh();
+  }
+  dutyAction(order:DutyCommand|number){
+    const f=this.globeFlight;
+    if(!f?.onFoot||this.paused||this.chart||this.directory||this.outfitting||this.framing||
+      this.flightOwner?.mask.unit?.operation||!this.duty.engaged)return;
+    const ok=this.duty.use(this.state,f,order);
+    this.sound.toggled(ok);
+    this.reportDuty(ok);
+    this.refresh();
+  }
+  private reportDuty(manual=false){
+    if(!this.duty.pending)return;
+    const {signal,alert}=this.duty.take();
+    if(this.audible){
+      if(signal==='archive')this.sound.trophy();
+      if(signal==='scan'||signal==='seal')this.sound.scan(false);
+    }
+    if(signal==='return'||signal==='archive'){
+      this.scanResult=alert;this.scanTime=4.2;
+    }
+    if(manual||signal){
+      this.rememberFlight();
+      if(!this.duty.active&&this.state.space?.order!=='surface')void this.save();
+    }
+    if(signal&&!manual)this.refresh();
   }
   systemJump(id:string){
     const log=this.bridge;
@@ -1458,6 +1517,7 @@ export class Expedition {
     private publish:(f:Frame)=>void,private fail:(cause:unknown)=>void,initialError:string,private mapWarning='',
     private readonly selectedShipId?:string) {
     prepareHangarHull(state,selectedShipId);
+    this.duty.bind(state);
     this.openPersonal(state,store.revision>0);
     bindSurvivor(state,this.hunting,this.gear,this.hunters,store.revision>0);
     this.damage.bind(state,store.revision>0);this.arena.bind(state);this.reserve.bind(state,store.revision>0);
@@ -1538,6 +1598,9 @@ export class Expedition {
       if(e.code==='KeyI'&&!e.repeat) {this.photo();return;}
       if(this.globeFlight) {
         if(!this.framing&&!this.chart&&!e.repeat){
+          if(this.globeFlight.onFoot&&this.duty.engaged&&/^Digit[1-9]$/.test(e.code)){
+            e.preventDefault();this.dutyAction(Number(e.code[5])-1);return;
+          }
           if(e.code==='Digit1')this.planetAction('pod');
           if(e.code==='Digit2')this.planetAction('drop');
           if(e.code==='Digit3')this.planetAction('ship');
@@ -1604,6 +1667,7 @@ export class Expedition {
     }
     this.flightWarning=!saveFlight(flight,this.hull,this.flightCabinet)||!faunaSaved;
     this.flightBackup=structuredClone(stableState(flight,this.hull)??flight);
+    if(this.duty.active&&!this.disposed)void this.save();
   }
   private enterSurface(controls?:ReturnType<Inputs['read']>){
     const log=this.state.space,h=log?.skiff;
@@ -1658,6 +1722,10 @@ export class Expedition {
     this.last=0;this.refresh();
   }
   private fieldProgress(flight:PlanetFlight,before:boolean,dt:number){
+    if(this.duty.active){
+      this.duty.step(this.state,flight,before,dt,this.hull);this.reportDuty();
+      return;
+    }
     if(!this.register.trip)return;
     const report=advanceRegister(this.register,flightFrame(flight,0),before,dt);
     if(report){this.scanResult=report;this.scanTime=1.5;this.keepField();}
@@ -1665,6 +1733,14 @@ export class Expedition {
   planetAction(action:FlightAction|'day'|'chart'|'scan'|'drop-mask'){
     const state=this.globeFlight;
     if(!state||this.paused)return;
+    if(state.onFoot&&this.duty.engaged){
+      if(this.duty.captive&&(['cloak','mask','drop-mask'].includes(action)||this.duty.impounded&&['thermal','scan'].includes(action))||
+        action==='cloak'&&this.duty.challenging||action==='fast'||action==='operation'||
+        (this.duty.captive||this.duty.record.field.active?.view.hunt?.phase==='duel')&&['interact','guide','recall'].includes(action)){
+        this.flightNotice={until:state.time+2.6,text:this.duty.captive?'Matériel sous scellés dans la base.':action==='cloak'?'Camouflage indisponible sur cette portion.':'Sortez de la piste ou terminez la rencontre.'};
+        this.refresh();return;
+      }
+    }
     if(state.drop&&!state.onFoot&&['chart','scan','day','drop-mask'].includes(action))return;
     const owner=this.flightOwner;
     if(action==='spear'&&!hasLauncher(this.state,owner?.hunter)){
@@ -1804,7 +1880,7 @@ export class Expedition {
     const flight=this.globeFlight;
     const info=flight?flightInfo(flight,this.hull):null;
     const planet=flight&&info?{
-      launcher:hasLauncher(s,this.flightOwner?.hunter),
+      duty:this.duty.reading(flight),launcher:hasLauncher(s,this.flightOwner?.hunter),
       visor:flight.onFoot&&this.flightOwner?terrestrialInfo(flight,this.flightOwner.mask):undefined,
       visorNote:this.flightNotice&&this.flightNotice.until>flight.time?this.flightNotice.text:undefined,
       linked:s.space?.order==='surface',returning:this.returningToSpace,state:structuredClone(flight),info,warning:this.flightWarning,chart:this.chart,
@@ -1834,11 +1910,12 @@ export class Expedition {
     const kit=s.survivor?.mask;
     const visor=kit&&wild?.exo?.onFoot?faceInfo(kit,kit.anchor?fieldOf(wild,kit,this.handsAt(wild)):undefined):sortieInfo(s,this.world.ground);
     const sortieMessage=s.phase==='foot'&&this.sortieNote&&s.time<this.sortieNote.until?this.sortieNote.text:undefined;
-    return {field:surveyStatus(s),trail:trailStatus(s),alcoves:this.book&&s.phase==='hangar'?alcovePlan(s,this.motorist):undefined,chamber:this.active?this.visits.read(s):undefined,visor,sortieMessage,workshop:this.book?this.workshop:undefined,race:wild?previewRace(s):undefined,qualify:this.book?{
+    return {earthBook:this.directory==='earth'?{record:this.duty.record,proof:surveyProof(s,this.register)}:undefined,
+      dutyId:this.duty.active,field:surveyStatus(s),trail:trailStatus(s),alcoves:this.book&&s.phase==='hangar'?alcovePlan(s,this.motorist):undefined,chamber:this.active?this.visits.read(s):undefined,visor,sortieMessage,workshop:this.book?this.workshop:undefined,race:wild?previewRace(s):undefined,qualify:this.book?{
       practice:raceRefusal(s,this.mounts.racingSeat,this.tournamentRank,true),
       enter:raceRefusal(s,this.mounts.racingSeat,this.tournamentRank,false),
     }:undefined,companion:wild?this.bay.note(s):undefined,aboard,canWalkDeck,far:far?{name:far.star.name,cost:far.star.id===HOME_STAR?STAR_RETURN_COST:starEntryCost(!!s.space!.skiff)}:null,bench:this.rites.open?this.rites.bench():null,rites:wild?this.rites.readout(wild,this.hunting.hunt):null,hall:this.hall?{...this.hall,register:this.reserve.register,warning:this.reserve.warning}:null,reserve:wild?this.reserve.readout(wild):null,arena:wild?this.arena.readout(wild):null,home:wild?this.homeland.readout(wild):null,pit:this.pit?{register:this.arena.register,warning:this.arena.warning,result:this.arena.result}:null,clash:wild?this.clash.readout(wild):null,table:this.table?{clan:this.table.clan,point:this.table.point,refusal:this.table.refusal,report:this.table.report,register:this.clash.register,warning:this.clash.warning}:null,siege:this.siege?{begun:this.siege.begun,...this.siege.w.readout()}:null,duel:stellar?this.duels.readout(stellar):null,damage:stellar?this.damage.readout(stellar,this.gear.register.bag):null,finds:stellar?this.finds.readout(stellar):null,eventBook:this.book?{lived:this.wrath.register.lived.length,followed:this.dated.register.followed.length,stones:this.dated.register.taken.length}:null,findBook:this.book?structuredClone(this.finds.register):null,duelBook:this.book?this.duels.register.wins.map(w=>({...w,...banishedAt(w.system,w.body)!})):null,gallery:deck,hunt:wild?this.hunting.readout(wild,missionJD(s)):null,wrist:wild?{...this.wrist}:null,leap:s.phase==='space'&&s.space?.exo?.onFoot?this.leaps.readout(s.space):null,ruins:wild?this.ruins.readout(wild):null,gear:wild?this.lode(wild):null,event:wild?this.dated.readout(wild):null,wrath:wild?this.wrath.readout(wild):null,camp:wild?this.camps.readout(wild,missionJD(s)):null,climate:wild?this.climate.readout():null,mission:s.phase==='space'?this.errandAt(s.space):null,mandateBook:this.book?{register:structuredClone(this.mandates.register),met:structuredClone(this.banned.register),order:this.mandates.readout(s.space)?.order??'',warning:this.mandates.warning,locked:this.mandates.locked}:null,missionBook:this.book?{register:structuredClone(this.missions.register),order:this.missions.readout(s.space)?.order??'',warning:this.missions.warning,locked:this.missions.locked}:null,wild:wild?this.outdoors(wild,missionJD(s)):null,banned:wild?this.banned.readout(wild,this.hunting.vision):null,bannedBook:this.book?{register:structuredClone(this.banned.register),warning:this.banned.warning}:null,cityBook:this.book?structuredClone(this.cities.register):null,rivalBook:this.book?{register:structuredClone(this.rivals.register),warning:this.rivals.warning}:null,titanBook:this.book?structuredClone(this.titans.register):null,mount:wild?this.mounts.readout(wild,this.hunting.hunt):null,hound:wild?this.hounds.readout(wild):null,party:wild?this.party.readout(wild):null,partyBook:this.book?this.party.book():null,kennelBook:this.book?this.hounds.book(exoTrophies(this.hunting.hunt.save).length):null,mountBook:this.book?{list:this.mounts.book(),warning:this.mounts.warning,free:!this.mounts.aloft}:null,wildBook:this.book?structuredClone(this.wild.register):null,call:wild?callProgress(this.calls.register,this.deeds):null,
-      huntBook:this.book?structuredClone(this.hunting.standing):null,bookPage:this.bookPage,ruinBook:this.book?structuredClone(this.ruins.register):null,armsBook:this.book?{loadout:{...this.arsenal.loadout},warning:this.arsenal.warning,busy:!!s.space?.exo&&(this.hunting.hunted(s.space)?'Une bête vous traque · Impossible de changer d’arme':this.hunting.away?'Reprenez d’abord ce que vous avez lancé':this.titans.aloft?'Accroché au colosse · Impossible de changer d’arme':'')||''}:null,kinBook:this.book?{id:this.hunters.id,warning:this.hunters.warning}:null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,summoned:s.phase==='hangar'&&!this.hearings.locked&&summons(this.hearings.register,this.hunting.hunt.save).length>0,honorBook:this.book?{register:structuredClone(this.hearings.register),locked:this.hearings.locked,marks:this.calls.register.done.length}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(this.paused?hudState:{...hudState,records:undefined,provinces:s.provinces?.trails&&!this.directory?{...s.provinces,trails:undefined}:s.provinces,surveys:this.directory?s.surveys:undefined}),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
+      huntBook:this.book?structuredClone(this.hunting.standing):null,bookPage:this.bookPage,ruinBook:this.book?structuredClone(this.ruins.register):null,armsBook:this.book?{loadout:{...this.arsenal.loadout},warning:this.arsenal.warning,busy:!!s.space?.exo&&(this.hunting.hunted(s.space)?'Une bête vous traque · Impossible de changer d’arme':this.hunting.away?'Reprenez d’abord ce que vous avez lancé':this.titans.aloft?'Accroché au colosse · Impossible de changer d’arme':'')||''}:null,kinBook:this.book?{id:this.hunters.id,warning:this.hunters.warning}:null,gearBook:this.book?{register:structuredClone(this.gear.register),warning:this.gear.warning}:null,callBook:this.book?{register:structuredClone(this.calls.register),locked:this.calls.locked}:null,summoned:s.phase==='hangar'&&!this.hearings.locked&&summons(this.hearings.register,this.hunting.hunt.save).length>0,honorBook:this.book?{register:structuredClone(this.hearings.register),locked:this.hearings.locked,marks:this.calls.register.done.length}:null,directory:this.directory,register:structuredClone(this.register),registerWarning:this.registerWarning,outfitting:this.outfitting,manualPlan:this.manualPlan,guided:this.guided,s:structuredClone(this.paused?hudState:{...hudState,records:undefined,earthDuty:undefined,provinces:s.provinces?.trails&&!this.directory?{...s.provinces,trails:undefined}:s.provinces,surveys:this.directory?s.surveys:undefined}),metresPerPixel:this.world.orbit.metresPerPixel,unplanned:this.unplanned||!!s.space?.free&&!s.space.mark,streets:planetStreets.status(),detail:globeDetailStatus(),groundPoint,planet,resumeFlight,solar,cue,bridge,level,objective,pickup,pickupRange,pickupBearing,districts,district,route:route?.slice(s.pathIndex),remaining,
       stopDone:checked(s.verified,s.waypoint),
       mining:s.phase==='foot'&&!earth&&m?(this.miningUntil>s.time?this.miningMessage:solarReading(s,m)):'',
       visibility:this.counter?this.globalView?.visibilityStats:undefined,
@@ -1910,7 +1987,6 @@ export class Expedition {
   pilot(mode:'carrier'|'free'){
     const s=this.state;
     if(this.paused||this.busy||this.globeFlight||!pilotSpace(s,mode,this.snapshot().position))return;
-    if(mode==='free'&&s.space)delete s.space.mark;
     this.active=this.started=true;this.last=0;this.refusal='';
     if(mode==='free'&&s.phase==='cockpit')this.command('interact');
     else{this.refresh();void this.save();}
@@ -2252,7 +2328,7 @@ export class Expedition {
     bindSurvivor(s,this.hunting,this.gear,this.hunters,localResume);
     this.connectPersonal();this.globalView?.wear(this.hunters.id);
     this.visits.reset();this.chamberView?.dispose();this.chamberView=undefined;
-    this.state=s;this.book=false;this.hunting.reset();this.wrist={open:false,pick:0,last:null};this.duels.reset();this.damage.bind(s,localResume);this.arena.bind(s);this.finds.reset();this.banned.reset();this.reserve.bind(s,localResume);this.reserveEnd=0;this.arena.reset();this.clash.reset();this.table?.view.dispose();this.table=undefined;this.homeland.reset();this.pit=false;this.rites.reset();this.hall=undefined;this.hallMemory=undefined;this.ruins.close();this.camps.close();this.missions.reset();this.climate.reset();this.dated.reset();this.wrath.reset();this.wild.reset();this.rivals.reset();this.titans.reset();this.mounts.bind(s,localResume);this.hounds.bind(s,localResume);this.bay.reset();this.party.reset();this.leaps.reset();this.cities.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
+    this.state=s;this.duty.bind(s);this.book=false;this.hunting.reset();this.wrist={open:false,pick:0,last:null};this.duels.reset();this.damage.bind(s,localResume);this.arena.bind(s);this.finds.reset();this.banned.reset();this.reserve.bind(s,localResume);this.reserveEnd=0;this.arena.reset();this.clash.reset();this.table?.view.dispose();this.table=undefined;this.homeland.reset();this.pit=false;this.rites.reset();this.hall=undefined;this.hallMemory=undefined;this.ruins.close();this.camps.close();this.missions.reset();this.climate.reset();this.dated.reset();this.wrath.reset();this.wild.reset();this.rivals.reset();this.titans.reset();this.mounts.bind(s,localResume);this.hounds.bind(s,localResume);this.bay.reset();this.party.reset();this.leaps.reset();this.cities.reset();this.syncHull();this.framing=undefined;this.solarOpen=false;
     this.savedAt=s.time;this.accumulator=0;
     if(s.phase==='hangar'&&this.reserve.report)this.hall={report:this.reserve.report,refusal:''};
     this.active=!!s.pursuit?.receipt||!!s.pursuit?.field||!!s.civic?.inside||!!s.provinces?.inside||!!s.underway||!!s.shipLife?.cycle||s.shipLife?.pressure===0||!!(s.space?.free&&(s.space.body||s.space.voyage));this.started=true;this.paused=true;this.problem='';
@@ -2393,9 +2469,7 @@ export class Expedition {
     if(!this.active) {
       if(action==='interact') {
         if(this.unplanned)pilotSpace(this.state,'free',this.pin);
-        else if(this.canPlan&&this.manualPlan&&!this.guided&&(!this.started||this.planned)&&pilotSpace(this.state,'free',this.pin)){
-          this.state.space!.mark={lat:this.pin.lat,lon:this.pin.lon};
-        }
+        else if(this.canPlan&&this.manualPlan&&!this.guided&&(!this.started||this.planned))pilotSpace(this.state,'free',this.pin,true);
         this.active=this.started=true;
         if(this.state.phase==='space'&&this.state.space?.order==='surface'){this.enterSurface();return;}
         this.home();this.refresh();void this.save();
@@ -2610,7 +2684,7 @@ export class Expedition {
             flight.heading+=look.yaw;
             const maxPitch=flight.manual?1.57:1.55;
             flight.pitch=clamp(flight.pitch+look.pitch,-maxPitch,maxPitch);
-            const remaining=stepFlight(flight,controls,dt,s.space?.order==='surface',this.register,this.hull);
+            const remaining=stepFlight(flight,this.duty.controls(flight,controls),dt,s.space?.order==='surface',this.register,this.hull);
             const owner=this.flightOwner;
             if(owner&&(flight.onFoot||before)){
               const notice=terrestrialTick(flight,owner.mask,dt);
@@ -2636,7 +2710,8 @@ export class Expedition {
           const globalView=this.ensurePlanetView();
           if(this.world.fit(dt)){
             const view:import('./ShuttleView').ShuttleFrame=flightFrame(flight,frame?0:dt);
-            view.visor=this.flightOwner?.mask;
+            view.pursuit=this.duty.posture(flight,frame?0:dt);
+            view.visor=this.duty.impounded?undefined:this.flightOwner?.mask;
             if(s.survivor&&this.flightOwner===s.survivor)view.outfit=dressView(s.survivor);
             if(view.manual&&!frame)view.stick={...controls,braking:flight.braking};
             if(frame) Object.assign(view,{heading:frame.yaw,pitch:frame.pitch,third:frame.third});
@@ -2644,6 +2719,7 @@ export class Expedition {
             const eco=view.passage?undefined:this.ecology?.update(view);
             this.sight=eco&&!view.passenger&&view.mask&&view.charge&&view.agl<240?ecologySight(view,eco):null;
             globalView.landmarks.update(view,this.register);
+            globalView.pursuit.update(view,this.duty.ground(),this.duty.record);
             globalView.film={finish:this.world.finish,tier:this.world.tier};
             globalView.render(view,eco);
             if(this.toPrint){

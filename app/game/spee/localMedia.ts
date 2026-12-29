@@ -4,7 +4,7 @@ type Sheet={paths:string[];size:number;type:string;sha256:string};
 declare const SPEE_EMBEDDED:Record<string,string>|undefined;
 declare const SPEE_SEGMENTS:Record<string,Sheet>|undefined;
 export const earthAsset=(name:string)=>typeof SPEE_EMBEDDED==='undefined'
-  ? name.startsWith('/game/mobility/')||name.startsWith('/game/models/')||name.startsWith('/game/the-pit/campaign-rivals/')?name:name.startsWith('relief/')?'/game/spee/'+name:'/game/spee/'+(name.startsWith('may/')||['blue-marble-200405.jpg','night-2012.png','stars.json'].includes(name)?'earth/':'solar/')+name
+  ? name.startsWith('/game/mobility/')||name.startsWith('/game/models/')||name.startsWith('/game/spee/terre/')||name.startsWith('/game/the-pit/campaign-rivals/')?name:name.startsWith('relief/')?'/game/spee/'+name:'/game/spee/'+(name.startsWith('may/')||['blue-marble-200405.jpg','night-2012.png','stars.json'].includes(name)?'earth/':'solar/')+name
   : SPEE_EMBEDDED[name];
 export const pitPortrait=(id:string)=>earthAsset('/game/the-pit/campaign-rivals/'+id+'/portrait.webp');
 export const lunarDisc=typeof SPEE_SEGMENTS==='undefined'?'moon.jpg':'lunar-disc.jpg';
