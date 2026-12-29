@@ -123,12 +123,16 @@ test('AST : le seul import SPEE est dans la branche vraie du littéral de build,
 test('Build sans SPEE : aucun fournisseur de tuiles SPEE dans le JS client ou serveur', {
   skip: !existsSync('dist') || process.env.NEXT_PUBLIC_YAUTJA_SPEE !== '0' ? 'build sans SPEE absent' : false,
 }, () => {
-  for (const root of ['dist/server', 'dist/client/assets']) {
-    if (!existsSync(root)) continue;
+  // vinext 8 writes chunks and workers under _next/static. Keep the
+  // traversal independent of the client chunk directory name.
+  for (const root of ['dist/server', 'dist/client']) {
+    let checked = 0;
     for (const entry of readdirSync(root, {recursive: true, withFileTypes: true})) {
       if (!entry.isFile() || !/\.[cm]?js$/.test(entry.name)) continue;
       const path = join(entry.parentPath, entry.name);
-      assert.doesNotMatch(readFileSync(path, 'utf8'), /tiles\.maps\.eox\.at|tiles\.openfreemap\.org|elevation-tiles-prod/, path);
+      assert.doesNotMatch(readFileSync(path, 'utf8'), /tiles\.maps\.eox\.at|tiles\.openfreemap\.org|elevation-tiles-prod|(?:tiles|stac)\.overturemaps\.org|titiler\.hotosm\.org|wmts\.geo\.admin\.ch|service\.pdok\.nl|mapsneu\.wien\.gv\.at|basemap\.nationalmap\.gov|data\.geopf\.fr|www\.ign\.es/, path);
+      checked++;
     }
+    assert.ok(checked > 0, 'Aucun fichier JavaScript contrôlé dans '+root);
   }
 });

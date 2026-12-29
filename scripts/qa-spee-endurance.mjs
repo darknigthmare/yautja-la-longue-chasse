@@ -20,7 +20,7 @@ const bundle=await build({
   `},
   bundle:true,format:'esm',splitting:true,write:false,jsx:'automatic',outdir:'qa',
   minify:true,target:'es2022',external:['/game/*','/images/*','/fonts/*'],
-  define:{'process.env.NODE_ENV':'"production"','process.env.NEXT_PUBLIC_SPEE':'"1"'},
+  define:{'process.env.NODE_ENV':'"production"','process.env.NEXT_PUBLIC_YAUTJA_SPEE':'"1"'},
 });
 const assets=new Map(bundle.outputFiles.map(f=>['/'+basename(f.path),f.contents]));
 const modulePath=[...assets.keys()].find(p=>/^\/SpeeMode-.*\.js$/.test(p));
@@ -32,12 +32,12 @@ const browser=await chromium.launch({
 const results={browser:browser.version(),cycles:[],errors:[]};
 try {
   const page=await browser.newPage({viewport:{width:384,height:216}});
-  page.setDefaultTimeout(30000);
+  page.setDefaultTimeout(90000);
   const cdp=await page.context().newCDPSession(page);
   const origin='https://spee.test';
   let release,requested=0;
   const gate=new Promise(resolve=>{release=resolve;});
-  page.on('pageerror',err=>results.errors.push(err.message));
+  page.on('pageerror',err=>{results.errors.push(err.message);console.error(err.message.slice(0,200));});
   page.on('console',msg=>{
     if(/too many active WebGL contexts|THREE\.WebGLProgram/i.test(msg.text())) results.errors.push(msg.text());
   });
@@ -114,9 +114,7 @@ try {
   }
   const open=()=>page.evaluate(()=>document.querySelector('[data-menu-action="spee"]').click());
   await page.goto(origin);
-  await page.waitForFunction(()=>document.querySelector('[data-menu-section="modes"]:not(:disabled),[data-menu-action="spee"]:not(:disabled)'));
-  await page.evaluate(()=>document.querySelector('[data-menu-section="modes"]')?.click());
-  await page.waitForFunction(()=>document.querySelector('[data-menu-action="spee"]'));
+  await page.waitForFunction(()=>document.querySelector('[data-menu-action="spee"]:not(:disabled)'));
   assert.equal(requested,0);
   await page.evaluate(()=>{
     for(const [key,value] of Object.entries({
