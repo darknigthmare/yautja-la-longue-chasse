@@ -54,3 +54,29 @@ Le corps de mission conserve 512 Kio. Les registres peuvent prendre 4 Mio suppl�
 La sauvegarde rassemble les registres avant la copie de l’état. Le calcul du condensat porte sur cet instantané. Le contrôle de révision et la transaction IndexedDB couvrent ensemble la mission et ses registres. Deux onglets ne doivent pas se remplacer en silence. Un refus de quota ou une transaction interrompue garde la version courante et le secours antérieur. Un export redemande les registres vivants pour inclure un gain survenu depuis la dernière image du menu.
 
 Le condensat contrôle l’intégrité du fichier. Il ne garantit pas la provenance d’une partie hors ligne. Une version future, un identifiant de registre inconnu ou un total d’honneur incompatible avec les prises empêche l’import. Les anciennes versions du jeu peuvent refuser ce nouveau champ. Conserver une copie de la version de départ avant de revenir à une version antérieure.
+
+## Vérifications du 29 décembre 2026
+
+Référence de code `2c5d3ad3b54a2ef47481d08831b1e26217a036cb`. Les identifiants de fichiers ci-dessous sont les objets Git des sources exécutées. Le [relevé de persistance V12](SPEE_Audit_Code_Persistance_20_V120.md) dénombrait 25 scénarios sur trois fichiers. Depuis, un onzième scénario de stockage vérifie le fret, les reçus et le bon consommé.
+
+| Source | Objet Git |
+|---|---|
+| `tests/spee-armory-sheets.test.mjs` | `6321308e29e3be5b74c87f6f95f5e9f9361433b6` |
+| `tests/spee-personal-records.test.mjs` | `85d1fa8b621bf8d35a51e9ca133dc490cbd54271` |
+| `tests/spee-pilot-transition.test.mjs` | `a0fc0f66d46d4be82ee2671949616129577bdbca` |
+| `tests/spee-planet-journal.test.mjs` | `5de7200a5dea63c5911ca9cde2cf8eb8e103d0e7` |
+| `tests/spee-storage.test.mjs` | `b7cad451af5d2014d8dadd168201c5f7a2e3fd06` |
+
+Dans Node et Chromium local, **26 tests sur 26** pour les trois fichiers demandés par SAVE-A01. Les 11 contrôles du stockage incluent la rotation de secours, les deux onglets, l’annulation de la transaction après demande d’écriture et le refus de quota. L’état de protection 30 du secours et 40 de la sauvegarde active reste distinct. L’essai à 50 avec nouvelle progression du premier départ ne doit modifier aucun des deux. Les 10 scénarios de transition de pilotage et les 5 du carnet terrestre passent également.
+
+Les 5 contrôles des registres individuels et les 2 des aperçus d’arsenal passent. Les essais de menu ont chargé trois parties par le navigateur. Les cinq trophées et les 220 points d’honneur de la première sont restés absents d’une copie vide issue de l’ancien format. Une seconde copie importée avec 73 points de santé a été enregistrée à 86. Après alternance des chargements, l’original est resté à 100. Sur Oth-Varr, une capture suivie d’une sauvegarde en orbite puis d’un retour au hangar a laissé exactement deux trousses sur un départ à zéro.
+
+### Reproduire les contrôles
+
+```sh
+export SPEE_QA_CHROMIUM_PATH=/usr/bin/chromium
+node --experimental-strip-types --test --test-concurrency=2 tests/spee-storage.test.mjs tests/spee-pilot-transition.test.mjs tests/spee-planet-journal.test.mjs tests/spee-personal-records.test.mjs tests/spee-armory-sheets.test.mjs
+SPEE_QA_TIMEOUT=115000 node scripts/qa-spee-exo-hunt.mjs ratelier
+```
+
+Le chemin du navigateur dépend de la machine. Un démarrage de menu, une lecture d’archive et un test d’image ne mesurent pas la cadence sur une carte graphique de jeu.

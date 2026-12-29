@@ -44,6 +44,10 @@ Chaque partie possède son index de systèmes. Une écriture interrompue garde l
 
 Les petites parties restent transportables en JSON. Au-delà de 192 pages ou de 6 Mio d’archives en mémoire, l’export emploie le format `.spee`. Il se lit par morceaux. Pour transférer l’expédition, garder le fichier complet.
 
+### Sauvegarde du chasseur
+
+La [fiche des registres](SPEE_Registres_21.md) décrit les 24 registres emportés avec la partie, la reprise des anciennes données et la différence entre les copies de mission et d’expédition complète. Vérifie l’honneur et les trophées dans l’aperçu avant de créer une copie.
+
 ### Dans les cinq réserves
 
 Au conseil, choisis le monde, le lieu de dépose, la doctrine, les proies et leur avance. Le clan propose le parachute, la capsule et le transport lourd. La première vue suit une proie, puis le paquetage. **E** accélère cette attente jusqu’à seize fois. Le temps normal reprend avant la descente du chasseur.
@@ -70,6 +74,7 @@ Les durées du [catalogue de largage](../../app/game/systems/reserveHuntDeployme
 ### Masque, corps et compagnons
 
 - Au sol, M permet de manipuler le masque ou de le reprendre à proximité. Maj + M sert à le déposer. Le modèle au sol conserve son état et ses coordonnées. Tant que le masque manque, ses visions sont indisponibles.
+- Dans l’arsenal, 106 vues proviennent des modèles du jeu. Quatre planches de 420 × 154 pixels par case se chargent à l’ouverture. Une case absente est recalculée par le moteur si le matériel le permet. Le [générateur](../../scripts/make-spee-armory.mjs) réutilise la caméra, l’éclairage et les modèles de l’armurerie.
 - La forge propose les pièces compatibles issues des quinze tenues spéciales du registre, six finitions et quatre options de dos, équipement d’origine compris. L’aperçu conserve les proportions du porteur. Une finition ne confère aucun bonus caché.
 - Pour une capture, observe d’abord la proie et attends une situation autorisée avant d’utiliser Maj + X. Les soins, la place libre et le retour à bord comptent autant que la prise.
 - Le Tournoi des Bêtes propose un entraînement monté et une épreuve chronométrée. Le pilote franchit les portes, choisit ses virages et saute les obstacles. La partie retient le résultat et le harnachement gagné.
