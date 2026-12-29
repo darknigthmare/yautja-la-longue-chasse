@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 10418,
-  "bytes": 3704262655,
+  "files": 10426,
+  "bytes": 3704628968,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11490,8 +11490,8 @@
     },
     {
       "path": "app/game/spee/EarthHerd.ts",
-      "bytes": 11264,
-      "sha256": "5fb07584c54b737fa5e649dd738dfb01622e7415cc47a732c7c0f86abb4a502f"
+      "bytes": 13273,
+      "sha256": "f24c6f294ad92ff036dd99e8c385312774a12e4a3151afadafbe4db8f5c4a909"
     },
     {
       "path": "app/game/spee/EarthKit.ts",
@@ -12275,8 +12275,8 @@
     },
     {
       "path": "app/game/spee/PlanetFauna.ts",
-      "bytes": 30121,
-      "sha256": "3738defbbf4bdcd19c586f69df3595043fa457c96e18394546abb30d1130eae3"
+      "bytes": 32809,
+      "sha256": "0f88d774a8cc570163de4ac49333add62e24a340989191e57d9dc4f77508eb9b"
     },
     {
       "path": "app/game/spee/PlanetHud.module.css",
@@ -12285,8 +12285,8 @@
     },
     {
       "path": "app/game/spee/PlanetHud.tsx",
-      "bytes": 27612,
-      "sha256": "b6eac95f3550289cced946239da70b06b1f2ffec6c37b596dbc19e1b0a334b6b"
+      "bytes": 27590,
+      "sha256": "a0e1ba8ef07ca63a978577f50caecb7a0c78074f521384032722eaf8a38956d4"
     },
     {
       "path": "app/game/spee/PlanetLighting.ts",
@@ -12315,8 +12315,8 @@
     },
     {
       "path": "app/game/spee/PlanetRecords.tsx",
-      "bytes": 6209,
-      "sha256": "53fc8bb95aee3475b87ec9522bead384755780b4dfeb3a413251bd6003a26654"
+      "bytes": 7029,
+      "sha256": "66c6f96943412d092b47e4fde5c70367447884433285c3fdc4836ceffa23826a"
     },
     {
       "path": "app/game/spee/PlanetRig.ts",
@@ -12917,6 +12917,11 @@
       "path": "app/game/spee/WarSiegeView.ts",
       "bytes": 24241,
       "sha256": "d726475082b4854c4b509370de997f34f16be5152391d9882035f0f8648a6bae"
+    },
+    {
+      "path": "app/game/spee/WildlifeLod.ts",
+      "bytes": 5052,
+      "sha256": "2716ce44b923cf7f7a29bcab8e39cedbdcd440eef6af7c44794a6ee4995e8e44"
     },
     {
       "path": "app/game/spee/World.ts",
@@ -13594,6 +13599,11 @@
       "sha256": "e83e9aac5efaadaa4e4ceb81edbd67316d5ce13b4af3f4d8966a02f120bd8cc7"
     },
     {
+      "path": "app/game/spee/data/mammals.json",
+      "bytes": 82943,
+      "sha256": "8fa3382e6de901213cdddfb16984ac87a5640168334566496daf692f00dd5c02"
+    },
+    {
       "path": "app/game/spee/data/marsDEM.json",
       "bytes": 2765307,
       "sha256": "c5a38d9fa8dc03d8a50c384d1b96c5ce534f00f21bd8e9a759e334a79ad5377e"
@@ -13707,6 +13717,11 @@
       "path": "app/game/spee/data/planetShore.json",
       "bytes": 3089723,
       "sha256": "276e27db5291d07478f4d02eb1776ae244d0eb3333f6ae53bc27131a6937d69d"
+    },
+    {
+      "path": "app/game/spee/data/regionalShapes.json",
+      "bytes": 245890,
+      "sha256": "49bf257467fd9a76676a92172ce446e922c73a7621db2c382184fe87936be4c5"
     },
     {
       "path": "app/game/spee/data/riverDirectory.json",
@@ -13880,8 +13895,8 @@
     },
     {
       "path": "app/game/spee/earthModels.ts",
-      "bytes": 2187,
-      "sha256": "65123921e0fe80befbd52d92aa0af3dcd96055f7d4ccb263228ed3cc58542556"
+      "bytes": 2993,
+      "sha256": "87181a2ee10a8885bf16c86dfff44af9ee519db28ee554846d5e8cb7e6ebc2a8"
     },
     {
       "path": "app/game/spee/earthOrders.ts",
@@ -14820,8 +14835,8 @@
     },
     {
       "path": "app/game/spee/modelStream.ts",
-      "bytes": 3329,
-      "sha256": "77f4d20d5b2ef713de25fa717bb3596c68f8f719a2fc9cd745aefa44a52821c1"
+      "bytes": 3778,
+      "sha256": "5de7ceda6b2b7f4e649f696cc7e27ced9a6971f28c8550767aeaf093f7d8a5cb"
     },
     {
       "path": "app/game/spee/models.ts",
@@ -14940,8 +14955,8 @@
     },
     {
       "path": "app/game/spee/planetBiosphere.ts",
-      "bytes": 2578,
-      "sha256": "4030bb5a7ca626d2e82e1b105dd7547916a9eb158b1434750d136e8c532feb27"
+      "bytes": 2697,
+      "sha256": "5373ff48c7980696abab621368a519f76fd2c6e626318c6824b55092b5ee363f"
     },
     {
       "path": "app/game/spee/planetCover.ts",
@@ -14965,8 +14980,8 @@
     },
     {
       "path": "app/game/spee/planetEcology.ts",
-      "bytes": 32410,
-      "sha256": "7ffd82e1a9795c1edb7f63f79dd0650047c3422ed769c3e790a896fe5c7e5ead"
+      "bytes": 33902,
+      "sha256": "18d243bb5c3a1524e151b3ccf6d1a5a290922c799a99eaa65e2eca15db97b270"
     },
     {
       "path": "app/game/spee/planetFlight.ts",
@@ -15000,13 +15015,13 @@
     },
     {
       "path": "app/game/spee/planetJournal.ts",
-      "bytes": 4437,
-      "sha256": "c29f548706f00393cd1bfd7548b4bb78e8389a2b668167a5ee17765728e611f1"
+      "bytes": 5075,
+      "sha256": "a95e8f946eca9be0e7cfe7e4a56c253c3f88d4cfd5dd34b82a51b67cdc8abec0"
     },
     {
       "path": "app/game/spee/planetLife.ts",
-      "bytes": 6062,
-      "sha256": "a0264352b16adc0cbd54f461d71d9ceb25d392c97e6928b28d11874b9e2dd112"
+      "bytes": 6648,
+      "sha256": "26911f7a7ff7b52d093de3c6123b881e89f33dc3ecb8c461f9828f9f5f3f843b"
     },
     {
       "path": "app/game/spee/planetNames.ts",
@@ -15209,9 +15224,19 @@
       "sha256": "1bad976589c57dd821a922d545f619e54aa50c1657eb55ea6b7fea4bcea4d3c9"
     },
     {
+      "path": "app/game/spee/regionalMeasures.ts",
+      "bytes": 1265,
+      "sha256": "40f92eb0921703db707cf290c9c841adfc0195e2991efebaa64f8c826549dce6"
+    },
+    {
       "path": "app/game/spee/regionalPlants.ts",
       "bytes": 7400,
       "sha256": "418479ebf03db94f5b848d9ff43b595da5641c4508da7af56f271972c32176af"
+    },
+    {
+      "path": "app/game/spee/regionalPose.ts",
+      "bytes": 3068,
+      "sha256": "97df21092772bf52aadc53c377a32074f634bacfffea312de60cdca8c5b04b6b"
     },
     {
       "path": "app/game/spee/regionalRelief.ts",
@@ -15229,6 +15254,11 @@
       "sha256": "3674d26649aed66ebd37060b7db44a42a511a12dcb5c58ce4959b594477f8b22"
     },
     {
+      "path": "app/game/spee/regionalSpecies.ts",
+      "bytes": 6327,
+      "sha256": "94b92d10daf833759d47ef0d970e25e0cfacf4e03a681cc0e9746e802476e202"
+    },
+    {
       "path": "app/game/spee/regionalStationArt.ts",
       "bytes": 14547,
       "sha256": "fd52815d1275332086448354c82af3c8069194fdd4307feeb53a073e86e03d57"
@@ -15244,6 +15274,11 @@
       "sha256": "348191bb750ca3fb5194e3089dcea438dae14e0a9c83ca01a4f7d27c694bc3ff"
     },
     {
+      "path": "app/game/spee/regionalTracks.ts",
+      "bytes": 1357,
+      "sha256": "da86a1772cfd7fdd51e9fe9421b42d48822f1931a6af80adbb3cf79fcc1ea4fa"
+    },
+    {
       "path": "app/game/spee/regionalTravels.ts",
       "bytes": 20909,
       "sha256": "1e03988359857a0d0c232ddd1d73794c60a42aed1217e1b0295f07c77c70f136"
@@ -15252,6 +15287,11 @@
       "path": "app/game/spee/regionalVisitors.ts",
       "bytes": 4259,
       "sha256": "92859ddeb4307cad92d2d9465c12321281775390780ca1f9de192e0752395051"
+    },
+    {
+      "path": "app/game/spee/regionalWildlife.ts",
+      "bytes": 10826,
+      "sha256": "dc5a0a088e72966fbf28850f009f88fff2c4c16be00d76632900304cb5693d91"
     },
     {
       "path": "app/game/spee/remoteFlight.ts",
