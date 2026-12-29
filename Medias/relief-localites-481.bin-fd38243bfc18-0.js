@@ -1,0 +1,1 @@
+document.currentScript.speeImage="eNpzNzJkYGJgYFBfH8nQdyKbgf0s938XoEBoMANDJaMwH1CK4duOSIZHx3MYMg4J/FcQBMkxg+W4gXLhiZl55UWZ6RklnKElhZmJ6WWZ2ZwAiEkWxg==";
