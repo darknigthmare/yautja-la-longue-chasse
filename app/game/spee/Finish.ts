@@ -49,8 +49,18 @@ export type FinishFrame = {
 
 const screen = 'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const view = `
-  uniform sampler2D depthMap;uniform mat4 unproject;
-  vec3 seen(vec2 uv){vec4 p=unproject*vec4(vec3(uv,textureLod(depthMap,uv,0.).r)*2.-1.,1.);return p.xyz/p.w;}`;
+  uniform highp sampler2D depthMap;uniform mat4 unproject;
+  // A half-resolution sample is often exactly between four depth texels.
+  // Position and depth must come from the same full-resolution pixel or
+  // the reconstructed normal oscillates even on a perfectly flat floor.
+  vec3 seen(vec2 uv){
+    ivec2 size=textureSize(depthMap,0);
+    ivec2 cell=clamp(ivec2(floor(uv*vec2(size)+.0005)),ivec2(0),size-1);
+    vec2 centre=(vec2(cell)+.5)/vec2(size);
+    float z=texelFetch(depthMap,cell,0).r;
+    vec4 p=unproject*vec4(vec3(centre,z)*2.-1.,1.);
+    return p.xyz/p.w;
+  }`;
 const grainOf = 'fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))';
 
 export class Finish {
