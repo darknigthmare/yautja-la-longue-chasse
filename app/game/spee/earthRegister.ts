@@ -115,7 +115,8 @@ export function inspectMark(r:Register,frame:PlanetFrame){
 export function advanceRegister(r:Register,frame:PlanetFrame,wasOnFoot:boolean,dt:number){
   const t=r.trip,site=activeSite(r);
   if(!t||!site||!(dt>0&&Number.isFinite(dt)))return '';
-  if(wasOnFoot&&!frame.onFoot&&t.scanned&&inverseGeo(site,frame).metres<12000){
+  // Closing a pod is not an extraction until the load is actually docked.
+  if(wasOnFoot&&!frame.onFoot&&!frame.payload&&t.scanned&&inverseGeo(site,frame).metres<12000){
     if(t.order){
       const o=orderById(t.order)!;
       const fault=brokenRule(o,t,r.index);

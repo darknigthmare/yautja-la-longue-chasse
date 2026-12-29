@@ -10,6 +10,7 @@ import { tangent } from './planetGrid';
 import { WELL_Z, WINCH_LINE, type PlanetFrame } from './planetFrame';
 import { animateHunter, createShip, FlightPose, landingConfiguration, setShipFlying } from './models';
 import { Deployment } from './Deployment';
+import { DeliveryView } from './DeliveryView';
 import {VisorView} from './VisorView';
 import { PlanetScout } from './PlanetScout';
 import { PilotSeat,mounting } from './PilotSeat';
@@ -299,6 +300,7 @@ export class PlanetActors {
   private readonly attitude=new FlightPose();
   private readonly rotor=new Turbine();
   private readonly effects:Deployment;
+  private readonly load=new DeliveryView();
   private readonly bounds:T.Box3[];
   private readonly ray=new T.Ray();
   private readonly hit=new T.Vector3();
@@ -385,7 +387,7 @@ export class PlanetActors {
     const anchor=f.ship;
     const recall=f.recall;
     const lift=recall?.lift??0;
-    const exiting=!!anchor&&!recall&&!f.passenger&&f.third&&this.transition<1.45&&f.speed<.15;
+    const exiting=!!anchor&&!f.payload&&!recall&&!f.passenger&&f.third&&this.transition<1.45&&f.speed<.15;
     if(!exiting) this.transition=Infinity;
     let hover=exiting?3*(1-smoothstep(this.transition,0,.49)):0;
     if(anchor&&recall){
@@ -402,6 +404,15 @@ export class PlanetActors {
         ship.position.y+=(this.berth.height-surfaceHeight(anchor.lat,anchor.lon))*weight;
         ship.quaternion.multiply(new T.Quaternion().slerp(this.berth.tilt,weight));
       }else ship.rotateX((recall.phase==='returning'?.11:-.11)*smoothstep(recall.speed,0,32));
+    }else if(anchor&&f.payload){
+      // A deployed ship stays at station. Only the capsule occupies land.
+      const pose=parkedPose(f,anchor);
+      this.ground.copy(pose.position);
+      this.load.position.copy(pose.position);
+      ship.position.copy(pose.position);
+      ship.quaternion.copy(pose.quaternion);
+      hover=f.payload.gap;
+      ship.visible=ship.position.distanceToSquared(this.head.set(0,f.altitude,0))<4000**2;
     }else if(anchor){
       if(this.berth?.lat!==anchor.lat||this.berth.lon!==anchor.lon||this.berth.heading!==anchor.heading) {
         this.berth=suspension(anchor,this.spec);
@@ -429,6 +440,7 @@ export class PlanetActors {
     }
     scout.visible=f.third;
     if(f.third&&ship.visible&&lift===0) this.cameraArm(camera,f);
+    if(anchor&&f.payload?.kind==='pod')this.load.avoid(f,this.ground,camera,scout);
     if(recall)recoveryCamera(f,camera,ship,scout,this.eye);
     if(exiting&&this.berth) {
       const t=smoothstep(this.transition,.46,1.45);
@@ -494,7 +506,7 @@ export class PlanetActors {
   }
 
   update(f:ShuttleFrame,sun:T.Vector3,camera:T.PerspectiveCamera) {
-    if(f.onFoot&&f.outfit&&this.garment!==f.outfit.id+':'+f.outfit.key){
+    if((f.onFoot||f.payload)&&f.outfit&&this.garment!==f.outfit.id+':'+f.outfit.key){
       this.garment=f.outfit.id+':'+f.outfit.key;
       this.hunterVision.swap(()=>this.observer.wear(f.outfit!.id,f.outfit));
     }
@@ -508,6 +520,7 @@ export class PlanetActors {
     this.cloak=T.MathUtils.damp(this.cloak,f.cloak?1:0,13,dt);
     if(this.cloak<.005) this.cloak=0;
     const flying=!f.onFoot;
+    const falling=flying?f.payload:undefined;
     this.seated=f.recall?.seat?0:flying&&consecutive?this.seated+dt:Infinity;
     const position={lat:f.lat,lon:f.lon,altitude:0};
     const course=flying?f.course:undefined;
@@ -517,16 +530,30 @@ export class PlanetActors {
     const vz=travel>1e-6?delta!.north/travel:-cos(course??f.heading);
     const recall=flying?undefined:f.recall;
     const velocity=flying?f.speed:recall?.speed??0;
-    const climb=recall?.vertical??f.vertical??(dt&&consecutive&&!switching?(f.altitude-prev.altitude)/dt:0);
+    const climb=recall?.vertical??(falling?(f.vertical??0)+falling.separationSpeed:f.vertical)??(dt&&consecutive&&!switching?(f.altitude-prev.altitude)/dt:0);
     const speed=Math.min(velocity,38);
-    const yaw=recall&&f.ship?f.ship.heading:f.heading;
+    const yaw=recall&&f.ship?f.ship.heading:falling?.heading??f.heading;
     const sign=recall?.phase==='returning'?-1:1;
     const dx=recall?sign*sin(yaw):vx,dz=recall?-sign*cos(yaw):vz;
     attitude.sample(f.time,yaw,dx*speed,dz*speed,f.agl);
     const turn=dt&&consecutive&&!switching?Math.sin(f.heading-prev.heading)/dt:0;
     this.bank=T.MathUtils.damp(this.bank,clamp(-turn*.32,-.37,.37),5,dt);
     let agl=f.agl;
-    if(flying){
+    if(falling){
+      this.contact.visible=this.observer.view.visible=false;
+      this.ground.set(0,f.altitude-f.agl,0);
+      agl+=falling.gap;
+      ship.position.set(0,f.altitude+falling.gap,0);
+      ship.rotation.set(0,-falling.heading,0);
+      ship.visible=true;
+      const walking=falling.walk>0&&falling.walk<1;
+      this.stride+=walking?dt:0;
+      const body=this.scout.children[0];
+      body.position.x=body.position.z=body.rotation.z=0;
+      animateHunter(this.scout,this.stride,walking,false);
+      this.load.pose(f,this.scout,camera);
+      this.hunterVision.update(f.thermal,this.cloak,f.time);
+    }else if(flying){
       this.contact.visible=this.scout.visible=this.observer.view.visible=false;
       ship.visible=true;
       this.ground.set(0,f.altitude-f.agl,0);
@@ -567,16 +594,17 @@ export class PlanetActors {
     const bay=recall&&recoveryPath(recall);
     const mount=bay&&mounting(bay.walk,0,WELL_Z,this.eye);
     const indoor=!!bay&&bay.seat>0;
-    const inside=flying&&!f.third||indoor;
+    const inside=flying&&!falling&&!f.third||indoor;
     // Derive the same engine state on both sides of the atmospheric limit.
     const blend=flying?smoothstep(f.altitude,28_000,110_000):0;
     const motion={x:dx*velocity,y:climb,z:dz*velocity};
     const hover=.42*smoothstep(agl,0,1)*(1-blend);
     const braking=!!(f.stick?.braking||f.orbital?.brake);
-    const jets=f.orbital?.jets??(braking?
+    const jets=falling?undefined:f.orbital?.jets??(braking?
       alongVelocity(motion,ship.quaternion,-Math.min(1,Math.hypot(velocity,climb)/5)):
       f.manual?pilotJets(f.stick,ship.quaternion,yaw,hover):undefined);
-    const drive=flying||recall?jets?.cruise??signedDrive(attitude.drive,attitude.brake):0;
+    const drive=falling?clamp((vx*sin(yaw)-vz*cos(yaw))*velocity/24,-1,1):
+      flying||recall?jets?.cruise??signedDrive(attitude.drive,attitude.brake):0;
     const brake=jets?Number(braking):attitude.brake;
     const roll=f.roll===undefined?attitude.roll+this.bank:-f.roll;
     this.seat.update(inside,!f.third,camera.aspect,flying?drive:0,
@@ -588,7 +616,7 @@ export class PlanetActors {
     // even outside the atmosphere. Manual flight can coast freely.
     const holding=clamp(.42+climb*.014,.22,1)/(1+Math.max(0,f.altitude)/6371000)**2;
     const lift=active?(jets?.thrust??holding*smoothstep(agl,0,1)):0;
-    setShipFlying(ship,active,false,true,config,this.rotor.sample(f.time,active?drive:0,lift),jets);
+    setShipFlying(ship,active,false,true,config,this.rotor.sample(f.time,active?drive:0,lift),jets??{cruise:drive,thrust:lift,side:0});
     this.struts(this.berth,1-smoothstep(agl,0,.36));
     if(this.berth&&config.ramp>0){
       this.ramp.rotation.x+=(this.berth.angle-rampGrade)*smoothstep(config.ramp,.62,1);
@@ -597,13 +625,14 @@ export class PlanetActors {
     // external view, power follows the wearer to the deployed vehicle.
     this.shipVision.update(f.thermal&&!indoor&&(f.third||f.onFoot),flying&&f.third?this.cloak:0,f.time);
     this.wake.update(f,ship,vx*velocity,f.vertical??climb,vz*velocity);
-    this.instruments.update(f,camera.aspect,Math.min(1,Math.hypot(drive,lift,jets?.side??0)),config.gear,brake);
-    if(!ship.visible||flying&&!f.third) this.effects.hide();
+    if(falling)this.instruments.root.visible=false;
+    else this.instruments.update(f,camera.aspect,Math.min(1,Math.hypot(drive,lift,jets?.side??0)),config.gear,brake);
+    if(!ship.visible||inside&&!indoor) this.effects.hide();
     else {
       // Match the projected ring to the local terrain gradient without
       // querying the global elevation layer for every vertex in every frame.
       const fix=flying?f:f.ship!;
-      const projectPad=agl<80&&(!recall||recall.phase==='relocate');
+      const projectPad=f.payload?!!falling&&f.agl<80&&falling.phase==='fall':agl<80&&(!recall||recall.phase==='relocate');
       if(projectPad&&(!this.fix||this.fix.lat!==fix.lat||this.fix.lon!==fix.lon||this.fix.heading!==fix.heading)){
         const {project}=tangent(fix.lat,fix.lon);
         const dx=(project(7,0).y-project(-7,0).y)/14;
@@ -613,13 +642,20 @@ export class PlanetActors {
         const wet=surfaceWet(lat,lon);
         this.fix={lat,lon,heading,wet,clear:!wet&&landingPad(fix,false,this.spec)?.block===null};
       }
+      const payload=f.payload;
+      const velocity=falling?{...motion,y:f.vertical??0}:{x:0,y:0,z:0};
       this.effects.update({
         time:f.time,dust:this.ground,
+        pod:payload?.kind==='pod'&&payload.exposed>.01?{position:this.load.position,yaw:Math.PI-payload.heading,
+          open:payload.open,clearance:f.onFoot?0:f.agl,thrust:payload.drive,velocity}:undefined,
+        hunter:falling?.kind==='drop'?{model:this.scout,thrust:falling.drive,
+          pose:falling.phase==='lift'?'lift':'fall',velocity}:undefined,
         environment:{density:1.225*Math.exp(-Math.max(0,f.altitude)/8100),gravity:9.81,
           vacuum:f.altitude>100000,ground:this.fix?.wet?'#99cad0':'#b59972'},
         ship:{model:ship,thrust:lift,cruise:drive,side:jets?.side,velocity:motion},
-        landing:projectPad?{ground:this.ground,height:this.grade!,clearance:agl,size:footprintRadius(this.spec),
-          active:active&&!!this.fix?.clear}:undefined,
+        landing:projectPad?{ground:this.ground,height:this.grade!,clearance:f.agl,
+          size:falling?falling.kind==='pod'?1.8:.79:footprintRadius(this.spec),
+          active:falling?!falling.warning:active&&!!this.fix?.clear}:undefined,
       });
       // The ground's coordinates change in the floating frame even with a
       // stationary hull. Keep the cached footprint centred on the same fix.

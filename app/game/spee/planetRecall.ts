@@ -1,3 +1,4 @@
+import {STANDBY} from './planetInsertion.ts';
 import {advanceGeo,inverseGeo,type LatLon} from './planetGeodesy.ts';
 import {surfaceHeight,surfacePoint} from './planetSurface.ts';
 import {footing,occupiedAt} from './planetWalk.ts';
@@ -64,13 +65,13 @@ function pickupBlock(p:LatLon,feet?:number){
   return null;
 }
 
-function walkable(start:LatLon,end:LatLon,ship:Ship){
+function walkable(start:PlanetFlight,end:LatLon,ship:Ship){
   const path=inverseGeo(start,end),steps=Math.ceil(path.metres/.4);
   let y=height(start);
   for(let i=1;i<=steps;i++){
     const p=advanceGeo(start,path.heading,path.metres*i/steps),ground=surfacePoint(p.lat,p.lon);
     if(ground.wet||Math.abs(ground.height-y)>MAX_GRADE*path.metres/steps+1e-6||
-      flightRoof(p.lat,p.lon,.42,2.4)!==null||baseBlocks(fieldKit().snapshot(),p)||insideShip(ship,p))return false;
+      flightRoof(p.lat,p.lon,.42,2.4)!==null||baseBlocks(fieldKit().snapshot(),p)||!start.drop&&insideShip(ship,p))return false;
     y=ground.height;
   }
   return true;
@@ -157,7 +158,7 @@ export function recallInfo(s:PlanetFlight,motion=s.recall?recallMotion(s):null){
   const caution=visual&&(visual.angle>=ANGLE_LIMIT*.8||Math.hypot(visual.swayX,visual.swayZ)>=SWAY_LIMIT*.8||
     visual.tension>=LOAD_LIMIT*.9);
   const hint=r?r.brake?'Freinage du treuil':visual?.seat&&!r.reason?'Transfert au siège':labels[r.phase]:block??(s.recallIssue==='terrain'?'Aucune zone sûre · déplace-toi':
-    s.recallIssue?'Retour préventif · '+warnings[s.recallIssue]:local?local+(s.deck?' · Cherche une zone dégagée':' · repli possible'):'Treuil puis orbite à 408 km');
+    s.recallIssue?'Retour préventif · '+warnings[s.recallIssue]:local?local+(s.deck?' · Cherche une zone dégagée':' · repli possible'):s.drop?'Treuil puis reprise du pilotage':'Treuil puis orbite à 408 km');
   return {...wind,phase:r?.phase??'idle' as const,active:!!r,enabled:r?!r.reason:!block,
     label:r?r.reason?'Retour en cours':'Annuler le rappel':local?(s.deck?'Changer d’appui':'Chercher un repli'):'Rappeler la navette',
     hint,block,distance:path?.metres??null,bearing:path?angle(path.heading-s.heading):null,
@@ -167,14 +168,17 @@ export function recallInfo(s:PlanetFlight,motion=s.recall?recallMotion(s):null){
     altitude:visual?.altitude??null,vertical:visual?.vertical??0,speed:visual?.speed??0};
 }
 
+// A deployed harness leaves the ship in a hold. Its reversible route
+// starts and ends there, never inside a fictitious ground footprint.
+const startHeight=(s:PlanetFlight)=>height(s.ship!)+(s.drop?STANDBY:0);
 export function beginRecall(s:PlanetFlight){
-  if(!s.ship||!s.onFoot||s.recall||recallInfo(s).block)return false;
+  if(!s.ship||!s.onFoot||s.recall||s.drop?.kind==='pod'||recallInfo(s).block)return false;
   const point=pickup(s);
   if(!point){s.recallIssue='terrain';return false;}
   if(windAt(point,s.jd).block||windAt(s.ship,s.jd).block){s.recallIssue='weather';return false;}
   s.recall={point,dynamic:true,phase:point.lat===s.lat&&point.lon===s.lon?'launch':'relocate',
-    elapsed:0,ceiling:Math.max(clearance(s.ship,point),Math.ceil((s.deck?s.altitude:height(point))+24)),
-    start:height(s.ship),end:(s.deck?s.altitude:height(point))+WINCH_HOVER};
+    elapsed:0,ceiling:Math.max(clearance(s.ship,point),Math.ceil(startHeight(s)),Math.ceil((s.deck?s.altitude:height(point))+24)),
+    start:startHeight(s),end:(s.deck?s.altitude:height(point))+WINCH_HOVER};
   delete s.recallIssue;
   return true;
 }
@@ -265,9 +269,9 @@ export function validRecall(s:PlanetFlight,ignoreBuildings=false){
     r.dynamic!==undefined&&r.dynamic!==true||!validPendulum(r.swing)||
     !r.dynamic&&(r.swing!==undefined||r.brake!==undefined)||
     r.brake!==undefined&&(!r.reason||!Number.isFinite(r.brake)||r.brake<=0||r.brake>.48)||
-    r.start!==height(s.ship)||r.end!==(s.deck?s.altitude:height(r.point))+WINCH_HOVER||
+    r.start!==startHeight(s)||r.end!==(s.deck?s.altitude:height(r.point))+WINCH_HOVER||
     r.reason!==undefined&&!['pilot',...Object.keys(warnings)].includes(r.reason)||
-    !Number.isFinite(r.elapsed)||r.elapsed<0||!Number.isInteger(r.ceiling)||r.ceiling<Math.max(r.start,r.end-WINCH_HOVER)+24-.001||r.ceiling>14000||
+    !Number.isFinite(r.elapsed)||r.elapsed<0||!Number.isInteger(r.ceiling)||r.ceiling<Math.max(r.start,Math.max(height(s.ship),r.end-WINCH_HOVER)+24)-.001||r.ceiling>14000||
     inverseGeo(s.ship,r.point).metres>MAX_RANGE)return false;
   if(r.phase==='relocate'){
     if(s.deck||r.reason||r.swing||r.elapsed!==0||inverseGeo(s,r.point).metres>SEARCH_RADIUS+.01||
@@ -292,13 +296,13 @@ export function validRecall(s:PlanetFlight,ignoreBuildings=false){
 export function rebaseRecall(s:PlanetFlight){
   const r=s.recall,ship=s.ship;
   if(!r||!ship)return;
-  const start=height(ship),end=(s.deck?s.altitude:height(r.point))+WINCH_HOVER;
+  const start=startHeight(s),end=(s.deck?s.altitude:height(r.point))+WINCH_HOVER;
   if(r.elapsed>=plan(ship,r).hover&&abovePad(r.point,s.deck?s.altitude:undefined))cancelRecall(s,'obstacle');
   const moved=start!==r.start||end!==r.end;
   if(!moved&&r.dynamic&&r.reason!=='obstacle')return;
   const previous=plan(ship,r);
   r.start=start;r.end=end;r.dynamic=true;
-  if(moved||r.reason==='obstacle')r.ceiling=clearance(ship,r.point);
+  if(moved||r.reason==='obstacle')r.ceiling=Math.max(clearance(ship,r.point),Math.ceil(start),Math.ceil(end-WINCH_HOVER+24));
   const next=plan(ship,r);
   let from=0,to=0;
   for(const key of ['launch','inbound','hover','lower','hoist','stow','total'] as const){

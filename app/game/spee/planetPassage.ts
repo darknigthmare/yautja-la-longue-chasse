@@ -6,7 +6,7 @@ import {surfacePoint} from './planetSurface.ts';
 import {occupiedAt} from './planetWalk.ts';
 import {baseBlocks} from './fieldHabitat.ts';
 import {fieldKit} from './fieldKit.ts';
-import {insideShip} from './planetRecall.ts';
+import {occupiesDeck} from './planetInsertion.ts';
 import {trainBlocks} from './planetRide.ts';
 import {planetDemRevision} from './planetDEM.ts';
 
@@ -46,7 +46,7 @@ function position(path:PassagePath,d:number,offset:number){
 function free(s:PlanetFlight,p:LatLon){
   const {height,wet}=surfacePoint(p.lat,p.lon);
   if(!wet&&!occupiedAt(p,height+.302,height+2.4,.42)&&!baseBlocks(fieldKit().snapshot(),p)&&
-    (!s.ship||!insideShip(s.ship,p))&&!trainBlocks(s,p,height))return height;
+    !occupiesDeck(s,p)&&!trainBlocks(s,p,height))return height;
 }
 
 function gate(s:PlanetFlight,path:PassagePath,start:boolean,preferred=0):Gate|undefined{

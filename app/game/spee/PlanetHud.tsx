@@ -57,7 +57,9 @@ import {MaskSignal,maskAction} from './MaskSignal';
 export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const planet=f.planet!;
   const {state:s,info,chart,warning,canTransfer,sight,scanTime,scanResult}=planet;
-  const {operation:op,recall}=info;
+  const {operation:op,recall,delivery}=info;
+  const deploying=!!s.drop&&!s.onFoot,pod=s.drop?.kind==='pod';
+  const canRelease=!s.drop&&!s.onFoot&&!s.landing&&!op.active&&(s.agl<=20000||!!s.release);
   const tunnel=s.deck==='tunnel',aboard=s.deck==='train',moving=tunnel||aboard;
   const streets=planetStreets.status();
   const reconstructed=estimateAt(s.lat,s.lon);
@@ -68,7 +70,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
   const here=s.mask?namesAt(s.lat,s.lon,s.agl<60):{};
   const marks=!tunnel&&s.mask&&s.agl<12000?marksAhead(s.lat,s.lon,s.heading,s.agl):[];
   const scanning=scanTime>0&&s.mask;
-  const locked=s.onFoot||s.landing;
+  const locked=s.onFoot||s.landing||deploying;
   const post=!!op.post;
   const decimal=(n:number)=>n.toFixed(1).replace('.',',');
   const winching=['lower','hoist','stow','abort'].includes(recall.phase);
@@ -113,6 +115,9 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       <PlanetStreetPanel locked={locked}/>
       <details>
         <summary>Insertion et extraction continues</summary>
+        <p>En vol libre, choisis la capsule avec 1 ou le harnais avec 2. La touche 3 annule la sélection. Stabilise la navette avec X, entre 55 et 15 600 m du sol en capsule ou 3 600 m en harnais. E confirme le largage.</p>
+        <p>Oriente la chute avec ZQSD ou WASD. Espace freine, E maintient l’altitude et C relance la descente. X ramène la charge à la navette. F accélère le temps en chute verticale, avec retour au temps réel près du sol.</p>
+        <p>La navette reste en vol au-dessus de la zone. Après une sortie en capsule, R retrace le chemin et E permet de remonter par les portes. En harnais, H demande le treuil. Une rafale, un obstacle ou un point de chute inondé peuvent imposer un changement de trajectoire.</p>
         <p>Une entrée éclairée donne sur un intérieur simulé. Suis les escaliers en changeant de côté à chaque palier. Certaines toitures sont accessibles. Les aménagements intérieurs et les installations de toit sont fictifs.</p>
         <p>En ville, place-toi sur le quai. E permet de monter à l’arrêt puis de réserver la descente au prochain quai. V change de vue. La position enregistrée reste celle du dernier quai accessible.</p>
         <p>À pied, face à une entrée de tunnel raccordée, E ouvre le passage. Avance, recule ou fais demi-tour. Garde le cap jusqu’à la sortie ou appuie sur E au seuil. Sans les mêmes tuiles, la sauvegarde reprend devant l’entrée. Le tracé suit OSM et la pente intérieure est estimée.</p>
@@ -141,15 +146,15 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
     </section>
   </div>;
   if(chart)return <PlanetChart here={s} hull={expeditionHull(f.s)} onGo={p=>game.planetTarget(p)} onClose={()=>game.planetAction('chart')}/>;
-  const status=moving?deckName[s.deck!]:s.onFoot?'À pied':s.landing?'Atterrissage':s.assist==='ascend'?'Ascension':s.assist==='descend'?'Descente':s.braking?'Freinage':s.auto?'Guidage':s.agl>=100000?'Vol spatial':s.agl>=11000?'Haute atmosphère':'Vol libre';
-  return <section className={css.hud} data-planet-water={water} data-operation={op.phase} data-recall={recall.phase}
+  const status=deploying?delivery!.name:moving?deckName[s.deck!]:s.onFoot?'À pied':s.landing?'Atterrissage':s.assist==='ascend'?'Ascension':s.assist==='descend'?'Descente':s.braking?'Freinage':s.auto?'Guidage':s.agl>=100000?'Vol spatial':s.agl>=11000?'Haute atmosphère':'Vol libre';
+  return <section className={css.hud} data-planet-delivery={delivery?.phase} data-planet-load={delivery?.kind} data-planet-water={water} data-operation={op.phase} data-recall={recall.phase}
     data-reconstruction={reconstructed?.id} data-street-tiles={streets.loaded} data-planet-deck={info.deck} data-dem-source={terrain?.source} data-records={planet.recordCount} data-planet-phase={s.onFoot?'foot':'flight'} data-planet-manual={s.manual} data-flight-altitude={s.altitude} data-planet-auto={s.auto} data-planet-assist={s.assist??'off'}>
     {op.heat>.01&&<div className={css.reentry} style={{opacity:op.heat}}/>}
     <header className={css.head}>
       <div><b>SPEE</b><span>TERRE ENTIÈRE</span></div>
       <button disabled={planet.linked&&(locked||recall.active||planet.returning)} onClick={()=>game.closePlanet()} data-planet-action="exit">
         {planet.linked?planet.returning?'Ascension…':s.onFoot?'À pied':'Vers l’espace':info.canReturn?'Orbite':'Atlas'}</button>
-      {!s.onFoot&&act('chart','Plan de vol','P')}
+      {!s.onFoot&&!deploying&&act('chart','Plan de vol','P')}
       <button data-planet-action="equipment" onClick={()=>game.equipment()} title="Atelier · U">Atelier</button>
       <button aria-label="Carnet du chasseur" title="Carnet · K" onClick={()=>game.showJournal()} data-planet-action="journal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2zM5 19q0-2 2-2h12M9 7h6m-6 4h4"/></svg>
@@ -179,15 +184,20 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
         <small>{s.onFoot?'Altitude':'Hauteur sol'}</small>
         <strong data-planet-altitude={Math.round(s.agl)}>{format(s.onFoot?s.altitude+recall.lift:s.agl)}</strong>
         {!s.onFoot&&altitude<=0&&s.agl<5000&&<small data-planet-msl={Math.round(s.altitude)}>Altitude · {format(s.altitude)}</small>}
-        <small>{Math.round(s.speed).toLocaleString('fr-FR')} m/s · ×{s.rate}</small>
+        {deploying&&delivery?<div className={css.dropData}>
+          <small>{decimal(s.vertical)} m/s ↕ · ×{s.rate}</small>
+          <small>{decimal(s.speed)} m/s ↔</small>
+          <small>{decimal(delivery.pressure/1000)} kPa · {Math.round(Math.abs(delivery.drive)*100)} %</small>
+          <small>Navette +{decimal(delivery.gap)} m</small>
+        </div>:<small>{Math.round(s.speed).toLocaleString('fr-FR')} m/s · ×{s.rate}</small>}
         <small>Masque · {Math.round(s.charge)} %</small>
         <meter min={0} max={100} value={s.charge} aria-label="Charge"/>
       </section>
-      {marks.length>0&&<div className={css.band} aria-label="Lieux en vue">
+      {!deploying&&marks.length>0&&<div className={css.band} aria-label="Lieux en vue">
         {marks.map(m=><span key={m.name} data-planet-mark style={{left:50+m.offset*50+'%'}}><b>{m.name}</b>{m.distance<1000?Math.round(m.distance/10)*10+' m':(m.distance/1000).toFixed(1).replace('.',',')+' km'}</span>)}
       </div>}
       {scanning&&<div className={css.scanPulse}/>}
-      {(scanning||contact)&&<div className={css.contact} data-contact={sight?.kind??'fix'}>
+      {!deploying&&(scanning||contact)&&<div className={css.contact} data-contact={sight?.kind??'fix'}>
         {scanning?scanResult+' · Archivé':contact+' · '+format(sight!.target.distance)}
         {scanning&&planet.biosphere&&<small data-biosphere-scan="earth">{planet.biosphere.line}</small>}
         {!scanning&&sight?.kind==='animal'&&<small>{sight.target.juvenile?'Jeune · ':''}
@@ -212,7 +222,7 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
             <div><dt>Angle</dt><dd>{decimal(recall.angle)}°</dd></div>
             <div><dt>Déport</dt><dd>{Math.round(recall.sway*100)} cm</dd></div>
             <div><dt>Tension</dt><dd>{Math.round(recall.tension)} N</dd></div>
-          </dl>:distance!==null&&<div>{recall.active?(recall.phase==='relocate'?'Repli':'Treuil'):post?'Poste':s.onFoot?'Coque':'Cible'} · {format(distance)}</div>}
+          </dl>:distance!==null&&<div>{recall.active?(recall.phase==='relocate'?'Repli':'Treuil'):post?'Poste':s.onFoot?pod?'Capsule':'Coque':'Cible'} · {format(distance)}</div>}
           {op.heat>.01&&<meter min={0} max={1} value={op.heat} aria-label="Échauffement"/>}
         </div>
       </div>}
@@ -224,33 +234,43 @@ export function PlanetHud({f,game,pad}:{f:Frame;game:Expedition;pad:ReactNode}){
       {s.refusal&&<small role="status">{s.refusal}</small>}
       {(streets.unavailable||dem.errors>0||dem.networkErrors>0)&&<small role="status">Données partielles · cartes intégrées actives</small>}
       {warning&&<small role="alert">Vol en mémoire · enregistrement local indisponible</small>}
-      {canTransfer&&!s.auto&&!s.assist&&!s.landing&&<button className={css.transfer} data-planet-action="mission" onClick={()=>game.closePlanet(true)}>Préparer une mission ici ↗</button>}
+      {canTransfer&&!delivery&&!s.auto&&!s.assist&&!s.landing&&<button className={css.transfer} data-planet-action="mission" onClick={()=>game.closePlanet(true)} aria-label="Préparer une mission ici"><span>Préparer une </span>mission ici ↗</button>}
       {!s.mask&&recall.safety&&<small role="alert">{recall.safety} · {recall.hint}</small>}
-      {s.onFoot&&!moving&&(recall.block||s.recallIssue)&&!recall.active&&<small role="status">{recall.hint} · {recall.weather} · Rafales {Math.round(recall.gust*3.6)} km/h</small>}
-      <div className={css.actions}>
+      {s.onFoot&&!moving&&!pod&&(recall.block||s.recallIssue)&&!recall.active&&<small role="status">{recall.hint} · {recall.weather} · Rafales {Math.round(recall.gust*3.6)} km/h</small>}
+      {delivery&&!s.onFoot&&(!deploying||s.drop?.phase==='fall')&&
+        <div className={css.dropHint} role="status" data-block={!!(delivery.warning||delivery.block)}>
+          <b>{delivery.name}</b>
+          {!deploying&&<span>{delivery.mass} kg · 55 – {delivery.max.toLocaleString('fr-FR')} m</span>}
+          <span>{delivery.hint}</span>
+        </div>}
+      {!deploying&&<div className={css.actions}>
         {!moving&&!recall.active&&<button data-planet-action="register" onClick={()=>game.directoryMode('earth')}><kbd>Y</kbd>Registre</button>}
-        {s.onFoot&&!moving&&act('recall',recall.label,'H',recall.active,!recall.enabled)}
-        {!moving&&!recall.active&&act('operation',op.label,'O',op.active,!op.enabled)}
+        {s.onFoot&&!moving&&!pod&&act('recall',recall.label,'H',recall.active,!recall.enabled)}
+        {!delivery&&!moving&&!recall.active&&act('operation',op.label,'O',op.active,!op.enabled)}
         {!moving&&!recall.active&&act('scan',contact?'Identifier':'Scanner','L',scanning,!s.mask||s.charge<SCAN_COST||scanning)}
-      </div>
+        {canRelease&&(s.release?act('ship','Navette','3'):<>
+          {act('pod','Capsule','1')}{act('drop','Harnais','2')}
+        </>)}
+      </div>}
       {!recall.active&&<div className={css.main}>
-        {info.enabled?act('interact',info.prompt,'E'):<strong>{info.prompt}</strong>}
-        {moving?null:s.onFoot?act('guide','Vers la coque','R',s.auto):act('descend',s.assist==='descend'?'Stabiliser':'Descendre','N',s.assist==='descend')}
-        {!s.onFoot&&act('ascend',s.assist==='ascend'?'Stabiliser':'Monter','H',s.assist==='ascend')}
+        {info.enabled?act('interact',info.prompt,'E'):!s.release&&<strong>{info.prompt}</strong>}
+        {moving||deploying?null:s.onFoot?act('guide',pod?'Vers la capsule':'Vers la coque','R',s.auto):act('descend',s.assist==='descend'?'Stabiliser':'Descendre','N',s.assist==='descend')}
+        {!s.onFoot&&!deploying&&act('ascend',s.assist==='ascend'?'Stabiliser':'Monter','H',s.assist==='ascend')}
       </div>}
       <div className={css.bar}>
         {!tunnel&&act('view',s.third?'Vue interne':'Vue externe','V')}
-        {!aboard&&act('fast',info.mode,'F',s.fast!==0)}
+        {!aboard&&(!deploying||s.drop?.phase==='fall')&&act('fast',info.mode,'F',s.fast!==0)}
         {act('thermal','Thermique','T',s.thermal,!s.mask||!s.charge)}
         {!recall.active&&act('cloak','Camouflage','G',s.cloak,!s.mask||!s.charge)}
         {(!planet.visor||planet.visor.id)&&act('mask',planet.visor?maskAction(planet.visor):'Masque','M',s.mask,!!planet.visor?.operation)}
-        {!moving&&!recall.active&&planet.visor?.id&&planet.visor.location!=='ground'&&act('drop-mask','Déposer','Maj M',false,!!planet.visor.operation)}
-        {!recall.active&&act('day','Midi local','J')}
-        {!s.onFoot&&!s.landing&&act('pilot',s.manual?'Manuel':'Stabilisé','',!!s.manual)}
-        {!s.onFoot&&!!s.target&&act('guide','Guidage','R',s.auto)}
-        {(!s.onFoot||op.active||recall.active)&&act('back',s.onFoot?'Interrompre':'Freiner','X')}
+        {!moving&&!deploying&&!recall.active&&planet.visor?.id&&planet.visor.location!=='ground'&&act('drop-mask','Déposer','Maj M',false,!!planet.visor.operation)}
+        {!recall.active&&!deploying&&act('day','Midi local','J')}
+        {!locked&&act('pilot',s.manual?'Manuel':'Stabilisé','',!!s.manual)}
+        {!s.onFoot&&!deploying&&!!s.target&&act('guide','Guidage','R',s.auto)}
+        {deploying?(s.drop?.phase==='release'||s.drop?.phase==='fall')&&act('back','Récupérer','X'):
+          (!s.onFoot||op.active||recall.active)&&act('back',s.onFoot?'Interrompre':'Freiner','X')}
       </div>
-      <small className={css.hint}>{aboard?'E · Descente　 V · Vue':tunnel?'ZQSD / WASD · Marchez vers l’une des deux issues　 Maj · Courir':`ZQSD / WASD · Déplacement　 ${s.onFoot?'Maj · Courir':'Espace / C · Altitude'}`}　 Flèches ou glisser · Regard　 Échap · Aide</small>
+      <small className={css.hint}>{deploying?'ZQSD / WASD · Trajectoire　 Espace / C · Freiner / plonger':aboard?'E · Descente　 V · Vue':tunnel?'ZQSD / WASD · Marchez vers l’une des deux issues　 Maj · Courir':`ZQSD / WASD · Déplacement　 ${s.onFoot?'Maj · Courir':'Espace / C · Altitude'}`}　 Flèches ou glisser · Regard　 Échap · Aide</small>
     </section>
     {pad}
     <small className={css.credit}>{surfaceWater.hasData()?surfaceWaterCredit.source+' · ':''}{localities.hasData()?'GeoNames · CC BY 4.0 · ':''}{fabric.hasData()?'WSF 3D · DLR · CC BY 4.0 · ':''}{streets.mode==='world'?'OpenFreeMap · OpenMapTiles · Overture Maps Foundation · ':''}© OpenStreetMap contributors</small>

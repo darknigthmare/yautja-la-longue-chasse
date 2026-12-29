@@ -159,3 +159,26 @@ button.start {background:#123a38e8;color:var(--mint);border-color:#71efce85}
 .band b {display:block;font-size:12px;font-weight:600;color:var(--mint);max-width:24ch;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1100px){.band {display:none}}
 @media (prefers-reduced-motion:reduce){.band span {transition:none}}
+
+.hud .dropHint {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;color:#edfffd;
+  background:var(--panel);padding:7px 12px;border-left:2px solid currentColor;font-size:13px;font-variant-numeric:tabular-nums}
+.dropHint b,.dropData small:last-child {color:var(--mint)}
+.dropHint[data-block=true] {border-left-color:#ffbf78;color:#ffdd96}
+.hud .dropData {display:grid;gap:2px;padding-bottom:4px}
+@media (max-width:969px),(max-height:520px) {
+  .hud .dropHint {font-size:11px;padding:4px 6px;gap:2px 6px;text-align:center}
+}
+
+/* The smallest phones leave the centre clear for aiming. The mission key
+   uses the free space above the six flight arrows, beside the utility bar. */
+@media(max-width:365px) and (orientation:portrait){
+  .hud .transfer {position:fixed;left:11px;width:120px;bottom:94px;text-transform:capitalize}
+  .hud .transfer span {display:none}
+  .hud .reading {max-width:calc(100vw - 150px);overflow:hidden}
+  .hud .reading small {display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .hud .actions {gap:3px}
+  .hud .actions button {padding-inline:5px;font-size:11px}
+  .hud .bottom {bottom:23px}
+  .hud .credit {right:4px;left:4px;text-align:right;font-size:8px;line-height:1.06}
+  .hud .dropData {gap:1px}
+}

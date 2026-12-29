@@ -93,11 +93,18 @@ export class RescueWinch {
     this.root.visible=!!recall&&ship.visible&&(recall.cable>0||recall.lift>0||recall.phase==='hover');
     const path=recall&&recoveryPath(recall);
     const closed=smoothstep(path?.seat??0,.774,.973);
-    const opening=smoothstep(recall?.lift??0,9.3,12.85)*(1-closed);
+    const transit=!f.onFoot&&f.payload?.kind==='drop'?f.payload:undefined;
+    const opening=transit?1-smoothstep(transit.gap,2,3.8):smoothstep(recall?.lift??0,9.3,12.85)*(1-closed);
     for(let i=0;i<2;i++){
       this.leaves[i].position.set((i?1:-1)*.84*opening,-.084*opening,0);
     }
     this.guides.visible=this.platform.visible=!!path&&path.slide>.995&&closed<1;
+    if(transit&&transit.gap<2.15){
+      this.guides.visible=this.platform.visible=true;
+      this.platform.position.set(0,1-smoothstep(transit.gap,0,1.26)-transit.gap-.006,WELL_Z);
+      this.platform.scale.x=1-smoothstep(transit.gap,1.06,2.15);
+      this.guides.scale.y=this.guides.position.y-this.platform.position.y;
+    }
     if(!this.root.visible||!recall||!path)return;
     const release=smoothstep(path.seat,.32,.41);
     // Keep the car on the shaft while the pilot walks forward.

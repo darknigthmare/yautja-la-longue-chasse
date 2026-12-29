@@ -2,7 +2,7 @@ import type {PlanetFlight} from './planetFlight';
 import {advanceGeo,inverseGeo} from './planetGeodesy';
 import {footing} from './planetWalk';
 import {surfaceHeight} from './planetSurface';
-import {insideShip} from './planetRecall';
+import {occupiesDeck} from './planetInsertion';
 import {baseBlocks} from './fieldHabitat';
 import {fieldKit} from './fieldKit';
 import {fittingAt,supportAt} from './streetLayout';
@@ -35,7 +35,7 @@ function reach(s:PlanetFlight,point:MaskSite,bearing:number,distance:number){
   for(let i=1;i<=n;i++){
     const p=advanceGeo(point,bearing,distance*i/n);
     const at=footing(p,y,distance/n,deck);
-    if(!at||Math.abs(at.altitude-point.height)>1.1||s.ship&&insideShip(s.ship,p)||
+    if(!at||Math.abs(at.altitude-point.height)>1.1||occupiesDeck(s,p)||
        trainBlocks(s,p,at.altitude)||baseBlocks(kit,p)||!at.deck&&(trunkAt(p,s.ship,kit.sites,.17)||fittingAt(p,.17))||
        supportAt(p,at.altitude))return;
     y=at.altitude;deck=!!at.deck;

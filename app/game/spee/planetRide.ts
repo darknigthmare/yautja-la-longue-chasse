@@ -3,7 +3,7 @@ import {advanceGeo,inverseGeo,type LatLon} from './planetGeodesy.ts';
 import {surfacePoint} from './planetSurface.ts';
 import {footing,occupiedAt} from './planetWalk.ts';
 import {platformHeight} from './planetObstacles.ts';
-import {insideShip} from './planetRecall.ts';
+import {occupiesDeck} from './planetInsertion.ts';
 import {baseBlocks} from './fieldHabitat.ts';
 import {fieldKit} from './fieldKit.ts';
 import {Railway,type Coach} from './planetRail.ts';
@@ -85,7 +85,7 @@ function door(s:PlanetFlight,coach:Coach):Station|undefined{
     const p={lat,lon},ground=surfacePoint(lat,lon);
     if(ground.wet||Math.abs(ground.height-coach.height)>1.25)continue;
     const stand=footing(p,ground.height+platformHeight,0,true,ground);
-    if(stand?.deck!=='quay'||stand.altitude-ground.height<.5||insideShip(s.ship!,p)||baseBlocks(fieldKit().snapshot(),p))continue;
+    if(stand?.deck!=='quay'||stand.altitude-ground.height<.5||occupiesDeck(s,p)||baseBlocks(fieldKit().snapshot(),p))continue;
     if(occupiedAt(p,stand.altitude+.34,stand.altitude+2.38,.42))continue;
     return {lat,lon,altitude:stand.altitude};
   }

@@ -279,7 +279,7 @@ export class PlanetView {
     this.source=source;
     this.actorTime=f.time+this.offset;
     this.actors.update(this.offset?{...f,time:this.actorTime}:f,this.sun,c);
-    if(f.manual&&f.third&&f.agl<60&&!f.onFoot){
+    if(f.manual&&f.third&&f.agl<60&&!f.onFoot&&!f.payload){
       const floor=here.project(c.position.x,c.position.z).y;
       if(c.position.y<floor+.54){
         c.position.y=floor+.54;
@@ -304,7 +304,7 @@ export class PlanetView {
     key.target.position.set(0,f.altitude-f.agl,0);
     key.position.multiplyScalar(half*3).add(key.target.position);
     if(c.right!==half){c.left=c.bottom=-half;c.right=c.top=half;c.near=1;c.far=half*7;c.updateProjectionMatrix();}
-    const inside=!f.onFoot&&!f.third;
+    const inside=!f.onFoot&&!f.payload&&!f.third;
     if(this.frames++%12&&inside===this.hollow)return;
     this.hollow=inside;
     kindle(this.field.root);kindle(this.landmarks.root);
@@ -331,7 +331,7 @@ export class PlanetView {
     const water=new T.Color(0xdfeaf0);
     if(!f.onFoot){
       const g=surfacePoint(f.lat,f.lon),p=put(f.lat,f.lon,g.height);
-      spray.wash(p.x,p.y,p.z,f.agl,g.wet?22:15,g.wet,g.wet?water:soil(f.lat,g.height),f.dt);
+      spray.wash(p.x,p.y,p.z,f.agl+(f.payload?.gap??0),g.wet?22:15,g.wet,g.wet?water:soil(f.lat,g.height),f.dt);
       return;
     }
     if(f.speed>.6){

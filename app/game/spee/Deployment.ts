@@ -11,7 +11,7 @@ type Rig = Drive & { model: T.Group };
 type Pose = 'fall' | 'brake' | 'lift' | 'walk';
 export interface DeploymentFrame {
   time: number;
-  pod?: Drive & { position: Point; open: number };
+  pod?: Drive & { position: Point; open: number; yaw?:number; clearance?:number };
   hunter?: Rig & { pose: Pose };
   ship?: Rig & { cruise?:number; brake?:number; side?:number };
   beacon?: Point;
@@ -52,6 +52,44 @@ function podBody() {
     shell(b, i%2?steel:brass, [[1.016,3.257],[.832,3.524],[.565,3.669]],.285,theta);
     shell(b, black, [[.912,3.419],[.868,3.487]],.192,theta+.04);
     if(i%2===0) shell(b, amber, [[.914,3.419],[.871,3.487]],.074,theta+.095,true);
+  }
+  // Split heat shield. Keep the two concentric tracks free of the armour
+  // where the leaves park. The chord of each stave follows the taper.
+  const rear=Math.PI-.99;
+  for(let i=0;i<7;i++){
+    const a=rear+i*.283,span=.26;
+    shell(b,black,[[1.355,.5],[1.381,.65],[1.336,1.68],[1.06,2.93]],span,a);
+    shell(b,i%2?0x52636c:iron,[[1.391,.55],[1.415,.66],[1.368,1.52],
+      [1.341,1.68],[1.094,2.82],[1.064,2.86],[1.04,2.9]],span-.027,a+.0135);
+    shell(b,brass,[[1.414,.68],[1.415,.715]],span-.035,a+.0175);
+    shell(b,steel,[[1.39,1.068],[1.369,1.466]],span-.064,a+.032);
+    for(let j=0;j<(i===3?5:3);j++){
+      const y=1.81+j*.141,r=1.354-(y-1.68)*.22;
+      shell(b,black,[[r,y],[r-.022,y+.101]],.19,a+.035);
+      shell(b,i===3?ice:brass,[[r+.003,y+.024],[r-.006,y+.068]],.152,a+.054,i===3);
+    }
+    const rib=a+.018,x=sin(rib),z=cos(rib);
+    b.beam(iron,[x*1.41,.7,z*1.41],[x*1.357,1.635,z*1.357],.069);
+    b.beam(steel,[x*1.357,1.635,z*1.357],[x*1.07,2.88,z*1.07],.058);
+    for(const [r,h] of [[1.429,.78],[1.393,1.57],[1.151,2.622]]){
+      b.add(new T.CylinderGeometry(.047,.06,.053,6).rotateX(PI/2).rotateY(rib),
+        brass,x*r,h,z*r);
+    }
+  }
+  for(const s of sides){
+    const phi=PI+s*.36,x=sin(phi),z=cos(phi);
+    const reach=(r:number,h:number):[number,number,number]=>[x*r,h,z*r];
+    b.beam(black,reach(1.47,.45),reach(1.42,1.71),.156);
+    b.beam(brass,reach(1.49,.72),reach(1.44,1.61),.148);
+    b.beam(black,reach(1.42,1.71),reach(1.105,2.925),.13);
+    b.beam(steel,reach(1.434,1.79),reach(1.171,2.81),.115);
+    b.beam(amber,reach(1.571,.87),reach(1.552,1.33),.036,true);
+    for(const t of sides){
+      // Exhaust sockets for the four upper retrorockets.
+      b.add(new T.CylinderGeometry(.19,.254,.26,10),black,.92*s,2.36,.58*t);
+      b.add(new T.CylinderGeometry(.197,.205,.048,10),brass,.92*s,2.46,.58*t);
+      b.add(new T.CylinderGeometry(.134,.132,.02,10),iron,.92*s,2.48,.58*t);
+    }
   }
   const feet=new Panels();
   // Padded rear bulkhead and twin instrument rails leave the centre aisle clear.
@@ -536,7 +574,8 @@ export class Deployment {
     this.pod.visible = !!pod;
     if (pod) {
       this.pod.position.copy(pod.position);
-      this.feet.position.y=.34*T.MathUtils.smoothstep(landing?.clearance??(hook?26:0),4,26);
+      this.pod.rotation.y=pod.yaw??0;
+      this.feet.position.y=.34*T.MathUtils.smoothstep(pod.clearance??landing?.clearance??(hook?26:0),4,26);
       const angle = T.MathUtils.smoothstep(pod.open, 0, 1)*1.13;
       this.doors.forEach((leaf,i) => { leaf.rotation.y = sides[i]*angle; });
       const v = this.podMotion.sample(pod.position, time, pod.velocity);
