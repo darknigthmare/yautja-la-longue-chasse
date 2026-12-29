@@ -57,3 +57,22 @@
   .field>div:first-child,.field em{font-size:11px}
   .place .field button{min-height:31px;font-size:12px}
 }
+
+@media (max-width:479px),(max-width:620px) and (max-height:590px) {
+  section:has([data-hunt-gear]) .hunting.hunting,
+  section:has([data-hunt-other][aria-pressed=true]) .hunting.hunting {
+    bottom:max(155px,calc(146px + env(safe-area-inset-bottom)));right:8px;
+    width:calc(100% - 172px);max-width:250px;flex-wrap:wrap
+  }
+  .hunting.hunting button {min-height:44px;max-width:100%;font-size:12px;white-space:normal}
+}
+@media (min-width:480px) and (max-width:900px) and (min-height:591px) {
+  section:has([data-hunt-other][aria-pressed=true]) .hunting.hunting {bottom:282px}
+}
+
+@media (max-height:401px) {
+  section:has([data-hunt-health]) .telemetry {display:none}
+}
+@media (pointer:coarse),(max-width:900px) {
+  .place .field button {min-height:44px}
+}

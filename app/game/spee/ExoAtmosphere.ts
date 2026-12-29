@@ -349,7 +349,7 @@ export class ExoAtmosphere{
 
   /** Give every new material of the scene the shade of the clouds and the distance of the air. */
   adopt(root:T.Object3D,first?:(mesh:T.Mesh)=>void){
-    root.traverse(node=>{
+    root.traverseVisible(node=>{
       if(!(node instanceof T.Mesh))return;
       if(first&&!this.seen.has(node)){this.seen.add(node);first(node);}
       for(const m of [node.material].flat() as T.Material[])if(!aired.has(m)){aired.add(m);this.patch(m);}

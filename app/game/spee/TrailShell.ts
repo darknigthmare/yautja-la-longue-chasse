@@ -107,7 +107,7 @@ export function shell(build:Build,sea:boolean){
     neck.bone.rotation.z=(sway+.34*a.warn-.247*a.strike)*f-.36*a.down;
     jaw.bone.rotation.z=-.064-.55*a.warn-.12*a.strike-.18*a.down;
     b.bone.rotation.set(f*.057*a.stride*sin(a.gait),.038*cos(a.clock*2.1),
-      f*(.174*a.hurt+.115*a.warn-.199*a.strike+Math.min(.24,a.lift*.063)));
+      f*(.174*a.hurt+.115*a.warn-.199*a.strike+(a.breach?.pitch??Math.min(.24,a.lift*.063))));
     b.bone.position.y=.5+f*(sway+.021*a.stride*sin(2*a.gait))-(sea?.26:.171)*a.down;
   });
   return s.rig(sea?.32:.17,sea?'length':'tail');

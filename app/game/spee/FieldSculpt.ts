@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {clad} from './matter';
+import {FieldOutline} from './FieldOutline';
 
 export type Point=[number,number,number];
 export type Hinge={bone:T.Bone;index:number;at:Point};
@@ -12,7 +13,10 @@ export class FieldSculpt{
   private readonly shapes:T.BufferGeometry[]=[];
   readonly bones:T.Bone[]=[];
   readonly root=this.hinge([0,0,0]);
-  constructor(private detail=1,private readonly prepared?:T.BufferGeometry){}
+  private outline?:FieldOutline;
+  constructor(private detail=1,private readonly prepared?:T.BufferGeometry,outline=false){
+    if(outline&&!prepared)this.outline=new FieldOutline();
+  }
   hinge(at:Point,parent?:Hinge){
     const bone=new T.Bone(),index=this.bones.length;
     this.bones.push(bone);
@@ -35,6 +39,7 @@ export class FieldSculpt{
   }
   ball(j:Hinge,c:number,at:Point,r:Point,tilt=0,steps=11){
     if(this.prepared)return;
+    if(this.outline)return this.outline.oval(j,c,at,r,tilt);
     const n=Math.max(5,Math.round(steps*this.detail));
     const g=new T.SphereGeometry(1,n,Math.max(3,Math.floor(n*.61))).scale(...r);
     if(tilt)g.rotateZ(tilt);
@@ -42,6 +47,7 @@ export class FieldSculpt{
   }
   rod(j:Hinge,c:number,start:Point,end:Point,r:number,w=r,steps=7){
     if(this.prepared)return;
+    if(this.outline)return this.outline.rod(j,c,start,end,r,w);
     const v=vector(start),b=vector(end),d=v.distanceTo(b);
     if(d<1e-6)return;
     const g=new T.CylinderGeometry(w,r,d,Math.max(4,Math.round(steps*this.detail)));
@@ -54,6 +60,7 @@ export class FieldSculpt{
    * of the attachment, so the joint stays closed as it moves. */
   scale(j:Hinge,c:number,at:Point,r:Point,tilt:number,bank=0,yaw=0){
     if(this.prepared)return;
+    if(this.outline)return this.outline.oval(j,c,at,r,tilt,bank,yaw,true);
     const n=this.detail>.64?11:7;
     const g=new T.SphereGeometry(1,n,Math.round(n*.6)),a=g.attributes.position;
     for(let i=0;i<a.count;i++){
@@ -66,6 +73,7 @@ export class FieldSculpt{
   }
   block(j:Hinge,c:number,at:Point,size:Point,tilt=0,turn=0,bank=0){
     if(this.prepared)return;
+    if(this.outline)return this.outline.oval(j,c,at,[size[0]*.55,size[1]*.5,size[2]*.55],tilt,bank,turn);
     const g=new T.CylinderGeometry(.496,.55,1,8,1);
     g.rotateY(Math.PI/8).scale(...size).rotateX(bank).rotateZ(tilt).rotateY(turn);
     this.put(g.translate(...at),j,c);
@@ -73,6 +81,7 @@ export class FieldSculpt{
   /** Two-sided folded membrane. Give each side independent normals. */
   web(j:Hinge,c:number,base:Point,ribs:Point[]){
     if(this.prepared)return;
+    if(this.outline)return this.outline.web(j,c,base,ribs);
     const g=new T.BufferGeometry(),vertices:number[]=[],triangles:number[]=[];
     for(const face of [1,-1]){
       const root=vertices.length/3;
@@ -85,11 +94,13 @@ export class FieldSculpt{
   }
   band(j:Hinge,c:number,at:Point,r:number,w:number){
     if(this.prepared)return;
+    if(this.outline)return this.outline.band(j,c,at,r,w);
     const n=Math.max(6,Math.round(16*this.detail));
     this.put(new T.TorusGeometry(r,w,5,n).rotateY(Math.PI*.5).translate(...at),j,c);
   }
   finish(name:string,metal=.12){
-    const g=this.prepared??mergeGeometries(this.shapes);
+    const g=this.prepared??this.outline?.finish()??mergeGeometries(this.shapes);
+    this.outline=undefined;
     for(const shape of this.shapes)shape.dispose();
     this.shapes.length=0;
     if(!g.boundingSphere)g.computeBoundingSphere();

@@ -107,7 +107,7 @@ export function sortie(id,previous,inspect=()=>{}){
         tick({...ctrl,forward:d>9?1:d<8?-1:0,right:Math.sin(i*.027)*.45},action);
       else if(d>(id===1||id===2?5.28:4.94))tick(skirt(q,ctrl),action);
       else tick({...ctrl,forward:d>(scoped?4.42:4.65)?1:d<(scoped?3.81:3.92)?-1:0,
-        right:side*(scoped&&target?id>=5?.82:1:.8),sprint:scoped&&target||d<3.5||boss.warn>0},action);
+        right:side*(scoped&&target?id===5?.63:id>=6?.82:1:.8),sprint:scoped&&target||d<3.5||boss.warn>0},action);
     }
   }
   tick();

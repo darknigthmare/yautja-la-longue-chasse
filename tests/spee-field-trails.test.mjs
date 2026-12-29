@@ -129,5 +129,26 @@ test('SPEE · du premier scan au retour orbital, sans modifier la position ni la
     frames+=last.ticks;n++;
   }
   assert.equal(n,full?8:1);
-  assert.equal(frames,full?46999:4176);
+  assert.equal(frames,full?46903:4176);
+});
+
+test('Pelagos · la traversée du Léviathan avance sur les deux axes après le signal',()=>{
+  const leap=JSON.parse(readFileSync(new URL('../app/game/data/huntCourseV1.json',import.meta.url))).boss['ocean-leviathan'].leap;
+  const action={kind:'leap',x:7300,toX:7800,age:0};
+  const b={hp:40,z:11,depth:-14,memory:{signature:{action}}};
+  let above=false,below=false;
+  for(let i=0;i<100;i++){
+    action.age=i/60;
+    const frame=game.breach(b);
+    if(i===52)Object.assign(b,copy(b));
+    assert.ok(Math.abs(frame.z-b.z)<=25/(60*leap.flightSeconds)+1e-8);
+    if(action.age<=leap.warnSeconds)assert.equal(frame.z,11);
+    if(action.age>=leap.warnSeconds+leap.flightSeconds)assert.ok(Math.abs(frame.z+14)<.00001);
+    if(frame.pitch>.2)above=true;
+    if(frame.pitch<-.2)below=true;
+    b.z=frame.z;
+    b.memory.signature.action=action;
+  }
+  assert.ok(above&&below);
+  b.hp=0;assert.equal(game.breach(b),undefined);
 });

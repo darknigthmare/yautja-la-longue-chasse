@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {yautja} from './yautjaHunter';
+import {fieldHunterLOD} from './FieldHunterLOD';
 import {figures} from './FigureStream';
 import {animateHunter} from './models';
 import {stand} from './ExoMountView';
@@ -53,7 +54,9 @@ export function makeFigure(parent:T.Group,p:FigurePlan,attire?:Attire){
   root.name=p.name;parent.add(root);
   const foe=p.kind===exiled,person=p.ranged||foe||!!attire?.who;
   const beast=person?undefined:wanderer(p.kind,p.height,p.width);
-  const body=!person?undefined:foe?yautja(attire?.look??suit):human(attire?.who?.weapon==='precision'?'sniper':'marine',p.height);
+  const outfit=attire?.look??suit,outline=foe?fieldHunterLOD(outfit):undefined;
+  const personBody=!person||foe?undefined:human(attire?.who?.weapon==='precision'?'sniper':'marine',p.height);
+  let body=outline?.body??personBody,full:T.Group|undefined;
   let release:undefined|(()=>void),sole=0;
   const plate=new T.Mesh(new T.RingGeometry(.91,1,32).rotateX(-Math.PI/2),
     new T.MeshBasicMaterial({color:0xffae5c,transparent:true,opacity:.76,depthWrite:false,toneMapped:false}));
@@ -61,12 +64,14 @@ export function makeFigure(parent:T.Group,p:FigurePlan,attire?:Attire){
   if(beast)root.add(beast.mesh);
   if(body){
     root.add(body);body.rotation.y=-Math.PI*.5;
-    release=captured(body);
     if(foe)body.scale.setScalar(p.height/2.2);
-    else void dressHuman(body,p.id,skin=>{
-      release?.();release=captured(body);
-      sole=fitContact(body,skin,p.height);
-    },attire?.who??uniform(p));
+    if(personBody){
+      release=captured(personBody);
+      void dressHuman(personBody,p.id,skin=>{
+        release?.();release=captured(personBody);
+        sole=fitContact(personBody,skin,p.height);
+      },attire?.who??uniform(p));
+    }
   }
   const beam=p.ranged&&!attire?new T.Mesh(new T.CylinderGeometry(.012,.026,1,6).rotateX(Math.PI*.5),
     new T.MeshBasicMaterial({color:0xffb76e,toneMapped:false,transparent:true,opacity:.83,depthWrite:false})):null;
@@ -78,6 +83,16 @@ export function makeFigure(parent:T.Group,p:FigurePlan,attire?:Attire){
     root.visible=visible&&d<125;
     if(beam)beam.visible=false;
     if(!root.visible){previous=undefined;return;}
+    if(outline){
+      if(!full&&d<44&&figures.request({look:outfit},d*d)){
+        full=yautja(outfit);full.scale.setScalar(p.height/2.2);
+        release=captured(full);root.add(full);
+      }
+      const close=!!full&&d<(body===full?41:33);
+      outline.body.visible=!close;
+      if(full)full.visible=close;
+      body=close?full:outline.body;
+    }
     const foot=ground(a.x,a.z);
     const stride=past?Math.min(.4,distance(past,a)):0;
     previous={x:a.x,z:a.z};
@@ -125,10 +140,11 @@ export function makeFigure(parent:T.Group,p:FigurePlan,attire?:Attire){
   function dispose(){
     root.removeFromParent();body?.removeFromParent();
     if(beast){beast.mesh.geometry.dispose();beast.mesh.material.dispose();beast.mesh.skeleton.dispose();}
+    if(outline){outline.mesh.geometry.dispose();outline.mesh.skeleton.dispose();outline.mesh.material.dispose();}
     release?.();plate.geometry.dispose();plate.material.dispose();
     if(beam){beam.removeFromParent();beam.geometry.dispose();beam.material.dispose();}
   }
-  return {show,dispose,root,body};
+  return {show,dispose,root,get body(){return body;}};
 }
 export class FieldFigures{
   readonly root=new T.Group();
@@ -144,7 +160,7 @@ export class FieldFigures{
       const a=w.contacts[i],close=distance(pilot,a)<125;
       let body=this.group.get(p.id);
       if(!body&&close&&w.stamps.length+2>=p.enabled){
-        if(p.kind===exiled&&!figures.request({look:suit},distance(pilot,a)**2))continue;
+        if(p.kind===exiled)figures.request({look:suit},distance(pilot,a)**2);
         body=makeFigure(this.root,p);
         this.group.set(p.id,body);
       }

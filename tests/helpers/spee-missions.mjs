@@ -21,6 +21,7 @@ const {outputFiles}=await build({
     export {deployed,stage} from './trailState';
     export {trailAim,trailHand,trailTurn} from './trailSession';
     export {trailWeather,hazardBand} from './trailGround';
+    export {breach} from './trailBreach';
     export {advance} from './trailFight';
     export {distance,towards} from './fieldActors';
     export {trailTotals,trailStanding} from './trailRewards';

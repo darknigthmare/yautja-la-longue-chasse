@@ -5,35 +5,55 @@ import type {HydraVitals} from '../systems/hydraHeads';
 export type Skin={flesh:number;back:number;belly:number;plate:number;light:number;bone:number};
 export type Act={
   clock:number;gait:number;stride:number;warn:number;strike:number;hurt:number;down:number;
-  phase:number;heads?:HydraVitals;attack?:string|null;lift:number;
+  phase:number;heads?:HydraVitals;attack?:string|null;lift:number;breach?:{u:number;pitch:number};
 };
 export type Motion=(a:Act)=>void;
 const {sin,cos,PI}=Math;
 export const flanks=[-1,1] as const;
-export type Build={name:string;h:number;w:number;detail:number;prepared?:T.BufferGeometry};
+export type Build={name:string;h:number;w:number;detail:number;prepared?:T.BufferGeometry;outline?:boolean};
 export class Anatomy extends FieldSculpt{
   readonly moves:Motion[]=[];
   readonly body=this.hinge([0,.5,0],this.root);
   constructor(readonly skin:Skin,readonly build:Build){
-    super(build.detail,build.prepared);
+    super(build.detail,build.prepared,build.outline);
   }
   /** The protected width of the armoured biped runs across the
    * shoulders. On a tunneller it spans the armoured core. Trailing
    * feelers and flexible tails may extend behind it. */
   rig(metal=.16,axis:'length'|'front'|'tail'='length'){
     const mesh=this.finish(this.build.name,metal),{w,h}=this.build;
-    if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
-    const box=mesh.geometry.boundingBox!,span=box.getSize(new T.Vector3());
-    const v=h/span.y;
-    const u=axis==='front'?v:axis==='tail'?Math.min(v,w/(box.max.x+.491)):w/span.x;
-    mesh.scale.set(u,v,axis==='front'?w/span.z:Math.min(v,u*1.41));
-    mesh.position.x=axis==='front'?0:-u*(box.max.x+(axis==='tail'?-.491:box.min.x))*.5;
-    mesh.position.z=-mesh.scale.z*(box.max.z+box.min.z)*.5;
-    mesh.position.y=-v*box.min.y;
+    const light=this.build.outline&&!this.build.prepared?mesh.geometry:undefined;
+    let fine=light?undefined:mesh.geometry;
+    function fit(g:T.BufferGeometry){
+      mesh.geometry=g;
+      if(!g.boundingBox)g.computeBoundingBox();
+      if(!g.boundingSphere)g.computeBoundingSphere();
+      mesh.boundingSphere=g.boundingSphere!.clone();
+      mesh.boundingSphere.radius*=1.46;
+      if(mesh.boundingBox)mesh.computeBoundingBox();
+      const box=g.boundingBox!,span=box.getSize(new T.Vector3());
+      const v=h/span.y;
+      const u=axis==='front'?v:axis==='tail'?Math.min(v,w/(box.max.x+.491)):w/span.x;
+      mesh.scale.set(u,v,axis==='front'?w/span.z:Math.min(v,u*1.41));
+      mesh.position.x=axis==='front'?0:-u*(box.max.x+(axis==='tail'?-.491:box.min.x))*.5;
+      mesh.position.z=-mesh.scale.z*(box.max.z+box.min.z)*.5;
+      mesh.position.y=-v*box.min.y;
+    }
+    fit(mesh.geometry);
     const run=(a:Act)=>{for(const move of this.moves)move(a);};
-    return {mesh,run,dispose:()=>{
-      mesh.removeFromParent();mesh.geometry.dispose();mesh.skeleton.dispose();mesh.material.dispose();
-    }};
+    return {mesh,run,
+      get waiting(){return !fine;},
+      get detailed(){return mesh.geometry===fine;},
+      // Both skins use the same skeleton. A change of viewing distance
+      // must not interrupt a strike, a wound or a head turning to aim.
+      dress(near:boolean,skin?:T.BufferGeometry){
+        if(skin&&!fine)fine=skin;
+        const chosen=near?fine:light;
+        if(chosen&&chosen!==mesh.geometry)fit(chosen);
+      },
+      dispose:()=>{
+        mesh.removeFromParent();light?.dispose();fine?.dispose();mesh.skeleton.dispose();mesh.material.dispose();
+      }};
   }
   /** A muscular leg with an independently planted three-toed foot.
    * The forelimbs of the excavator carry hooked, reinforced digits. */
@@ -63,7 +83,8 @@ export class Anatomy extends FieldSculpt{
     }
     this.moves.push(a=>{
       const q=phase+a.gait,weight=(1-a.down)*a.stride;
-      const stroke=sin(q)*weight,step=Math.max(0,cos(q))*weight;
+      const glide=a.breach?sin(a.breach.u*PI):0;
+      const stroke=sin(q)*weight*(1-glide)+(.72-.15*front)*glide,step=Math.max(0,cos(q))*weight*(1-glide)+glide*.52;
       hip.bone.rotation.z=.51*stroke+.49*step+.47*a.down-.24*a.warn*front;
       knee.bone.rotation.z=-.89*step-.61*a.down+.35*a.strike*front;
       foot.bone.rotation.z=-.44*stroke+.36*step+.15*a.down;

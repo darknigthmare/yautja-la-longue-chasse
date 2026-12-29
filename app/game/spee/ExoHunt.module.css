@@ -154,3 +154,30 @@
 .book .alcoves h3{margin:0 0 5px;color:#ffdea4}
 .book .alcoves button{border:1px solid #9a8060;padding:8px 13px;color:#ffe1b6;background:#352319;min-height:44px;margin:9px 5px 0 0}
 .book .alcoves p:empty{display:none}
+
+/* Leave the six movement contacts under the left thumb. Keep both
+   groups in the DOM so switching size never detaches a held trigger. */
+.weapons,.gear {display:contents}
+.hud .other [data-hunt-gear] {display:none}
+@media (max-width:479px),(max-width:620px) and (max-height:590px) {
+  .hud .touch {
+    right:8px;bottom:max(9px,env(safe-area-inset-bottom));
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+    width:min(190px,calc(100% - 172px));
+  }
+  .hud .touch button,.hud .other button {min-width:0;height:44px;min-height:44px;overflow:hidden;font-size:10px;overflow-wrap:anywhere;line-height:1.04}
+  .hud .touch i {font-size:14px}
+  .hud .other {display:flex;gap:6px;bottom:max(118px,calc(104px + env(safe-area-inset-bottom)))}
+  .hud .other button {width:67px}
+  .hud .other [data-hunt-gear] {display:grid}
+  .touch[data-gear=true] .weapons,.touch[data-gear=false] .gear {display:none}
+  .other button[aria-pressed=true] {border-color:#7be8cd;color:#adffec}
+  .hud .centre,.hud:has([data-hunt-other][aria-pressed=true]) .centre {bottom:218px;width:min(280px,86vw)}
+}
+@media(max-width:620px) and (max-height:410px) {
+  .hud .centre,.hud:has([data-hunt-other][aria-pressed=true]) .centre {bottom:161px;max-width:40vw}
+}
+
+@media (pointer:coarse),(max-width:900px) {
+  .hud .touch button {min-width:0;overflow-wrap:anywhere;line-height:1.04}
+}

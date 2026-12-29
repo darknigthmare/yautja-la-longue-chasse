@@ -12,6 +12,7 @@ import type {FieldXY} from './fieldAtlas';
 import type {TrailPlan,Patrol} from './trailPlan';
 import {deployed,type Trail,type Leader,type Picket} from './trailState';
 import {timing} from './trailFight';
+import {breach} from './trailBreach';
 import {epithet,soldierSkin,trailLineage,unbloodedSuit} from './trailSpecies';
 import type {Act,BeastRig} from './TrailAnatomy';
 import {distinctForm,hasForm} from './TrailPatterns';
@@ -24,9 +25,9 @@ const main=(p:TrailPlan):Rule=>{
   return {...p.boss,y:0,id:'target',name:p.mission.targetName,ranged:human||foe,
     kind:human?'human':foe?'yautja':'beast'};
 };
-function create(root:T.Group,p:TrailPlan,q:Patrol|undefined,prepared?:T.BufferGeometry){
+function create(root:T.Group,p:TrailPlan,q:Patrol|undefined){
   const c=q??main(p),id=q?epithet(c.species):p.mission.id;
-  const rig=distinctForm(id,{name:c.name,w:c.width,h:c.height,detail:q?.65:1,prepared});
+  const rig=distinctForm(id,{name:c.name,w:c.width,h:c.height,detail:q?.65:1,outline:true});
   let model:ReturnType<typeof makeFigure>|undefined,l:Lineage|undefined;
   const g=new T.Group();
   g.name=c.name;
@@ -87,10 +88,19 @@ class PlayerForm{
     const thermal=vision==='heat'&&'thermal' in a?a.thermal:1;
     const tinting=readsBodies(vision)&&live,angle=this.yaw;
     if(this.rig){
+      // A closer camera spends more geometry. The two thresholds
+      // retain the back skin for a fast turn at the edge of a cell.
+      const star=!this.tempo,range=star?43:23;
+      const far=range+Math.max(9,c.height*4);
+      const near=d<(this.rig.detailed?far:range);
+      const fine=this.rig.waiting&&d<far+9?figures.statue({
+        cast:star?p.mission.id:epithet(c.species),style:'beast',detail:star?1:.65
+      },d*d):undefined;
+      this.rig.dress(near,fine?.[0]);
       this.node.position.set(a.x,y,a.z);this.node.rotation.y=angle;
       const act:Act={clock:now,gait:this.gait,stride:this.stride,warn,strike,hurt,down,
         phase:a.hp/c.max<=.25?3:a.hp/c.max<=.6?2:1,heads:'heads' in a?a.heads??undefined:undefined,
-        attack:key,lift:high};
+        attack:key,lift:high,breach:'memory' in a?breach(a):undefined};
       this.rig.run(act);
       const mat=this.rig.mesh.material;
       if(tinting)mat.emissive.setHex(heat(vision,a)).multiplyScalar(thermal*.73);
@@ -158,18 +168,7 @@ export class TrailForces{
       const q=p.force[i],released=q?deployed(p,t,q):t.entry!==null;
       let body=this.cast.get(i);
       if(!body&&r<127&&(released||r<64)&&(!made||r<13)){
-        if(q?.kind==='yautja'||!q&&t.mission==='volcano-bad-blood'){
-          const look=unbloodedSuit(q?.species??p.boss.species);
-          if(!figures.request({look},r*r))continue;
-        }
-        const id=q?epithet(q.species):p.mission.id;
-        let prepared:T.BufferGeometry|undefined;
-        if(hasForm(id)){
-          const batch=figures.statue({cast:id,style:'beast',detail:q?.65:1},r*r);
-          if(!batch)continue;
-          prepared=batch[0];
-        }
-        body=create(this.root,p,q,prepared);made=true;
+        body=create(this.root,p,q);made=true;
         this.cast.set(i,body);
       }
       body?.display(a,now,dt,vision,pilot,floor,p,life,released);

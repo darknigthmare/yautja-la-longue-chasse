@@ -33,7 +33,7 @@ export function TrailBearing({read:r,act,sign}:{read:TrailStatus;act:(v:'interac
       n.toFixed(n>=100?0:1).replace('.',',')+' m'}</div>
     <div>{r.title}</div>
     {r.health!==undefined&&r.health>0&&<div className={styles.life}>
-      {r.target!==r.title&&<span>{r.target}</span>}<progress aria-label={r.target} max={1} value={r.health}/>
+      {r.target!==r.title&&<span>Proche · {r.target}</span>}<progress aria-label={r.target} max={1} value={r.health}/>
     </div>}
     <em>{r.alert??r.note}</em>
     {r.action&&<button data-trail-action={r.action} onClick={e=>{act(r.action!);e.currentTarget.blur();}}>

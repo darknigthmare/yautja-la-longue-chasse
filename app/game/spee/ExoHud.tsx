@@ -105,6 +105,9 @@ export function ExoHud({trail,sign,field,visor,companion,skip,rites,reserve,aren
   const survey=field&&!tunnel&&!reading&&!wrist?.open?field:undefined;
   const campaign=trail&&sign&&!tunnel&&!reading&&!wrist?.open?trail:undefined;
   const trailPanel=campaign&&sign&&<TrailBearing sign={sign} read={campaign} act={v=>v==='scan'?hunter?.('scan'):act('interact')}/>;
+  // Keep the four signs clear of the pad and of the blurred
+  // instrument panels, which would otherwise trap their position.
+  if(campaign?.ritual)return <section aria-label="Rite de la prise" data-exo-body={b.id}>{trailPanel}</section>;
   const course=onFoot&&!tunnel&&fieldAtlas(b)?.locate(e)?.site.lanes;
   const grip=course&&!leap?.phase&&!reading&&!hunt?.trophy&&findGrip(e,b);
   const plain=!course&&!survey&&!busy&&!reserve&&!arena&&!clash&&!home&&!(mission?.here&&mission.step!=='avenge'&&mission.step!=='report');
@@ -130,13 +133,11 @@ export function ExoHud({trail,sign,field,visor,companion,skip,rites,reserve,aren
     data-exo-accesses={tunnel&&networkCount(tunnel.local)||undefined} data-exo-slide={slide} data-exo-linked={joined} data-exo-sections={tunnel?.site.sections} data-exo-blocked={blocked}
     data-exo-altitude={e.altitude} data-exo-ground={ground} data-exo-lat={e.lat} data-exo-lon={e.lon} data-exo-heading={e.heading}>
     {climate&&onFoot&&<ClimateEdge climate={climate}/>}
-    {/* The blurred instrument panel creates a containing block for fixed descendants. */}
-    {campaign?.ritual&&trailPanel}
     <div className={base.mission+' '+css.place} data-region-walk={street?.road&&!reading||undefined} data-civic-strip={street?true:undefined}>
       <div className={base.eyebrow}>{b.kind==='moon'?'Lune':'Planète'} · {phaseName[phase]}</div>
       <h2>{b.name}</h2>
-      {!campaign?.ritual&&trailPanel}
-      {course&&!reading&&!campaign?.ritual&&(grip||e.perch)&&<div className={css.field} data-grip={e.perch?.mode??'reach'}>
+      {trailPanel}
+      {course&&!reading&&(grip||e.perch)&&<div className={css.field} data-grip={e.perch?.mode??'reach'}>
         <div>{e.perch?.mode==='swim'?('Nage · '+Math.max(0,fieldAtlas(b)!.sites[0].origin.level-ground-e.perch.lift-1.69).toFixed(1)+' m sous l’eau'):
           clinging(e)?e.perch?.mode==='swing'?'Balancement':'Escalade':e.perch?.mode==='deck'?'Passage haut':e.perch?.mode==='drop'?'Chute':'Prise à portée'}</div>
         <em>{e.perch?.mode==='swim'?'Avancer en visant le fond pour plonger. Relâcher pour remonter.':

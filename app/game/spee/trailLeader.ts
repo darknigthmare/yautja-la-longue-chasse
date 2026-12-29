@@ -5,6 +5,7 @@ import {isHuntCourseMissionV1} from '../systems/huntCourseV1';
 import {disabledHydraAttacks} from '../systems/hydraHeads';
 import {fieldX,FIELD_SCALE as U} from './fieldAtlas';
 import {courseX} from './fieldLanes';
+import {breach} from './trailBreach';
 import {distance,lineClear,towards} from './fieldActors';
 import {advance,aim,fire,hurt,type TrailFrame} from './trailFight';
 import {clamp,deployed,dt,HZ} from './trailState';
@@ -163,7 +164,7 @@ export function leader(f:TrailFrame,feet:Footing){
   if(s?.takesAttack){
     b.move=null;b.dash=b.warn=0;
     if(s.body){
-      const x=clamp(fieldX(s.body.x),p.boss.lo,p.boss.hi),z=b.depth;
+      const x=clamp(fieldX(s.body.x),p.boss.lo,p.boss.hi),z=breach(b)?.z??b.depth;
       if(Math.abs(x-b.x)>.01)b.face=towards(b,{x,z});
       // Under sand and in a leap the body may cross low scenery. At
       // emergence retain the last valid footprint if the centre is solid.

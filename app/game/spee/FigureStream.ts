@@ -93,9 +93,19 @@ export class FigureStream{
         w.onmessageerror=()=>{if(this.worker===w)this.abort();};
         w.onerror=e=>{e.preventDefault();if(this.worker===w)this.abort();};
       }
-      this.timeout=setTimeout(()=>this.abort(),30000);
+      this.watch(job,6);
       this.worker!.postMessage(order(job.subject));
     }catch{this.abort();}
+  }
+  /** A cold GPU or a suspended tab can block the main loop for longer
+   * than the whole watchdog. Give pending worker replies a turn between
+   * checks. Six live turns still retire a genuinely stuck worker. */
+  private watch(job:Job,turns:number){
+    this.timeout=setTimeout(()=>{
+      if(this.active!==job)return;
+      if(turns===1)this.abort();
+      else this.watch(job,turns-1);
+    },5000);
   }
   private accept(packet:Response){
     clearTimeout(this.timeout);

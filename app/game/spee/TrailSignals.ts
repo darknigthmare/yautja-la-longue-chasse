@@ -4,6 +4,7 @@ import type {TrailPlan} from './trailPlan';
 import {deployed,type Trail} from './trailState';
 import {trailWeather} from './trailGround';
 import {timing} from './trailFight';
+import {breach} from './trailBreach';
 
 const {sin,cos,PI}=Math;
 const cold=0x65e5ff,pulse=0x88ffe0,ember=0xff7943,honey=0xffd469;
@@ -62,6 +63,26 @@ export class TrailSignals{
     const floor=(x:number,z:number)=>site.height(x,z)-site.origin.level;
     const b=t.boss,ground=floor(b.x,b.z);
     const pulseWave=.5+.5*sin(now*7);
+    const leap=breach(b);
+    if(leap&&leap.u>0){
+      const onWater=ground<-.07||!!weather?.water.some(w=>b.x>=fieldX(w.x)&&b.x<fieldX(w.x+w.width));
+      const release=leap.u<1,phase=release?leap.u:leap.impact;
+      const color=release||onWater?0xa9dce6:0xb5a082;
+      const height=release?ground+b.lift:Math.max(0,ground);
+      const pulse=release?1:.9*(1-phase);
+      if(!release)this.arc.add(color,b.x,height+.06,b.z,.49+2.7*phase);
+      for(let i=0;i<46;i++){
+        const s=(.633*i)%1,theta=2.4*i;
+        const r=release?Math.min(1,phase*6)*(.25+.76*s):.61+phase*(2.06+.9*s);
+        const fall=release?phase*(s*1.63+.8):0;
+        const y=height+(release?.22*s-fall:.1+Math.sin(phase*PI)*(.45+s));
+        const x=b.x+r*cos(theta)-fall*cos(b.face),z=b.z+r*sin(theta)-fall*sin(b.face);
+        if(y<floor(x,z))continue;
+        const size=pulse*(.014+.026*s);
+        this.glow.add(color,x,y,z,size,size*(release?2.45:1.55),size);
+        if(!release&&i%3===0)this.mist.add(color,x,y,z,.27,.11+.16*phase,.22);
+      }
+    }
     if(b.buried){
       this.arc.add(honey,b.x,ground+.066,b.z,p.boss.width*.48);
       for(let i=0;i<23;i++){

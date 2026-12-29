@@ -201,6 +201,14 @@ En orbite stable au-dessus d’**Oseris-IV**, ouvre **1** puis choisis **Engager
 
 À partir de Naraka-Delta, chaque mandat demande six prises et deux récupérations avant le combat final. **Retour au clan** rappelle les scores, les marques et l’honneur. La première prise de chaque monde est exposée au hangar. Rejouer peut améliorer la qualité et le record. Le rang exige toujours ses épreuves. Aux Forges, le permis et le rang Blooded permettent de réclamer le Skimmer après le retour de Serekh-9. Le clan vérifie l’identité et la date de la prise avant la remise.
 
+#### Reprise au milieu du combat
+
+Le relief et les silhouettes proches restent visibles pendant la préparation des détails. Le Léviathan emploie d’abord une peau de 5 630 triangles. La peau à 17 522 triangles se pose sur les mêmes articulations. Elle reste en mémoire quand on se retourne. En combat rapproché, le passage du modèle léger au modèle détaillé se fait à 43 m pour une grande proie articulée et à 23 m pour les animaux de patrouille. La distance de retour au modèle léger dépasse ce seuil d’au moins neuf mètres pour éviter les bascules à répétition.
+
+Sur le récif, le Léviathan prévient le chasseur durant 0,45 s avant de bondir. L’arc de 0,9 s atteint 3,83 m au-dessus du terrain. Le mouvement latéral commence au départ du saut. La direction du corps suit la montée puis la descente. Le nuage d’impact dépend du sol et de la présence d’eau. Les durées et la hauteur viennent de la [fiche d’attaque](../../app/game/data/huntCourseV1.json).
+
+Sur petit écran, **Outils** donne accès au voile, aux visions, aux pièges et au carnet. **Armes** ramène aux commandes de combat. **Second** alterne entre les deux usages de l’arme. Pendant le rite, le pavé de déplacement et les armes laissent la place aux quatre gestes.
+
 #### Sources et limites
 
 Les [ordres du jeu](../../app/game/data.ts), les [plans](../../app/game/systems/worldBlueprints.ts) et les [destinations](../../app/game/systems/planetaryDestinationsV1.ts) fixent les associations de la [fiche V3.4](SPEE_Reserves_V34.md). Les règles de combat partagent les [phases des chefs](../../app/game/systems/huntSystems.ts), leurs [attaques propres](../../app/game/systems/expansionBossSignaturesV1.ts), les [dangers](../../app/game/systems/huntCourseV1.ts), le [rite](../../app/game/systems/trophyRitual.ts) et le [calcul de l’honneur](../../app/game/systems/honorProgressionV166.ts). Les vingt-quatre indices et les quatorze objets se rapportent aux huit mandats de ce registre.
@@ -242,7 +250,9 @@ Les silhouettes articulées, leurs volumes en profondeur et les huit trophées e
 | Chargement à distance | Sur la piste d’initiation, le décor et les deux porteurs passent ensemble de 28 702 à 174 triangles au loin. La cour reste prête dans toutes les directions. |
 | Registre | 120 régions, dont 40 couvertes. 152 616 sondages tous les 20 cm au plus. Contrôle de la caméra dans le passage, du seuil, des deux voies et des positions après déplacement de l’origine flottante. |
 | Oseris-II | Dans Chromium, inscription de la voie haute, survol, descente, pose, sortie à pied, sept étapes, retour à bord, rapport en orbite et ouverture de la deuxième région. |
-| Chasses du registre | Huit retours victorieux en 46 999 pas de simulation au sol. Le [journal d’essai](../../tests/fixtures/spee-chasses-v34.json) contient 24 indices, 14 récupérations, 41 prises secondaires, 3 consoles et 48 gestes. Ces huit parcours rapportent ensemble 4 451 marques et 3 161 points d’honneur. |
+| Chasses du registre | Huit retours victorieux en 46 903 pas de simulation au sol. Le [journal d’essai](../../tests/fixtures/spee-chasses-v34.json) contient 24 indices, 14 récupérations, 41 prises secondaires, 3 consoles et 48 gestes. Ces huit parcours rapportent ensemble 4 451 marques et 3 161 points d’honneur. |
+| Reprise en combat | Dans Chromium à 960 × 564 sur processeur, le premier rendu du Léviathan demande 41 programmes graphiques contre 152 lors de la mesure initiale. La tenue de l’adversaire de Cinder-12 et les deux peaux du Léviathan apparaissent sans abandon du calcul en arrière-plan. Les tests parcourent 13 anatomies et 9 tenues. |
+| Petits écrans | Quinze formats de 320 × 568 à 1 180 × 736. Les commandes visibles dans la rencontre avec Vey restent dans le cadre. Le contrôle vérifie les rectangles, le centre tactile et le débordement des textes dans chaque mode. |
 | Rite de Vey | Dans Chromium, quatre gestes au clavier et deux par les boutons du jeu. Contrôle du centre de chaque bouton de 320 à 1 180 px de large, en portrait et en paysage. |
 | Mur des trophées | Essai en soute avec 76 prises. Le passage de quatre à six alcôves coûte 120 marques. Après rechargement, les 72 supports et le porteur attribué restent disponibles. |
 

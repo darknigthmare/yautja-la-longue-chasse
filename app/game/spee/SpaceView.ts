@@ -266,7 +266,7 @@ export class SpaceView {
     if(this.exo&&(this.landed||!below||this.exoKey!==this.groundKey(log!))){this.exo.dispose();this.exo=undefined;this.landed=false;this.closing=0;}
     this.closing=below?this.closing+dt:0;
     if(below&&!this.exo&&this.closing>1.5){this.exo=new ExoView(this.world);this.exoKey=this.groundKey(log!);}
-    else if(below)this.exo?.warm();
+    else if(below)this.exo?.warm(dt);
     if(!log||!this.world.fit(dt))return;
     if(log.boarding){
       const w=courier(log);

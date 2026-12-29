@@ -5,6 +5,7 @@ import {SoilImpactView} from './SoilImpactView';
 import {ExoEventView} from './ExoEventView';
 import {ExoWrathView} from './ExoWrathView';
 import {Slim} from './Slim';
+import {SurfacePrograms} from './SurfacePrograms';
 import {ExoMissionView,kneel} from './ExoMissionView';
 import type {TitanView} from './ExoTitanView';
 import {climbPose,layAgainst} from './ExoClimb';
@@ -120,7 +121,7 @@ export class ExoView{
   private readonly instruments:PlanetConsole;
   private readonly drive=new Deployment(this.scene);
   private readonly spray=new Spray(1200);
-  private warmed=false;
+  private readonly programs=new SurfacePrograms();
   private readonly hunter:T.Group;
   private taking?:{run:string;model:T.Group};
   private readonly combat=new ExoCombatView();
@@ -263,7 +264,6 @@ export class ExoView{
     this.aim.material.color.setHex(e.alert>5?0xffae5f:0x72ffeb);
   }
 
-  /** Compiles the surface ahead of the first picture, under the state of a real one. */
   private workAt({rites,hunt}:ExoHuntSession,chart:ExoChart){
     const g=rites?.gesture(),t=g&&hunt.save.takes.find(v=>v.id===g.body);if(!t)return;
     const at=chart.position(g.hold??rites!.placeOf(t)),{laid}=this.life;
@@ -271,14 +271,16 @@ export class ExoView{
     if(laid.id===t.id&&!g.hold)at.addScaledVector(laid.head,siteOf(g.rite));
     return at;
   }
-  warm(){
-    if(this.warmed)return;
-    const {renderer}=this.world,{toneMapping}=renderer,shadows=renderer.shadowMap.enabled;
-    this.warmed=true;
+  /** In orbit only the next approach gets spare frames. Do not warm
+   * the entire city, arena and bestiary on every landing. */
+  warm(dt:number){
+    const {renderer}=this.world,{toneMapping,shadowMap}=renderer,{enabled,type}=shadowMap;
     try{
-      renderer.toneMapping=T.ACESFilmicToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
-      this.air.adopt(this.scene,shadowed);renderer.compile(this.scene,this.camera);
-    }finally{renderer.toneMapping=toneMapping;renderer.shadowMap.enabled=shadows;}
+      renderer.toneMapping=T.ACESFilmicToneMapping;shadowMap.enabled=true;shadowMap.type=T.PCFShadowMap;
+      this.programs.step(renderer,this.camera,this.scene,false,dt,()=>[
+        this.ground.mesh,this.rain.mesh,this.grains.mesh,this.grass.root,this.combat.root,this.hunter,this.craft,
+      ],batch=>this.air.adopt(batch,shadowed));
+    }finally{renderer.toneMapping=toneMapping;shadowMap.enabled=enabled;shadowMap.type=type;}
   }
 
   /** Metres per second under the feet, as drawn. A ground laid again under the hunter is no step. */
@@ -705,7 +707,6 @@ export class ExoView{
       if(session&&chart&&foot&&!bike&&!e.underground)this.tech.update(hunt!,{chart,surface,feet,camera:c,hunter:this.hunter,combat:this.combat,first:this.world.firstPerson,yaw,dt,time:f.time,
         places:this.life.places,hoist:this.life.hoist,ship:e.ship?chart.position(e.ship):undefined,world:{system:f.systemId,body:b.id},still:this.world.still.matches});
       else this.tech.hide();
-      // Blades, bolt and blood are hidden on arrival. Build their shaders now, not at the first shot.
       air.key.castShadow=cast;
       air.follow(pos.clone().add(new T.Vector3(0,Math.min(h,160),0)));
       const yawOf=chart?chart.yaw(e,bearing):bearing;
@@ -721,7 +722,9 @@ export class ExoView{
       this.veil.update(weather,climate.tint,yawOf,pos.y,this.tone,f.time,dt,blown&&!masked);
       renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
       air.adopt(this.scene,shadowed);
-      if(!this.warmed){this.warmed=true;renderer.compile(this.scene,c);}
+      this.programs.step(renderer,c,this.scene,true,dt,()=>[
+        this.combat.root,this.gadgets.root,this.rain.mesh,this.grains.mesh,this.grass.root,
+      ],batch=>air.adopt(batch,shadowed));
       this.slim.update(c,size.y*renderer.getPixelRatio(),[this.hunter,this.craft,this.banned.root,this.party.root,this.arena.root,this.clash.root,this.city.root,this.prey.root,this.life.mounts.root,this.life.hounds.root,this.camps.root,this.missions.root,this.tech.root,this.gadgets.root,this.combat.root]);
       renderer.clearDepth();
       const restore=bike&&this.world.firstPerson?gripsOnly(this.hunter,bike):undefined;
@@ -740,6 +743,7 @@ export class ExoView{
   }
 
   dispose(){
+    this.programs.dispose();
     disposePrize(this.taking?.model);this.fields.dispose();this.rig?.dispose();this.visor.dispose();this.sight.dispose();this.race.dispose();this.mooring.dispose();
     this.spray.dispose();this.air.dispose();this.fire.dispose();this.trail.dispose();this.ruins.dispose();this.veins.dispose();this.camps.dispose();this.missions.dispose();this.events.dispose();this.wrath.dispose();this.cities.dispose();this.combat.dispose();this.rites.dispose();this.tech.dispose();this.banned.dispose();this.party.dispose();this.arena.dispose();this.clash.dispose();this.city.dispose();this.speeder.dispose();this.convoy.dispose();this.prey.dispose();this.instruments.dispose();this.drive.dispose();this.life.mounts.dispose();this.life.hounds.dispose();this.life.dispose();this.leap.dispose();this.sky.dispose();
     for(const root of [this.scene]){
