@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 10322,
-  "bytes": 3703241796,
+  "files": 10327,
+  "bytes": 3703270583,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -11315,23 +11315,23 @@
     },
     {
       "path": "app/game/spee/CivicPanel.module.css",
-      "bytes": 9704,
-      "sha256": "09db9254f871a62a5fe3786a55f65e6d51ecd2aea0ce49a8974eadbf84a9b134"
+      "bytes": 9719,
+      "sha256": "518b2252d5b7f25113a9cfaf24a3968b7e85e6c47321ee8abf3f1a23fc0f9797"
     },
     {
       "path": "app/game/spee/CivicPanel.tsx",
-      "bytes": 14794,
-      "sha256": "cf1663a00bc6acc6b4e20dbc4f060df5066f185fcb69b6c80ba6ec6a31e8a59a"
+      "bytes": 15166,
+      "sha256": "315c30479715669dc1fcef2c5e3f3d8af3ade0785ce260d58d67a37a8e822a83"
     },
     {
       "path": "app/game/spee/CivicSession.ts",
-      "bytes": 6920,
-      "sha256": "172bc007667fdbd1a7823322adbf85c28bb0a97effa6f20d45398f54e971fa97"
+      "bytes": 8094,
+      "sha256": "b0714f11f7efd59ac3c60e702e31a669aa024512522526b412fe2e3e315b7b5a"
     },
     {
       "path": "app/game/spee/CivicView.ts",
-      "bytes": 11899,
-      "sha256": "da56b3c55c93a6ffaa48f96725f78f8a2be348024a888fef1d54db5356b76143"
+      "bytes": 11649,
+      "sha256": "b771c388c88aa42187d28419cc3fd7395c413f8604be61c0ef117068f59cd19b"
     },
     {
       "path": "app/game/spee/ClanCalls.module.css",
@@ -11382,6 +11382,16 @@
       "path": "app/game/spee/Cockpit.ts",
       "bytes": 14055,
       "sha256": "755bc4667ff53d5890a8118c4ef42b125a802b96ecfcb47476afe58510eabe1a"
+    },
+    {
+      "path": "app/game/spee/CommissionPanel.module.css",
+      "bytes": 4932,
+      "sha256": "73cf392000e2f0494e7f6cac32f2254f7b0b487e95e49289dd1beb9f432db656"
+    },
+    {
+      "path": "app/game/spee/CommissionPanel.tsx",
+      "bytes": 9131,
+      "sha256": "82cbcdc1880229acb7f16128e2d98f98f8f5f1b33cc304849c1d142b66cdccf3"
     },
     {
       "path": "app/game/spee/CourierView.ts",
@@ -11825,8 +11835,8 @@
     },
     {
       "path": "app/game/spee/ExoView.ts",
-      "bytes": 48398,
-      "sha256": "8b98fd147e9f2361072c83f6755f586e72e3ebd22c7ac8d49bc3da5777ffda04"
+      "bytes": 48805,
+      "sha256": "385f2be73ad28da00d57e9838f344187abfbfe2d3c6a15b1735a6bb34987f1af"
     },
     {
       "path": "app/game/spee/ExoWarView.ts",
@@ -11845,8 +11855,8 @@
     },
     {
       "path": "app/game/spee/Expedition.ts",
-      "bytes": 162507,
-      "sha256": "5c9898d1efe48e2c6fae8f4b6d3a685ac516067f0ad0837271b75fad18b7f7f7"
+      "bytes": 162531,
+      "sha256": "22fe762c4a2daff8e2b8681b4a95c73c5939f92b8f30177004435bbb0173d0fe"
     },
     {
       "path": "app/game/spee/ExpeditionAtlas.module.css",
@@ -11950,13 +11960,13 @@
     },
     {
       "path": "app/game/spee/HomeHud.tsx",
-      "bytes": 3470,
-      "sha256": "1e099afcefa96570af0482f818a079bc2b3794601dda65c3da86a47134b4fcdc"
+      "bytes": 3668,
+      "sha256": "e54676a0293957bf010e341f3af1b6dd38b05fad9315c7e7e03a1c2508c55522"
     },
     {
       "path": "app/game/spee/HomeView.ts",
-      "bytes": 13252,
-      "sha256": "cb9f9840c118b4569f23df007cdb0a8e7b04227fbaa1c95172f9bf0f291aebd8"
+      "bytes": 13383,
+      "sha256": "2a543a0ce625e909bacdf59ccfb606ba6884bf05464e1bed1ff6391369ab20af"
     },
     {
       "path": "app/game/spee/HonorPage.module.css",
@@ -12225,13 +12235,13 @@
     },
     {
       "path": "app/game/spee/RegionalPanel.tsx",
-      "bytes": 19601,
-      "sha256": "2aeddeb6092c2787540288779b08c51156db9ecaeea79e70681b78ae327b47d1"
+      "bytes": 19730,
+      "sha256": "4e6a820dabe916db83cf66d7dc50b40378b3c8a05e8c66f9b23dd2a61868b871"
     },
     {
       "path": "app/game/spee/RegionalSession.ts",
-      "bytes": 5324,
-      "sha256": "046caad18185cf34b536fddd1c3485989e7db1b95bfebd0853c6e2fe23ef8ace"
+      "bytes": 5480,
+      "sha256": "de64b93a32e769a4edde129fef252a7789c594fb68d5a69714776f999c2ec5ca"
     },
     {
       "path": "app/game/spee/RemoteCamera.ts",
@@ -12512,6 +12522,11 @@
       "path": "app/game/spee/StationInteriorView.ts",
       "bytes": 6340,
       "sha256": "12562185f6b85b3efe76f9e0430cdf232789e063c01663bd81eaac3a02a7b57e"
+    },
+    {
+      "path": "app/game/spee/StreetCamera.ts",
+      "bytes": 2748,
+      "sha256": "5b2a8a27c08b90d86c79fddefcfc2eb9e6e86a9eb28bf42058bdd514c0e62614"
     },
     {
       "path": "app/game/spee/StreetFleet.ts",
@@ -12842,6 +12857,16 @@
       "path": "app/game/spee/civicCamera.ts",
       "bytes": 2819,
       "sha256": "7b6c8920ba0b7a82210c25319f7bd5663f5ddcdb18a386e06634a51c0ea5f2e3"
+    },
+    {
+      "path": "app/game/spee/civicCast.ts",
+      "bytes": 1430,
+      "sha256": "bdb138a8bc2d0ba649a6bd5beeaf63a06cfa5c998783343fc72651978b9ccd29"
+    },
+    {
+      "path": "app/game/spee/civicContracts.ts",
+      "bytes": 3767,
+      "sha256": "98369d59f98ac68974446922786fb661e559ed35b3e66b9a86ea232113fcf2a9"
     },
     {
       "path": "app/game/spee/civicCostumes.ts",
@@ -13830,8 +13855,8 @@
     },
     {
       "path": "app/game/spee/exoHomeSession.ts",
-      "bytes": 4554,
-      "sha256": "db17abea589c7988b84533e1e72d80f2e1eb8e1114b673e01c326b5cd2ff7742"
+      "bytes": 4613,
+      "sha256": "30eedcfa3ec8f8bd9c32a84dbb069a671e5293d3ab912aa19bbaa6bb295403a2"
     },
     {
       "path": "app/game/spee/exoHonor.ts",
@@ -14795,8 +14820,8 @@
     },
     {
       "path": "app/game/spee/regionalGuide.ts",
-      "bytes": 9183,
-      "sha256": "06551ebaf2890cf8108acd7824321ba4fe180f036b59a6c9a6dc556d55b95053"
+      "bytes": 10286,
+      "sha256": "5792024e417b1d1e32d12f834a0d48e0a557c2d6dbedd4ca8e65bd096a9a23cc"
     },
     {
       "path": "app/game/spee/regionalHouse.ts",
@@ -14830,8 +14855,8 @@
     },
     {
       "path": "app/game/spee/regionalResidence.ts",
-      "bytes": 9893,
-      "sha256": "2a54021b1014c05f03dbb7a5b39dfd43e34c0a772ec3fc6af1dc3e4b802de940"
+      "bytes": 9980,
+      "sha256": "052a39c2b86d7a681f4a86f7c2fa773517f68bc54bcd5510cfab622d62ad5d4e"
     },
     {
       "path": "app/game/spee/regionalScenery.ts",
@@ -14855,8 +14880,8 @@
     },
     {
       "path": "app/game/spee/regionalTravels.ts",
-      "bytes": 16786,
-      "sha256": "e74fe0d5ff11534aaff9812df5e3231187ab3f5083a11c41bcb210dc730ac70c"
+      "bytes": 19960,
+      "sha256": "722b82ae8b21c301ed139b454ca2f3731f20c03b5f5c1a0816e1f772adb8b5dc"
     },
     {
       "path": "app/game/spee/regionalVisitors.ts",
