@@ -17,3 +17,7 @@
 	path = .external-sources/Terrain3D
 	url = https://github.com/TokisanGames/Terrain3D.git
 	update = none
+
+[submodule ".ai-tools/agent-sprite-forge/upstream"]
+	path = .ai-tools/agent-sprite-forge/upstream
+	url = https://github.com/0x0funky/agent-sprite-forge.git
