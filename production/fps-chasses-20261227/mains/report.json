@@ -1,0 +1,1614 @@
+{
+  "scope": "Études du rendu de chasse avec équipement, cadrage et valeurs HUD préparés.",
+  "browser": "154.0.8037.57",
+  "sources": {
+    "scripts/qa-fps-fingers-20261227.mjs": "40b1220e00ca2cecf8390358a56236d21c9fd6d9f92262e3a49a5af3c70cfba2",
+    "app/game/data/fpsGripHandArtV1.json": "a346a9be90436bc28e0ae6880e6b77479fcf65e52a8e5138944ec2072423e051",
+    "app/game/fps/fpsHandsV1.ts": "bacdf07542ff1e41361204b33a30d0836f6ec71039a223caf86321b34448c1ec",
+    "app/game/fps/fpsGripGestureV1.ts": "d46b9debfef5c05aa352cca83cd6c9b73421aab1e19974b3dc3395a9cd3ab681",
+    "app/game/fps/fpsFingerPoseV1.ts": "c43c609b1505a5d7fc92719d85e6e1786d70b3caebeeedb8c1f45dd32ab0e932",
+    "app/game/fps/fpsFingerRigV1.ts": "2225c6b7bb536d7d62721a4e7f34e00640d8274a5b51797b498532ede48e32b8",
+    "app/game/fps/fpsHandAssetsV1.ts": "7700313a0be968168c10a8fbe4dcf24a764f87be750ba96126eb0a642ee2e488",
+    "app/game/fps/fpsGripProfilesV1.ts": "cc8d4b110848cdd25ce6d6b97b446a6ce4aae02aad376bcf57ec56d415f82706",
+    "app/game/fps/fpsGripHandArtRegistrationsV1.ts": "d4de99f33f46e30444b103b59df524afb359a88c1255031ab3b6a1abebe81d16"
+  },
+  "assets": {
+    "public/game/backgrounds/jungle-depth-v4.webp": "d50bd065c9cb3f7ee745e58ee94976b090f43df975e90c2eea87f0c574690241",
+    "public/game/assets/fps/terrain-v1/surface.png": "eb91eb63af071be87aeb0d631daec7b840059a58d2425e7b83dd513db366afd0",
+    "public/game/assets/fps/hands-v1/classic-arms.png": "4ad60e45b25f57a891c652883cf80e1b40016c81f31472539d79f88e6de7010c",
+    "public/game/assets/fps/grips-v2/classic-b.png": "d2f9ca9c8dea4510f37a8e30b24a8b505444da9be5f16440a4c513b1622dbfe3",
+    "public/game/assets/fps/grips-v2/classic-broken-tusk-support.png": "2c0f44d049591287e2f0779f10af102d473cf279657b3ac5bda5535ad855b77f",
+    "public/game/assets/fps/materials-v2/classic-burner.png": "e27fa0b49ff19c56319bed0275650213c8632abdb98015f65e89851db082afda",
+    "public/game/assets/fps/hands-v1/feral-arms.png": "7b12c7b378338e73f09c499f48870e5c58c2c7a754f2b96b4361e3133fdbdf0c",
+    "public/game/assets/fps/grips-v2/feral-b.png": "ff503b8318a764ea7499c01db8e6d5725db8e6204595e8024dd85c74f4de60c2",
+    "public/game/assets/fps/grips-v2/feral-c.png": "30363f0caeb097bc22857925ecd760e072f3fabc2420494e0913eedce302c88f",
+    "public/game/assets/fps/grips-v2/feral-a.png": "ced7f40d3e04bbb57d95c94ea8dc996ab9c82f471c9831b4d1fd44fbe8412342",
+    "public/game/assets/fps/grips-v2/feral-d.png": "746d071c4a15bed797139001f68de17cc81e8fb8841c73138e1af3d0bd609978",
+    "public/game/assets/fps/reference-v1/feral-medicomp.png": "c011145f104eea28afcf0c63ff681188a89b74abd75fdce97bc10d479d909ae4",
+    "public/game/assets/v3/actors/yautja/hunter/weapons/registered/yautja-bow.webp": "cec0eaa159704d196ed382c1dca811714954123af8b10aea5eaf7066d698d0a6",
+    "public/game/assets/v3/actors/yautja/hunter/weapons/registered/arrow.webp": "6937c8dd8d5661506a3cbd8f65b281d096f3951828cfe24640b5c548dec5e16d",
+    "public/game/assets/fps/hands-v1/avp-arms.png": "c6f8e9fbc1eb741405aed196df95f2fcb39991d499e790df421f5be439ab599d",
+    "public/game/assets/fps/grips-v2/avp-c.png": "83536d74a31aaa89ec4bfe62f2bae25b2a9f8cb6fdfff5f00c9f189e5c8f2d2c",
+    "public/game/assets/fps/grips-v2/avp-d.png": "c59499501120cb2a8df79c2b91be2070a5754d0f1fb7dae2a1bebaafc230f390",
+    "public/game/assets/fps/grips-v2/avp-a.png": "05ea7e536a708ad7a31354e09e00e85ef2837ca21e04e72e492c4a47097159a5",
+    "public/game/assets/fps/grips-v2/avp-b.png": "7a5fc5c5ab264372cc945cfd14f2e91936851c7edfffbee377c9d55f7c2dd70f",
+    "public/game/assets/fps/reference-v1/avp-medicomp.png": "cd58272ba33140c11f87c2eb44cdbe57309d8c39d5ea50234fe49a122b865954",
+    "public/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d",
+    "public/game/assets/fps/grips-v2/classic-a.png": "1d0da52246e0328991e0086b214a9428d302f8ffce0ff26ffeb417311d6e8018",
+    "public/game/assets/fps/grips-v2/classic-d.png": "8063fc0f45b2c7f3d233a7e33192ac1363ece4ae7904f9b314474517da20435e",
+    "public/game/assets/fps/reference-v1/classic-wristblades.png": "4c9acd2148165c3f688af63e6d23812c90c5e87a4f8dae2236b6fa6bc4384e49"
+  },
+  "errors": [],
+  "checks": [
+    {
+      "name": "fusil",
+      "ms": 116,
+      "attached": 1339,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 126,
+      "attached": 3689,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 136,
+      "attached": 6889,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 146,
+      "attached": 11922,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 156,
+      "attached": 18380,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 166,
+      "attached": 25342,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 176,
+      "attached": 31941,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 186,
+      "attached": 37644,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 196,
+      "attached": 40829,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 206,
+      "attached": 42008,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 216,
+      "attached": 43638,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 226,
+      "attached": 43232,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 236,
+      "attached": 42799,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 246,
+      "attached": 42632,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 256,
+      "attached": 49117,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 266,
+      "attached": 44564,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 276,
+      "attached": 27517,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 286,
+      "attached": 19210,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 296,
+      "attached": 11293,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 306,
+      "attached": 5475,
+      "loose": 0
+    },
+    {
+      "name": "fusil",
+      "ms": 316,
+      "attached": 2622,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 116,
+      "attached": 1607,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 126,
+      "attached": 4419,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 136,
+      "attached": 7783,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 146,
+      "attached": 12906,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 156,
+      "attached": 19655,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 166,
+      "attached": 26482,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 176,
+      "attached": 33042,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 186,
+      "attached": 38865,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 196,
+      "attached": 42301,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 206,
+      "attached": 43541,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 216,
+      "attached": 44279,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 226,
+      "attached": 43839,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 236,
+      "attached": 43618,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 246,
+      "attached": 43601,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 256,
+      "attached": 48716,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 266,
+      "attached": 44528,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 276,
+      "attached": 43948,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 286,
+      "attached": 33095,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 296,
+      "attached": 21418,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 306,
+      "attached": 12390,
+      "loose": 0
+    },
+    {
+      "name": "arc",
+      "ms": 316,
+      "attached": 6105,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 116,
+      "attached": 721,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 126,
+      "attached": 1310,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 136,
+      "attached": 2068,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 146,
+      "attached": 3225,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 156,
+      "attached": 4791,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 166,
+      "attached": 6530,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 176,
+      "attached": 8223,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 186,
+      "attached": 9695,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 196,
+      "attached": 10633,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 206,
+      "attached": 11031,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 216,
+      "attached": 11410,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 226,
+      "attached": 11408,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 236,
+      "attached": 11418,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 246,
+      "attached": 11468,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 256,
+      "attached": 12353,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 266,
+      "attached": 11311,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 276,
+      "attached": 9246,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 286,
+      "attached": 6535,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 296,
+      "attached": 3779,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 306,
+      "attached": 2030,
+      "loose": 0
+    },
+    {
+      "name": "capteur",
+      "ms": 316,
+      "attached": 1095,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 116,
+      "attached": 2085,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 126,
+      "attached": 4115,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 136,
+      "attached": 7478,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 146,
+      "attached": 12656,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 156,
+      "attached": 19055,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 166,
+      "attached": 26091,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 176,
+      "attached": 32380,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 186,
+      "attached": 37624,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 196,
+      "attached": 40463,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 206,
+      "attached": 41508,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 216,
+      "attached": 43888,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 226,
+      "attached": 43894,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 236,
+      "attached": 43899,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 246,
+      "attached": 43950,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 256,
+      "attached": 44877,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 266,
+      "attached": 40939,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 276,
+      "attached": 34722,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 286,
+      "attached": 25353,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 296,
+      "attached": 14396,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 306,
+      "attached": 6522,
+      "loose": 0
+    },
+    {
+      "name": "lames",
+      "ms": 316,
+      "attached": 2176,
+      "loose": 0
+    }
+  ],
+  "captures": [
+    {
+      "mask": {
+        "attached": 19702,
+        "loose": 0
+      },
+      "file": "fusil-ouverture.webp",
+      "family": "classic",
+      "mode": "mobile",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.158,
+      "item": {
+        "kind": "weapon",
+        "id": "rifle",
+        "modelId": "broken-tusk-rifle-neca"
+      },
+      "attack": 0,
+      "fingerBones": 28,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/classic-arms.png",
+          0,
+          383,
+          512,
+          385
+        ],
+        [
+          "/game/assets/fps/hands-v1/classic-arms.png",
+          512,
+          383,
+          512,
+          385
+        ]
+      ],
+      "roles": {
+        "left": "vertical-foregrip",
+        "right": "vertical-foregrip"
+      },
+      "curl": {
+        "left": [
+          0.6519866449531493,
+          0.6907740201641475,
+          0.8472,
+          0.9048,
+          0.8856
+        ],
+        "right": [
+          0.012,
+          0.014022172886497748,
+          0.0688574794448663,
+          0.19053459159764718,
+          0.3383558085701599
+        ]
+      },
+      "sha256": "a3bbfd3059a2bc3e7765c84e017f8ce4ee8072bb6319a493ebdc1dac9dcf75af"
+    },
+    {
+      "mask": {
+        "attached": 42106,
+        "loose": 0
+      },
+      "file": "fusil-appui.webp",
+      "family": "classic",
+      "mode": "mobile",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.207,
+      "item": {
+        "kind": "weapon",
+        "id": "rifle",
+        "modelId": "broken-tusk-rifle-neca"
+      },
+      "attack": 0,
+      "fingerBones": 28,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/classic-arms.png",
+          0,
+          383,
+          512,
+          385
+        ],
+        [
+          "/game/assets/fps/hands-v1/classic-arms.png",
+          512,
+          383,
+          512,
+          385
+        ]
+      ],
+      "roles": {
+        "left": "vertical-foregrip",
+        "right": "vertical-foregrip"
+      },
+      "curl": {
+        "left": [
+          0.012,
+          0.028196928885477583,
+          0.12086586157392246,
+          0.2772884374151986,
+          0.4438148788105139
+        ],
+        "right": [
+          0.6244766787957192,
+          0.6804325476075949,
+          0.8472,
+          0.9048,
+          0.8856
+        ]
+      },
+      "sha256": "a25bcb52b449df88a7079c22ec2f07443364c6d103cebff9f0c7a55b130ef145"
+    },
+    {
+      "mask": {
+        "attached": 50331,
+        "loose": 0
+      },
+      "file": "fusil-prise.webp",
+      "family": "classic",
+      "mode": "mobile",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.252,
+      "item": {
+        "kind": "weapon",
+        "id": "rifle",
+        "modelId": "broken-tusk-rifle-neca"
+      },
+      "attack": 0,
+      "fingerBones": 0,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/classic-arms.png",
+          0,
+          1151,
+          512,
+          385
+        ],
+        [
+          "/game/assets/fps/grips-v2/classic-b.png",
+          512,
+          384,
+          512,
+          384
+        ]
+      ],
+      "roles": {
+        "left": "vertical-foregrip",
+        "right": "vertical-foregrip"
+      },
+      "curl": {
+        "left": [
+          0.7306952943141284,
+          0.7031999999999999,
+          0.8472,
+          0.9048,
+          0.8856
+        ],
+        "right": [
+          0.732,
+          0.7031999999999999,
+          0.8472,
+          0.9048,
+          0.8856
+        ]
+      },
+      "sha256": "e7c808a24940d8d0beff14abbf1bbfb359bb3acbfb954c0c26dafba95c330937"
+    },
+    {
+      "mask": {
+        "attached": 27517,
+        "loose": 0
+      },
+      "file": "fusil-fermeture.webp",
+      "family": "classic",
+      "mode": "mobile",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.276,
+      "item": {
+        "kind": "weapon",
+        "id": "rifle",
+        "modelId": "broken-tusk-rifle-neca"
+      },
+      "attack": 0,
+      "fingerBones": 0,
+      "calls": [
+        [
+          "/game/assets/fps/grips-v2/classic-broken-tusk-support.png",
+          0,
+          0,
+          1024,
+          1536
+        ],
+        [
+          "/game/assets/fps/grips-v2/classic-b.png",
+          512,
+          384,
+          512,
+          384
+        ]
+      ],
+      "roles": {
+        "left": "vertical-foregrip",
+        "right": "vertical-foregrip"
+      },
+      "curl": {
+        "left": [
+          0.732,
+          0.7031999999999999,
+          0.8472,
+          0.9048,
+          0.8856
+        ],
+        "right": [
+          0.732,
+          0.7031999999999999,
+          0.8472,
+          0.9048,
+          0.8856
+        ]
+      },
+      "sha256": "77bb343a5d88fde6c7ce9074a8ef9904719fb7bf128de8a60e5eaba00611e407"
+    },
+    {
+      "mask": null,
+      "file": "fusil-garde.webp",
+      "family": "classic",
+      "mode": "mobile",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.49,
+      "item": {
+        "kind": "weapon",
+        "id": "rifle",
+        "modelId": "broken-tusk-rifle-neca"
+      },
+      "attack": 0,
+      "fingerBones": 0,
+      "calls": [
+        [
+          "/game/assets/fps/materials-v2/classic-burner.png",
+          0,
+          0,
+          1024,
+          1536
+        ]
+      ],
+      "sha256": "b5f1f509824ac304a3c312fe246cdc9a45722de101a495490b8ffe9860991903"
+    },
+    {
+      "mask": {
+        "attached": 21033,
+        "loose": 0
+      },
+      "file": "arc-ouverture.webp",
+      "family": "feral",
+      "mode": "fixed",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.158,
+      "item": {
+        "kind": "weapon",
+        "id": "yautja-bow"
+      },
+      "attack": 0,
+      "fingerBones": 28,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/feral-arms.png",
+          512,
+          384,
+          512,
+          384
+        ],
+        [
+          "/game/assets/fps/hands-v1/feral-arms.png",
+          0,
+          384,
+          512,
+          384
+        ]
+      ],
+      "roles": {
+        "left": "bow-grip",
+        "right": "bow-string"
+      },
+      "curl": {
+        "left": [
+          0.012,
+          0.01346045819580393,
+          0.06362920547292457,
+          0.16173868972705893,
+          0.24511129183582847
+        ],
+        "right": [
+          0.78,
+          0.7608,
+          0.8952,
+          0.42680634565586795,
+          0.2509283474491758
+        ]
+      },
+      "sha256": "55b647bf998f77264c04d5fa33d4130e31c684696c7667fcd52d51d35afeb897"
+    },
+    {
+      "mask": {
+        "attached": 43611,
+        "loose": 0
+      },
+      "file": "arc-appui.webp",
+      "family": "feral",
+      "mode": "fixed",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.207,
+      "item": {
+        "kind": "weapon",
+        "id": "yautja-bow"
+      },
+      "attack": 0,
+      "fingerBones": 28,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/feral-arms.png",
+          512,
+          384,
+          512,
+          384
+        ],
+        [
+          "/game/assets/fps/hands-v1/feral-arms.png",
+          0,
+          384,
+          512,
+          384
+        ]
+      ],
+      "roles": {
+        "left": "bow-grip",
+        "right": "bow-string"
+      },
+      "curl": {
+        "left": [
+          0.5999776116438904,
+          0.4947568399388185,
+          0.7704,
+          0.7608,
+          0.636
+        ],
+        "right": [
+          0.24020510745393425,
+          0.3821270389804405,
+          0.12712252028506743,
+          0.02189812320779186,
+          0.012
+        ]
+      },
+      "sha256": "0fe7beb70d04395fc289556699f192a7e4fb50a6cadb51bab35fc4f9342f1758"
+    },
+    {
+      "mask": {
+        "attached": 43385,
+        "loose": 0
+      },
+      "file": "arc-prise.webp",
+      "family": "feral",
+      "mode": "fixed",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.252,
+      "item": {
+        "kind": "weapon",
+        "id": "yautja-bow"
+      },
+      "attack": 0,
+      "fingerBones": 0,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/feral-arms.png",
+          512,
+          1152,
+          512,
+          384
+        ],
+        [
+          "/game/assets/fps/hands-v1/feral-arms.png",
+          0,
+          1152,
+          512,
+          384
+        ]
+      ],
+      "roles": {
+        "left": "bow-grip",
+        "right": "bow-string"
+      },
+      "curl": {
+        "left": [
+          0.7031999999999999,
+          0.5112,
+          0.7704,
+          0.7608,
+          0.636
+        ],
+        "right": [
+          0.78,
+          0.7608,
+          0.8952,
+          0.4344,
+          0.28031290987727464
+        ]
+      },
+      "sha256": "91ce53516a7d60978a315a9f7966cae849e62f32b38331d5ced59523f2496d58"
+    },
+    {
+      "mask": {
+        "attached": 43948,
+        "loose": 0
+      },
+      "file": "arc-fermeture.webp",
+      "family": "feral",
+      "mode": "fixed",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.276,
+      "item": {
+        "kind": "weapon",
+        "id": "yautja-bow"
+      },
+      "attack": 0,
+      "fingerBones": 0,
+      "calls": [
+        [
+          "/game/assets/fps/grips-v2/feral-c.png",
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          "/game/assets/fps/grips-v2/feral-b.png",
+          0,
+          1152,
+          512,
+          384
+        ]
+      ],
+      "roles": {
+        "left": "bow-grip",
+        "right": "bow-string"
+      },
+      "curl": {
+        "left": [
+          0.7031999999999999,
+          0.5112,
+          0.7704,
+          0.7608,
+          0.636
+        ],
+        "right": [
+          0.78,
+          0.7608,
+          0.8952,
+          0.4344,
+          0.28080000000000005
+        ]
+      },
+      "sha256": "c2c31aa1d68d25effcac3790432d4177e6081863591d860129f47bbf8fc3a0a6"
+    },
+    {
+      "mask": null,
+      "file": "arc-garde.webp",
+      "family": "feral",
+      "mode": "fixed",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.49,
+      "item": {
+        "kind": "weapon",
+        "id": "yautja-bow"
+      },
+      "attack": 0,
+      "fingerBones": 0,
+      "calls": [
+        [
+          "/game/assets/fps/grips-v2/feral-b.png",
+          0,
+          1152,
+          512,
+          384
+        ],
+        [
+          "/game/assets/fps/grips-v2/feral-c.png",
+          512,
+          0,
+          512,
+          384
+        ],
+        [
+          "/game/assets/fps/grips-v2/feral-b.png",
+          0,
+          1152,
+          512,
+          384
+        ],
+        [
+          "/game/assets/fps/grips-v2/feral-c.png",
+          512,
+          0,
+          512,
+          384
+        ]
+      ],
+      "sha256": "c5a7338a0f9f4a053b0e8d816c066a786c76e2a2ab77d8d762c84218b898eb97"
+    },
+    {
+      "mask": {
+        "attached": 5105,
+        "loose": 0
+      },
+      "file": "capteur-ouverture.webp",
+      "family": "avp",
+      "mode": "fixed",
+      "width": 390,
+      "height": 638,
+      "elapsed": 0.158,
+      "item": {
+        "kind": "gear",
+        "id": "motion-sensor"
+      },
+      "attack": 0,
+      "fingerBones": 28,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/avp-arms.png",
+          0,
+          383,
+          512,
+          385
+        ],
+        [
+          "/game/assets/fps/hands-v1/avp-arms.png",
+          512,
+          383,
+          512,
+          385
+        ]
+      ],
+      "roles": {
+        "left": "free-open",
+        "right": "palm-device"
+      },
+      "curl": {
+        "left": [
+          0.14853048425667184,
+          0.16283867114758835,
+          0.2232,
+          0.348,
+          0.444
+        ],
+        "right": [
+          0.012,
+          0.013067257912318256,
+          0.04336964383165037,
+          0.11950470031686282,
+          0.2666292572360588
+        ]
+      },
+      "sha256": "ebfc543ecb166db1d89c506e40ce18aab718f42732cca5622af06d9c870786a7"
+    },
+    {
+      "mask": {
+        "attached": 11068,
+        "loose": 0
+      },
+      "file": "capteur-appui.webp",
+      "family": "avp",
+      "mode": "fixed",
+      "width": 390,
+      "height": 638,
+      "elapsed": 0.207,
+      "item": {
+        "kind": "gear",
+        "id": "motion-sensor"
+      },
+      "attack": 0,
+      "fingerBones": 28,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/avp-arms.png",
+          0,
+          383,
+          512,
+          385
+        ],
+        [
+          "/game/assets/fps/hands-v1/avp-arms.png",
+          512,
+          383,
+          512,
+          385
+        ]
+      ],
+      "roles": {
+        "left": "free-open",
+        "right": "palm-device"
+      },
+      "curl": {
+        "left": [
+          0.012,
+          0.01559931753010613,
+          0.039529298329037864,
+          0.11183973451109622,
+          0.22553483018102335
+        ],
+        "right": [
+          0.5264804101884042,
+          0.3647838445706751,
+          0.4728,
+          0.5496000000000001,
+          0.6936
+        ]
+      },
+      "sha256": "066430733c71912424fe0c4b45288fc19306e57c218d2982a3e40775e50fea25"
+    },
+    {
+      "mask": {
+        "attached": 12628,
+        "loose": 0
+      },
+      "file": "capteur-prise.webp",
+      "family": "avp",
+      "mode": "fixed",
+      "width": 390,
+      "height": 638,
+      "elapsed": 0.252,
+      "item": {
+        "kind": "gear",
+        "id": "motion-sensor"
+      },
+      "attack": 0,
+      "fingerBones": 14,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/avp-arms.png",
+          0,
+          383,
+          512,
+          385
+        ],
+        [
+          "/game/assets/fps/grips-v2/avp-c.png",
+          512,
+          1154,
+          512,
+          382
+        ]
+      ],
+      "roles": {
+        "left": "free-open",
+        "right": "palm-device"
+      },
+      "curl": {
+        "left": [
+          0.16532166278701405,
+          0.1656,
+          0.2232,
+          0.348,
+          0.444
+        ],
+        "right": [
+          0.6168,
+          0.3768,
+          0.4728,
+          0.5496000000000001,
+          0.6936
+        ]
+      },
+      "sha256": "280cfe7f1d7d97b1a920e26a8970710763cdd4254f7c23cd44c8cad2f2664502"
+    },
+    {
+      "mask": {
+        "attached": 9246,
+        "loose": 0
+      },
+      "file": "capteur-fermeture.webp",
+      "family": "avp",
+      "mode": "fixed",
+      "width": 390,
+      "height": 638,
+      "elapsed": 0.276,
+      "item": {
+        "kind": "gear",
+        "id": "motion-sensor"
+      },
+      "attack": 0,
+      "fingerBones": 14,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/avp-arms.png",
+          0,
+          383,
+          512,
+          385
+        ],
+        [
+          "/game/assets/fps/grips-v2/avp-c.png",
+          512,
+          1154,
+          512,
+          382
+        ]
+      ],
+      "roles": {
+        "left": "free-open",
+        "right": "palm-device"
+      },
+      "curl": {
+        "left": [
+          0.1656,
+          0.1656,
+          0.2232,
+          0.348,
+          0.444
+        ],
+        "right": [
+          0.6168,
+          0.3768,
+          0.4728,
+          0.5496000000000001,
+          0.6936
+        ]
+      },
+      "sha256": "7a3de3a9b43e29b6b04e73bf395d30a2cbc9770fe6dc906cf407cabfe2e0860f"
+    },
+    {
+      "mask": null,
+      "file": "capteur-garde.webp",
+      "family": "avp",
+      "mode": "fixed",
+      "width": 390,
+      "height": 638,
+      "elapsed": 0.49,
+      "item": {
+        "kind": "gear",
+        "id": "motion-sensor"
+      },
+      "attack": 0,
+      "fingerBones": 8,
+      "calls": [
+        [
+          "/game/assets/fps/grips-v2/avp-d.png",
+          0,
+          1152,
+          512,
+          384
+        ],
+        [
+          "/game/assets/fps/grips-v2/avp-c.png",
+          512,
+          1154,
+          512,
+          382
+        ],
+        [
+          "/game/assets/fps/grips-v2/avp-c.png",
+          512,
+          1154,
+          512,
+          382
+        ]
+      ],
+      "sha256": "9859b77e522d3482b56aebc34ed6a047423feddb715f29178cde6e5c2365ed18"
+    },
+    {
+      "mask": null,
+      "file": "capteur-projection.webp",
+      "family": "avp",
+      "mode": "fixed",
+      "width": 390,
+      "height": 638,
+      "elapsed": 0.61,
+      "item": {
+        "kind": "gear",
+        "id": "motion-sensor"
+      },
+      "attack": 0.5,
+      "fingerBones": 8,
+      "calls": [
+        [
+          "/game/assets/fps/grips-v2/avp-d.png",
+          0,
+          1152,
+          512,
+          384
+        ],
+        [
+          "/game/assets/fps/grips-v2/avp-c.png",
+          512,
+          1154,
+          512,
+          382
+        ],
+        [
+          "/game/assets/fps/grips-v2/avp-c.png",
+          512,
+          1154,
+          512,
+          382
+        ]
+      ],
+      "sha256": "815d6855ad6aae8c8fcd68494f9e2d76a90108243a822a1a292659e4f33d06ad"
+    },
+    {
+      "mask": {
+        "attached": 20416,
+        "loose": 0
+      },
+      "file": "lames-ouverture.webp",
+      "family": "classic",
+      "mode": "mobile",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.158,
+      "item": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "extended"
+      },
+      "attack": 0,
+      "fingerBones": 28,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/classic-arms.png",
+          0,
+          383,
+          512,
+          385
+        ],
+        [
+          "/game/assets/fps/hands-v1/classic-arms.png",
+          512,
+          383,
+          512,
+          385
+        ]
+      ],
+      "roles": {
+        "left": "mounted-relaxed",
+        "right": "wrist-braced-fist"
+      },
+      "curl": {
+        "left": [
+          0.18266310532083982,
+          0.14398383725413982,
+          0.28080000000000005,
+          0.4536,
+          0.5304
+        ],
+        "right": [
+          0.012,
+          0.014752401984399713,
+          0.07735342464927161,
+          0.203972679137255,
+          0.3706327566705053
+        ]
+      },
+      "sha256": "70dae22d269ad8c7e65063fb87f47a7b018dd23b0f384b15ef4877ab74fb0122"
+    },
+    {
+      "mask": {
+        "attached": 41588,
+        "loose": 0
+      },
+      "file": "lames-appui.webp",
+      "family": "classic",
+      "mode": "mobile",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.207,
+      "item": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "extended"
+      },
+      "attack": 0,
+      "fingerBones": 28,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/classic-arms.png",
+          0,
+          383,
+          512,
+          385
+        ],
+        [
+          "/game/assets/fps/hands-v1/classic-arms.png",
+          512,
+          383,
+          512,
+          385
+        ]
+      ],
+      "roles": {
+        "left": "mounted-relaxed",
+        "right": "wrist-braced-fist"
+      },
+      "curl": {
+        "left": [
+          0.012,
+          0.015149402838842864,
+          0.04703728878241184,
+          0.1432179367860122,
+          0.268241796217228
+        ],
+        "right": [
+          0.7551383702721394,
+          0.9218109675770041,
+          0.972,
+          0.972,
+          0.972
+        ]
+      },
+      "sha256": "bbc2e2f4c549fb019e817640b942a42ac3bc1147d3c6d89e68b59816e01a993e"
+    },
+    {
+      "mask": {
+        "attached": 45914,
+        "loose": 0
+      },
+      "file": "lames-prise.webp",
+      "family": "classic",
+      "mode": "mobile",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.252,
+      "item": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "extended"
+      },
+      "attack": 0,
+      "fingerBones": 14,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/classic-arms.png",
+          0,
+          383,
+          512,
+          385
+        ],
+        [
+          "/game/assets/fps/grips-v2/classic-a.png",
+          512,
+          1154,
+          512,
+          382
+        ]
+      ],
+      "roles": {
+        "left": "mounted-relaxed",
+        "right": "wrist-braced-fist"
+      },
+      "curl": {
+        "left": [
+          0.20365207848376757,
+          0.14640000000000003,
+          0.28080000000000005,
+          0.4536,
+          0.5304
+        ],
+        "right": [
+          0.8856,
+          0.9528,
+          0.972,
+          0.972,
+          0.972
+        ]
+      },
+      "sha256": "bb3a44b67e8d02226002f0bcab3fe0e54f47fdd88302e1d96d306bea912ea91c"
+    },
+    {
+      "mask": {
+        "attached": 34722,
+        "loose": 0
+      },
+      "file": "lames-fermeture.webp",
+      "family": "classic",
+      "mode": "mobile",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.276,
+      "item": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "extended"
+      },
+      "attack": 0,
+      "fingerBones": 14,
+      "calls": [
+        [
+          "/game/assets/fps/hands-v1/classic-arms.png",
+          0,
+          383,
+          512,
+          385
+        ],
+        [
+          "/game/assets/fps/grips-v2/classic-a.png",
+          512,
+          1154,
+          512,
+          382
+        ]
+      ],
+      "roles": {
+        "left": "mounted-relaxed",
+        "right": "wrist-braced-fist"
+      },
+      "curl": {
+        "left": [
+          0.20400000000000001,
+          0.14640000000000003,
+          0.28080000000000005,
+          0.4536,
+          0.5304
+        ],
+        "right": [
+          0.8856,
+          0.9528,
+          0.972,
+          0.972,
+          0.972
+        ]
+      },
+      "sha256": "98bc609dae94dc88d6aa9716a48658374e63f659240a09c445769f907424cbaf"
+    },
+    {
+      "mask": null,
+      "file": "lames-garde.webp",
+      "family": "classic",
+      "mode": "mobile",
+      "width": 960,
+      "height": 600,
+      "elapsed": 0.49,
+      "item": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "extended"
+      },
+      "attack": 0,
+      "fingerBones": 0,
+      "calls": [
+        [
+          "/game/assets/fps/reference-v1/classic-wristblades.png",
+          0,
+          0,
+          1024,
+          1536
+        ]
+      ],
+      "sha256": "5a19e5f47f1ec1379cd16b926fbed9c95d59f3cb5dea225d983dc5522ecb6bbc"
+    }
+  ]
+}

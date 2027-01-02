@@ -346,3 +346,102 @@ test("aucun acteur ajouté : une rencontre suit les adversaires de la mission sa
     assert.equal(JSON.stringify(r.captureCheckpoint(game)), saved, name + " keeps its save");
   }
 });
+
+test("six traversals follow real sites and require each native receipt including the selected approach", () => {
+  for (const [key, id, n] of [["AME-P-M02", "workshop-entry", 3], ["AME-P-M07", "statue-search", 2],
+    ["AME-P-M08", "forge-supply", 2], ["AME-P-M09", "court-path", 1], ["AME-A-M01", "prison-relay", 3],
+    ["AME-A-M05", "cage-escape", 2]]) {
+    const f = fixture(key);
+    assert.equal(r.nativeHuntFpsUnavailableV1(f.mission, f.level), null);
+    const before = JSON.stringify(r.captureCheckpoint(f.game));
+    let session = f.start();
+    assert.equal(session?.id, id, key);
+    assert.equal(session.mode, "mobile");
+    assert.equal(JSON.stringify(r.captureCheckpoint(f.game)), before, "the route cannot advance a save");
+    for (const [i, step] of f.level.authoredScene.objectives.slice(0, n).entries()) {
+      // Remove threats with a clear radius as a native prior kill.
+      for (const actor of f.game.enemies) if (actor.active) actor.alive = false;
+      for (let j = step.sites.length - 1; j >= 0; j--) {
+        const card = f.offer();
+        f.operate(i + 1, j);
+        assert.equal(f.start(card), null, "stale accepted prompt");
+        session = f.advance(session);
+        if (step.sitePolicy === "any") break;
+      }
+      assert.ok(f.game.completedObjectives.has(step.id), step.id);
+    }
+    assert.equal(session, "complete", key);
+    assert.equal(f.game.completedObjectives.size, n);
+  }
+  for (const index of [0, 1, 2]) {
+    const f = fixture("AME-P-M09"), session = f.start();
+    f.operate(1, index);
+    assert.equal(f.advance(session), "complete");
+    assert.equal(f.game.authoredRuntimeV1.completedSiteIds.length, 1);
+  }
+});
+
+test("nine native watches follow only the current hold, each of their thirteen sites and the host timer", () => {
+  let watches = 0, sites = 0;
+  for (const key of ["AME-P-M07", "AME-P-M09", "AME-A-M01", "AME-A-M02", "AME-A-M04", "AME-A-M05", "AME-A-M06", "AME-A-M07"]) {
+    const f = fixture(key);
+    const objectives = f.level.authoredScene.objectives;
+    for (const [i, step] of objectives.entries()) {
+      if (step.action !== "hold") { f.game.completedObjectives.add(step.id); continue; }
+      watches++;
+      f.place(300);
+      let session = f.start();
+      assert.equal(session?.id, "site-watch", step.id);
+      assert.equal(session.mode, "mobile");
+      for (const [j, site] of step.sites.entries()) {
+        sites++;
+        for (const enemy of f.game.enemies) enemy.alive = false;
+        f.operate(i + 1, j);
+        session = f.advance(session);
+        assert.equal(session.mode, "fixed", site.id);
+        const initial = session.progress;
+        f.game.elapsed += 13;
+        assert.equal(f.advance(session).progress, initial, "elapsed time alone never finishes a hold");
+        for (let k = 0; k < Math.ceil(site.holdSeconds * 60) + 1; k++) f.tick();
+        session = f.advance(session);
+        if (j + 1 < step.sites.length) assert.equal(session.mode, "mobile", "release between posts");
+      }
+      assert.equal(session, "complete", step.id);
+    }
+  }
+  assert.equal(watches, 9); assert.equal(sites, 13);
+});
+
+test("hostile behind a forge post restores movement and the dropped hold must be earned again", () => {
+  const f = fixture("AME-A-M04");
+  const [a, b, step] = f.level.authoredScene.objectives;
+  f.game.completedObjectives.add(a.id); f.game.completedObjectives.add(b.id);
+  for (const enemy of f.game.enemies) enemy.active = false;
+  f.operate(3);
+  const post = f.start();
+  assert.equal(post.mode, "fixed");
+  for (let i = 0; i < 80; i++) f.tick();
+  assert.match(f.advance(post).progress, /3 s/);
+  const enemy = f.game.enemies[0], site = step.sites[0];
+  Object.assign(enemy, {active: true, x: site.x - enemy.width / 2 - 40, y: site.y - enemy.height});
+  f.tick();
+  const free = f.advance(post);
+  assert.equal(free.mode, "mobile");
+  assert.match(free.progress, /demi-tour/);
+  assert.equal(f.game.authoredRuntimeV1.heldSeconds[site.id], 0);
+  f.game.player.facing = -1;
+  assert.equal(f.advance(free).mode, "fixed");
+});
+
+test("archive escort opens on its own first scan and offers the native forward relay", () => {
+  const f = fixture("AME-P-M06");
+  assert.equal(f.offer(), null);
+  f.operate(1);
+  f.convoy(.1);
+  assert.ok(f.offer().blocked);
+  const relay = f.frame().markers.find(m => m.label.startsWith("Relais "));
+  assert.equal(relay.x, 1750);
+  f.place(relay.x + 10);
+  f.convoy(.1);
+  assert.equal(f.start()?.id, "archive-relay");
+});

@@ -1,6 +1,6 @@
 # Bible de la présentation FPS yautja
 
-Édition du 10 décembre 2026. Base de lecture : `47e43fe3`, branche `feature/fps-continuation-20261210`. Cette bible décrit le développement présent dans ce checkout et sépare ses règles de conception de sa qualification. La [note de livraison datée](gameplay/fps-native-20261210.md) porte l'état des preuves.
+Mise à jour du 27 décembre 2026 sur la branche de la PR #495, révision `47193ff9`. Voir le [guide des cinq ajouts](#27-du-geste-à-la-mémoire) et ses [aperçus en jeu](../production/fps-chasses-20261227/README.md). La [livraison du 10 décembre](gameplay/fps-native-20261210.md) documente la première version.
 
 ## 1. Intention et périmètre
 
@@ -478,7 +478,7 @@ Aux Îles, les parois et le sol changent avec la matière. Les voûtes distingue
 
 - **Médicomp**. Blessé, au sol et immobile, utiliser la commande de soin configurée ou le bouton de soin. Aux Îles, la touche par défaut est **H**. Les mains suivent la préparation et le contact en chasse, ou les deux secondes d’application aux Îles. Le stock, les interruptions et la santé relèvent du soin existant.
 - **Rite**. Approcher une prise admissible et engager l’opération proposée par le terrain ou le trophée. Le geste accompagne l’examen, la marque, le prélèvement ou l’effacement lorsque l’action existe. Pour un trophée à glyphes, observer le signe puis confirmer à la commande indiquée. En poste fixe, gauche et droite répondent au rite sans déplacer le chasseur. Les options de temps et de confirmation restent actives.
-- **Mémoire d’une marque**. Dans **Le dernier rite** sur Cinder-12, garder le masque, scanner une marque de clan et rester à portée de lecture, dans les 430 unités du terrain. En suivi ou en confrontation, hors action occupante, choisir **Lire le biomask · marque N** dans la barre FPS. La chasse se met en pause. Le fragment de sept secondes peut être quitté à tout instant par **Reprendre la chasse**. Les trois stèles recadrent une même reconstitution du paysage de Cinder. Aucun nom, témoignage, équipement ou gain n’est attribué au porteur. L’exercice de clan de la forge ne donne pas accès à ces traces.
+- **Mémoire d’une marque**. Dans **Le dernier rite** sur Cinder-12, garder le masque, scanner une marque de clan et rester à portée de lecture, dans les 430 unités du terrain. En suivi ou en confrontation, hors action occupante, choisir **Lire le biomask · marque N** dans la barre FPS. La chasse se met en pause. Le fragment de sept secondes peut être quitté à tout instant par **Reprendre la chasse**. Dans la version du 22 décembre, les trois stèles recadraient un seul paysage. Chaque marque a maintenant son propre fragment (§ 27). Aucun nom, témoignage, équipement ou gain n’est attribué au porteur. L’exercice de clan de la forge ne donne pas accès à ces traces.
 
 ### Vérification de la reprise du 22 décembre 2026
 
@@ -488,3 +488,40 @@ Aux Îles, les parois et le sol changent avec la matière. Les voûtes distingue
 - `tests/fps-immersion-v1.test.mjs` : une marque relevée et proche, un masque porté, aucun accès dans l’exercice de clan.
 
 Le chasseur est placé près de la marque par l’état de contrôle : aucune partie complète n’est annoncée. Les vues de trois quarts et de dos des boss sont des interprétations. Les galeries d’origine (175 Mo) restent sur la branche de la PR 323.
+
+## 27. Du geste à la mémoire
+
+### Choisir une embuscade
+
+L’occasion s’affiche près de l’objectif. Dans **Pause**, choisir **Suivre en FPS mobile** pour se rendre sur place. À un poste stable, **Prendre le poste fixe** laisse venir l’adversaire. La vue habituelle reste disponible et les conditions du § 25 continuent de s’appliquer.
+
+| Mission amengi | Proposition mobile | Geste attendu |
+|---|---|---|
+| AME-P-M02 | Les deux accès du cirque | Repérer, rejoindre et actionner l’accès |
+| AME-P-M07 | Les traces du reliquaire | Examiner les deux indices successifs |
+| AME-P-M08 | Les relais de la forge | Scanner puis intervenir sur le dispositif |
+| AME-P-M09 | Les trois voies de la cour | Choisir le sol ou l’un des deux paliers |
+| AME-A-M01 | Le relais d’entrave | Faire les deux relevés avant d’intervenir |
+| AME-A-M05 | Les sorties des cages | Observer puis actionner la sortie |
+
+Les neuf objectifs de garde couvrent treize postes sur P07, P09, A01, A02, A04, A05, A06 et A07, dont deux objectifs sur A07. Le compteur reprend les secondes validées sur ce site. Une menace à revers impose de se retourner. Une menace devant soi peut être combattue depuis l’affût. Un changement de poste, l’achèvement d’une étape ou la disparition d’une menace invalide une proposition qui ne correspond plus à la situation. Le **Convoi des archives** en P06 ajoute un relais avec les règles de l’escorte du chemin de halage. Les citernes P03 conservent les restrictions de déplacement en eau.
+
+### Ce que voit le chasseur
+
+1. **Arsenal**. Les trois familles de bras partagent 24 compositions chacune. Les rayures suivent les pièces métalliques, les arêtes prennent la lumière au mouvement et l’os garde un grain plus court. Sur les dix compositions avec axe de tir, l’impulsion varie selon l’arme. Le recul démarre sur la confirmation du tir. Un tir refusé ne réarme pas l’effet. Le canon d’épaule laisse le champ libre et la main droite commande les quatre témoins de charge au poignet gauche. Le Médicomp éclaire ses deux instruments pendant le traitement. Les autres équipements gardent le rendu par pièces et leurs articulations.
+2. **Prise**. En quittant l’ordinateur du poignet, le pouce s’oppose aux doigts longs. Le rythme de fermeture dépend de la fonction de la main parmi 26 prises. Une fois la garde atteinte, les doigts peints avec l’arme gardent leurs points d’appui. Sur les mains libres séparées, les doigts visibles se replient pendant l’action. L’animation de transition respecte le réglage de mouvements réduits.
+3. **Proies et rivaux**. Les neuf planches directionnelles possèdent 81 poses recalées sur les pieds et le thorax. Le déplacement mesuré entraîne la foulée, y compris pour huit boss. L’ennemi en recherche balaie son secteur, le tireur accuse le recul, une projection détache les pieds du sol et le filet contraint le corps. Le scan encadre la cible, le coup produit un éclat localisé. Sur les Îles, les humains et les trois dissidents déplacent leurs appuis de côté et à reculons.
+4. **Terrain**. Distinguer une galerie d’obsidienne, une forge à chaînes, la canopée et les corniches de glace à la forme des supports. Les plans successifs suivent le relief réel des plateformes. Les ornements ne créent aucun appui. Sous les Îles, l’éclairage au sol et sur les parois indique le vrai point de retour de la grotte, du réseau de lave, du métro ou du bâtiment.
+5. **Mémoire**. Dans **Le dernier rite**, chaque marque restitue ce que son porteur a pu voir. La chasse reste suspendue. Pendant les sept secondes du fragment, les touches à l’écran **01**, **02** et **03** figent une observation. **Revoir** reprend au début. **Reprendre la chasse** rend la main sans valider une action à la place du joueur.
+
+| Marque sur Cinder-12 | Indice observé par le porteur | Conséquence pour le joueur |
+|---|---|---|
+| L’appel dans les cendres | L’impulsion se répète à l’identique sur une balise isolée | Examiner le relais avant d’approcher |
+| Le guetteur du pont | La silhouette se tourne, trois points se resserrent, un trait descend du pont | Rompre la ligne de vue avec le tireur en hauteur |
+| Les trois foyers | Le signal se transmet d’un pilier au suivant | Repérer les trois consoles de purge |
+
+Ces reconstitutions originales rattachent les indices aux trois morts anonymes de la mission. Le masque ne révèle ni leur identité ni les pensées de leur adversaire. Scanner une marque, remettre un équipement et reprendre la partie continuent d’employer les règles de la campagne. Aucun nouveau champ de sauvegarde.
+
+### Sources et limites
+
+Les cinq vues fournies par le joueur guident le cadrage du fusil, de l’ordinateur, du soin et des lames. Le registre `fpsReferenceViewmodelsV1.json` conserve les axes, poignets et limites d’image du jeu. Les prises utilisent les atlas du dépôt. Les réactions emploient les planches directionnelles de la campagne et les squelettes des Îles. Les décors utilisent le catalogue V19, la vue existante de Cinder et le pont V37. La salle de purge est une nouvelle interprétation de ce lieu. Les mouvements, les finitions et les souvenirs sont des choix de mise en scène du jeu. La validation porte sur le cadrage et le fonctionnement décrit dans les [contrôles du lot](../production/fps-chasses-20261227/README.md).

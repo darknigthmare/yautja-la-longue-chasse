@@ -401,6 +401,7 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
     uIslesGround: {value: Array.from({length: 9}, (_, i) => new Vector4(...((groundDetail?.[i] ?? [0, 1, 0, 0]) as [number, number, number, number])))},
     uIslesWet: air.uIslesWet, uIslesLay: air.uIslesLay, uIslesLayShare: air.uIslesLayShare, uIslesAirTint: air.uIslesAirTint, uIslesNight: night, uIslesGloom: air.uIslesGloom, ...water,
     uIslesRoom: {value: 0}, uIslesCeiling: {value: 0}, uIslesRoomMist: {value: new Color()}, uIslesRoomLamp: {value: new Color()},
+    uIslesExit: {value: new Vector3()},
     uIslesNoise: {value: null as Texture | null}, uIslesPlate: {value: null as Texture | null}, uIslesFern: {value: null as Texture | null},
   };
   let sky: ReturnType<typeof makeBackground> | undefined, vault: typeof sky;
@@ -434,6 +435,7 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
     if (overview && !enabled && atLevel !== "off") loadDetails(); // The ground seen from above wears the same materials.
     if (vault) vault.visible = !!room;
     uniforms.uIslesRoom.value = room ? ISLES_ROOM_V1[room] : 0;
+    if (!room) uniforms.uIslesExit.value.set(0, 0, 0);
     if (sky) sky.visible = enabled;
     if (enabled && sky && atLevel !== "off") loadDetails();
     uniforms.uIslesSurface.value = enabled ? 1 : 0;
@@ -442,7 +444,8 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
     return enabled ? horizon : skyColor;
   }
   /** Height of the ceiling in metres, its mist and the colour of the lamp under it, for the place given to `enable`. */
-  function setVault(ceiling: number, fog: Color, lamp: Color) {
+  function setVault(ceiling: number, fog: Color, lamp: Color, exit?: {x: number; z: number} | null) {
+    uniforms.uIslesExit.value.set(exit?.x ?? 0, exit?.z ?? 0, exit ? 1 : 0);
     uniforms.uIslesCeiling.value = ceiling;
     uniforms.uIslesRoomMist.value.copy(fog); uniforms.uIslesRoomLamp.value.copy(lamp);
   }

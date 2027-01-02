@@ -211,6 +211,18 @@ try{
     return off!==null;},cue);
   const voiceActive=async(page,cue,armed)=>{assert.equal(await armed,true,'the render hook of the voice witness is armed before the press');
     return (await page.waitForFunction(()=>window.__qaVoiceActiveV277)).jsonValue();};
+  // The two complete scenes share one software GPU. Use the same one-frame
+  // sender yield as the cloaked check below. Require a live pulse on the other client.
+  const manualFlash=async()=>{
+    assert.equal(await a.evaluate(()=>window.__islesV1.qaYieldDrawAfterFlash(true)),true);
+    try {
+      await awaitRecentIslesUpdateV272([b]);
+      await key(a,'press','KeyL');
+      await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt!==null);
+    } finally {
+      assert.equal(await a.evaluate(()=>window.__islesV1.qaYieldDrawAfterFlash(false)),false);
+    }
+  };
   await join(a,'Classique cuivre');await join(b,'Feral turquoise');await focus(a);await focus(b);
   await waitPeer(a);await waitPeer(b);await settle();
   const identities=await Promise.all(pages.map(page=>page.evaluate(()=>({local:window.__islesV1.nativeAppearance(),remote:window.__islesV1.remotePresentation().peers[0].view.profile}))));
@@ -229,7 +241,7 @@ try{
   await shot(b,'05-remote-running',(await peerA()).id);await key(a,'up','ShiftLeft');await key(a,'up','KeyW');
   check('remote movement uses the native run pose and observer-relative facing');
   await key(a,'down','KeyK');await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.aiming));
-  await key(a,'press','KeyL');await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt!==null);
+  await manualFlash();
   await shot(b,'06-remote-aim-and-lens',(await peerA()).id);check('public aim and manual mask flash reach the remote native compositor');
   await key(a,'up','KeyK');await key(a,'press','KeyC');
   await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.cloaked>.9));
@@ -238,7 +250,7 @@ try{
   // be slower, so one public flash may be consumed before any completed render. Only after the
   // witness proves that miss on a completed render, and the sender's own pulse has ended, is a
   // new public KeyL edge issued. Same single 45 s budget; the latch condition is unchanged.
-  // Game-side QA hook, this step only: the sender leaves the shared software GPU to the witness page for the one
+  // Game-side QA hook: the sender leaves the shared software GPU to the witness page for the one
   // image after it publishes a new flash pulse (islesQaFlashYieldV277). Pulse, budget and latch are unchanged.
   assert.equal(await a.evaluate(()=>window.__islesV1.qaYieldDrawAfterFlash(true)),true);
   const opticsDeadline=Date.now()+45000,opticsLeft=()=>({timeout:Math.max(1,opticsDeadline-Date.now())});let opticsAttempts=0;
@@ -390,7 +402,7 @@ try{
   // following manual-flash assertion before KeyL is consumed.
   await a.waitForFunction(()=>window.__islesV1.face().maskFlashAt<0);
   await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt===null);
-  await key(a,'press','KeyL');await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt!==null);
+  await manualFlash();
   await shot(b,'14-local-ws-native-peer',(await peerA()).id);check('local WS carries admitted motion, mask and transient lens state',{maskCycle:{stowed:stowedMask,equipped:equippedMask}});
   await audioReady(a);await audioReady(b);const bArmed=armVoiceActive(b,'roar');await bArmed;await key(a,'press','Backslash');const localVoice=await voiceActive(b,'roar',bArmed);
   assert.notEqual(localVoice.face.cue,'roar');assert.equal(localVoice.audio.active,1);

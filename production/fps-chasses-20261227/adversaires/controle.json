@@ -1,0 +1,18 @@
+{
+  "protocole": "Vues natives Chromium sur terrain contrôlé. Les positions, intentions et événements de combat sont imposés. Chaque planche se lit de gauche à droite.",
+  "taille": [
+    2304,
+    512
+  ],
+  "modeles": [
+    "/game/models/humains/armes.glb",
+    "/game/models/humains/soldat.glb",
+    "/game/models/yautja/dissident-braise.glb"
+  ],
+  "sha256": {
+    "fixe-approche-menace-bond": "e2b0755b4644e8d437c1adb86a8156a0ab000bb0b3c5ce4be0c43fe829941c46",
+    "mobile-guet-alerte-impact": "28be4ed9c23055f6281e9d287e1b0ac19c16b8f2b66ce7ccee5d7f83a956fcc0",
+    "iles-abri-decalage-impact": "2a151d38c94a7112a5f0850f5665d945ee0ce925ae18a2495c052a2d61563e6a",
+    "iles-garde-esquive-impact": "52969683dfc656a90e66d2d4db6ec0e583558ac204f5b1840bb5a6d065dceb72"
+  }
+}

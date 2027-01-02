@@ -1,6 +1,7 @@
 import type { FpsActiveItemV1 } from "./fpsArsenalV1";
-import { resolveFpsGripProfileV1, type FpsGripHandV1 } from "./fpsGripProfilesV1";
+import { resolveFpsGripProfileV1, type FpsGripHandV1, type FpsGripRoleV1 } from "./fpsGripProfilesV1";
 import type { FpsHandPoseV1, FpsHandSideV1 } from "./fpsHandAssetsV1";
+import { fpsFingerReachV1, type FpsFingerPoseV1 } from "./fpsFingerPoseV1";
 import type { FpsHandsFrameV1 } from "./fpsHandsV1";
 
 type HeldPose = Pick<FpsHandsFrameV1, "weaponId" | "modelId" | "bladeExtension" | "held"> & {
@@ -87,6 +88,9 @@ export interface FpsGripMotionV1 {
   readonly selectedId: string;
   readonly dropPixels: number;
   readonly poses: Readonly<Record<FpsHandSideV1, FpsHandPoseV1>> | null;
+  readonly fingers: Readonly<Record<FpsHandSideV1, FpsFingerPoseV1>>;
+  readonly roles: Readonly<Record<FpsHandSideV1, FpsGripRoleV1>>;
+  readonly profileId?: string;
   readonly lead: FpsHandSideV1;
   readonly reach: number;
 }
@@ -124,7 +128,18 @@ export function sampleFpsGripV1(frame: FpsHandsFrameV1, width: number, height: n
     if (target !== "open" && t < .69) return "pinch";
     return target;
   };
-  return { trigger, phase, progress, elapsed, previousId: previous.activeItem.id, selectedId: selected.id, lead, reach,
+  const role = (side: FpsHandSideV1): FpsGripRoleV1 => {
+    if (frame.held === false) return "free-open";
+    if (profile?.mount === "shoulder-cannon") return side === "right" ? "wrist-control" : "wrist-braced-fist";
+    if (side === "right" && profile?.sourceVisualId === "legacy-blades-folded") return "wrist-braced-fist";
+    return profile?.hands[side].role ?? "free-open";
+  };
+  const roles = { left: role("left"), right: role("right") };
+  const fingerPose = (side: FpsHandSideV1) => fpsFingerReachV1(
+    trigger === "release" ? profile?.hands[side].role ?? "free-open" : roles[side],
+    reach - (side === lead ? 0 : .16), trigger === "release" || frame.held === false);
+  return { roles, profileId: profile?.id, fingers: { left: fingerPose("left"), right: fingerPose("right") },
+    trigger, phase, progress, elapsed, previousId: previous.activeItem.id, selectedId: selected.id, lead, reach,
     dropPixels: drop * (trigger === "release" ? Math.min(height, width * .75) * .16 : height * distance),
     poses: phase === "reach" || phase === "clasp" ? { left: pose("left"), right: pose("right") } : null };
 }

@@ -24,6 +24,7 @@ import {applyIslesBodyPoseV1, forgetIslesLimbsV1} from "./islesPoseRigV1";
 import {ISLES_RELIEF_V1, islesReliefV1, type IslesReliefV1} from "./islesReliefV1";
 import {outcastLookV1, poseYautjaV1, yautjaDetailV1, yautjaLookV1, yautjaRigV1, yautjaUrlV1, type YautjaRigV1} from "./islesYautjaBodyV1";
 import {animalCoatV1, animalDetailV1, animalHasBodyV1, animalRigV1, animalUrlV1, poseAnimalV1, type AnimalRigV1} from "./islesAnimalBodyV1";
+import {islesFootworkV1, type IslesFootworkV1} from "./islesFootworkV1";
 import {HUMAN_WEAPONS_URL_V1, armHumanV1, humanBodyForV1, humanDetailV1, humanMotionV1, humanRigV1, humanUrlV1, humanWeaponForV1, poseHumanV1, tintHumanV1, type HumanMotionV1, type HumanRigV1} from "./islesHumanBodyV1";
 import type {IslesBossAppearanceV1} from "./islesBossAppearanceV1";
 import {islesCostumeFinishV1, islesCostumeTextureV1} from "./islesBossSculptV1";
@@ -191,7 +192,7 @@ export interface IslesViewStateV1 {
   /** Below or inside (islesUndergroundV1): the kind of the place and the floor under the hunter in metres. Dark sky and fog,
    * low light, a lamp over the hunter, and every wall above the floor + capAboveFloor (islesUndergroundLookV1.json) cut at
    * that plane with a dark top, like a cut model. Absent or null on the surface. */
-  underground?: {kind: "cave" | "lava" | "metro" | "interior"; floor: number} | null;
+  underground?: {kind: "cave" | "lava" | "metro" | "interior"; floor: number; exit?: {x: number; z: number} | null} | null;
   /** Mode « Infestation »: the resin cells around the hunter (centre, side in metres, density 0..1, owner hive). */
   infestationResin?: {x: number; z: number; size: number; density: number; owner: number; hx?: number; hz?: number; edge?: boolean}[];
   /** Under the sea (ISLES-VIE-B): how deep the hunter is (metres), the light left (0–1) and how far one sees (metres), as
@@ -1850,6 +1851,23 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const groundShadowGeometry = new PlaneGeometry(2, 2); groundShadowGeometry.rotateX(-Math.PI / 2); sharedResources.own(groundShadowGeometry, "geometry");
   const groundShadowMaterial = sharedResources.material(new MeshBasicMaterial({color: "#000000", map: poolTexture, transparent: true, opacity: LOOK.spriteShadow.opacity, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}));
   const groundShadow = (radius: number) => { const disc = new Mesh(groundShadowGeometry, groundShadowMaterial); disc.scale.set(radius, 1, radius * 0.8); disc.position.y = 0.05; disc.name = "ground-shadow"; return disc; };
+  // At eye level directional shadows can detach from the feet. Reuse the
+  // existing soft disc below each supporting ankle, fading it on a lift.
+  const anklePoint = new Vector3();
+  function contactShadows(slot: Slot, left: Object3D, right: Object3D) {
+    if (!slot.footShadowsV1) {
+      slot.footShadowsV1 = [slot.resources.tree(groundShadow(.2)), slot.resources.tree(groundShadow(.2))];
+      slot.object.add(...slot.footShadowsV1);
+    }
+    for (let i = 0; i < 2; i++) {
+      const foot = i === 0 ? left : right, shadow = slot.footShadowsV1[i];
+      slot.object.worldToLocal(foot.getWorldPosition(anklePoint));
+      const radius = (slot.yautja ? .28 : .23) * Math.max(0, Math.min(1, (0.25 - anklePoint.y) / 0.16));
+      shadow.visible = radius > .025;
+      shadow.position.set(anklePoint.x, .012, anklePoint.z + .052);
+      shadow.scale.set(radius, 1, radius * 1.4);
+    }
+  }
   const attachNative = (slot:Slot,painter:ModularPainter,texture:CanvasTexture,opticsTexture?:CanvasTexture|null) => {
     const cloakUniforms=slot.cloak=createCloakUniforms();
     cloakUniforms.uIslesOptics.value=opticsTexture??null;slot.opticsTexture=opticsTexture??undefined;
@@ -1899,7 +1917,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   const seenFrom = (object: Object3D): number => activeView === firstPersonView ? activeView.position.distanceTo(object.position) * Math.tan(firstPersonView.fov * Math.PI / 360) / 0.767 : (view.top - view.bottom) / view.zoom * 0.65;
   interface Slot { parts?: {rate: number; list: {node: Object3D; part: DecorPartV1}[]}; lenses?: {node: Mesh; color: string}[]; beast?: AnimalRigV1; yautja?: {rig: YautjaRigV1; motion: HumanMotionV1}; human?: {rig: HumanRigV1; motion: HumanMotionV1; arm(): void}; boss?: ReturnType<typeof createIslesBossRigV1>; bossBody?: Group; bossStoodAt?: number; patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; maskAlphaV5?:BiomaskBoundsV4|null; maskSurfaceV5?:IslesGroundMaskSurfaceV5|null; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>;
     /** Eased pose and phase of the legs (in cycles) of a posed body. */
-    poseV1?: IslesBodyPoseV1; strideV1?: number; infestationKey?: string;
+    poseV1?: IslesBodyPoseV1; strideV1?: number; feetV1?: IslesFootworkV1; footShadowsV1?: [Mesh, Mesh]; infestationKey?: string;
     /** Ring of the telegraph of a boss attack (ISLES-IA-ANIM-2), added to the scene, not to the posed body. */
     telegraphV2?: Mesh }
   let disposed = false, lastSeconds = 0;
@@ -2391,7 +2409,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     const target = islesUndergroundCapV1(under.floor, state.feet.y, settings);
     capPlane = wasUnderground ? islesEaseTowardsV1(capPlane, target, settings.capEaseRate, Math.min(0.1, state.seconds - lastSeconds)) : target;
     wasUnderground = true;
-    surfaces.setVault(Math.max(capPlane, activeView.position.y + 0.7), fog.color, lamp.color);
+    surfaces.setVault(Math.max(capPlane, activeView.position.y + 0.7), fog.color, lamp.color, under.exit);
     uniforms.uIslesUnder.value = [1, capPlane, look.lavaEmissive, (options.undergroundStartTz ?? 0) * t];
     (uniforms.uIslesUnderCap.value as Color).set(look.cap);
     const accent = accentColor.set(look.accent), pattern = look.accentPattern === "seams" ? 1 : look.accentPattern === "spots" ? 2 : 0;
@@ -2624,6 +2642,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         if (entity.downed) object.position.y += 0.3;
       }
       // A posed body (people, animals, bosses drawn as volumes or models): crouch, lean, limbs, a fall that takes its time.
+      if (slot.footShadowsV1) for (const shadow of slot.footShadowsV1) shadow.visible = false;
       const dtHuman = Math.max(0, Math.min(0.1, state.seconds - lastSeconds)), drawn = entity.pose ?? (slot.human && !costumed && entity.kind !== "infestation" ? humanMotionV1(slot.human.motion, entity, dtHuman) : slot.yautja ? humanMotionV1(slot.yautja.motion, entity, dtHuman) : slot.beast ? {...ISLES_NEUTRAL_POSE_V1, fall: entity.downed ? 1 : 0} : undefined);
       if (drawn && !slot.modular && !slot.houndSprite && (entity.kind === "npc" || entity.kind === "human" || entity.kind === "animal" || slot.yautja)) {
         const dt = Math.max(0, Math.min(0.1, state.seconds - lastSeconds));
@@ -2632,17 +2651,28 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         object.rotation.set(0, entity.facing, 0);
         object.position.y = entity.y + standingLift(entity.x, entity.y, entity.z);
         // The costume has its own joints, crouch and fall: posing it as well would bend it twice.
-        if (!costumed) applyIslesBodyPoseV1(object, slot.beast || slot.yautja ? {...slot.poseV1, lean: slot.poseV1.lean * 0.2} : slot.poseV1, slot.strideV1, entity.kind === "animal" ? "side" : "back", slot.human || slot.yautja ? 0 : ISLES_POSE_TUNING_V1.crouchSquash);
+        // A planted stance takes the lean and recoil through the spine. Rotating
+        // the whole model around the world origin would lift a supporting boot.
+        const planted = firstPerson && (slot.human || (slot.yautja && !slot.yautja.rig.look.staff)) &&
+          !options.reducedMotion && !costumed && !slot.poseV1.fall && !entity.downed && !entity.airborne;
+        slot.feetV1 = planted ? islesFootworkV1(slot.feetV1, entity, state.seconds,
+          slot.yautja ? slot.yautja.rig.look.height / 2.2 : entity.scale, slot.human ? entity.person?.build : 1) : undefined;
+        const cycle = slot.feetV1?.cycle ?? slot.strideV1;
+        if (!costumed) applyIslesBodyPoseV1(object, planted ? {...slot.poseV1, lean: 0, kick: 0, tilt: 0} : slot.beast || slot.yautja ? {...slot.poseV1, lean: slot.poseV1.lean * 0.2} : slot.poseV1, slot.strideV1, entity.kind === "animal" ? "side" : "back", slot.human || slot.yautja ? 0 : ISLES_POSE_TUNING_V1.crouchSquash);
         if (slot.beast) {
           animalDetailV1(slot.beast, seenFrom(object));
           poseAnimalV1(slot.beast, slot.poseV1, slot.strideV1, state.seconds, Boolean(entity.airborne));
         }
-        if (slot.yautja) { yautjaDetailV1(slot.yautja.rig, seenFrom(object)); poseYautjaV1(slot.yautja.rig, slot.poseV1, slot.strideV1, state.seconds); }
+        if (slot.yautja) { yautjaDetailV1(slot.yautja.rig, seenFrom(object)); poseYautjaV1(slot.yautja.rig, slot.poseV1, cycle, state.seconds, slot.feetV1); }
         if (slot.human && !costumed) {
           const armed = (Boolean(slot.patrol) && entity.kind === "npc" && !firstPerson) || !entity.surrendered;
           if (armed) slot.human.arm();
           humanDetailV1(slot.human.rig, seenFrom(object));
-          poseHumanV1(slot.human.rig, slot.poseV1, slot.strideV1, state.seconds, armed);
+          poseHumanV1(slot.human.rig, slot.poseV1, cycle, state.seconds, armed, slot.feetV1);
+        }
+        if (planted && !entity.cloaked && seenFrom(object) < 9) {
+          if (slot.human) contactShadows(slot, slot.human.rig.joints.footL, slot.human.rig.joints.footR);
+          else if (slot.yautja) contactShadows(slot, slot.yautja.rig.joints.get("ankle-1")!, slot.yautja.rig.joints.get("ankle1")!);
         }
       }
       // The telegraph of a boss attack: a ring on the ground under it, growing and brightening as the blow comes.

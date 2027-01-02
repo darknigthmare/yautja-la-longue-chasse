@@ -4,6 +4,7 @@
 import {Euler, Matrix4, Quaternion, Sphere, Vector3, Color, type Material, type Mesh, type Object3D, type SkinnedMesh} from "three";
 import bodies from "../data/humanBodiesV1.json" with {type: "json"};
 import {ISLES_NEUTRAL_POSE_V1, type IslesBodyPoseV1} from "./islesActorPoseV1.ts";
+import {plantIslesLegsV1, type IslesFootworkV1} from "./islesFootworkV1.ts";
 import {islesLookHashV1} from "./islesLivingLookV1.ts";
 
 export interface HumanTintsV1 { skin?: string; coat?: string; legs?: string; hair?: string; hat?: string }
@@ -119,21 +120,36 @@ export function holdGunV1(rig: HumanRigV1, aim: number, kick: number): boolean {
 
 /** Moves the joints of a body for a frame. `seconds` only drives the breath. The body as a whole (lean, tilt, fall) is turned by
  * applyIslesBodyPoseV1, called with no squash: this one bends the knees instead of flattening the person. */
-export function poseHumanV1(rig: HumanRigV1, pose: IslesBodyPoseV1, stride: number, seconds: number, armed: boolean): void {
+export function poseHumanV1(rig: HumanRigV1, pose: IslesBodyPoseV1, stride: number, seconds: number, armed: boolean, feet?: IslesFootworkV1): void {
   const j = rig.joints, keep = 1 - Math.max(0, Math.min(1, pose.fall)), limp = 1 - keep, crouch = Math.max(0, Math.min(1, pose.crouch)) * keep, phase = stride * Math.PI * 2, swingBy = pose.swing * keep, pace = Math.min(1, Math.abs(swingBy) / 0.45);
   const breath = Math.sin(seconds * 1.5) * 0.012 * keep;
-  for (const [s, turn] of [["L", 0], ["R", Math.PI]] as const) {
-    const leg = j[("leg" + s) as HumanJointV1], shin = j[("shin" + s) as HumanJointV1], foot = j[("foot" + s) as HumanJointV1];
-    const step = Math.sin(phase + turn) * swingBy, lift = Math.max(0, -Math.cos(phase + turn)) * pace;
-    const hip = step * 0.95 - lift * 0.28 - crouch * 1.55 - limp * (s === "L" ? 0.35 : 0.08), knee = 0.05 * keep + lift * (0.55 + 0.75 * Math.max(0, pace - 0.35)) + crouch * 2.15 + limp * (s === "L" ? 0.7 : 0.15);
-    leg.rotation.set(hip, 0, (s === "L" ? -1 : 1) * (0.02 + crouch * 0.2 + limp * 0.12)); shin.rotation.set(knee, 0, 0); foot.rotation.set(-(hip + knee) * keep * (1 - 0.45 * lift) + Math.max(0, step) * 0.5 + limp * 0.4, 0, 0);
+  const planted = feet && pose.fall === 0;
+  if (planted) {
+    j.pelvis.quaternion.identity();
+    plantIslesLegsV1(feet, pose, 1, j.pelvis, rig.rest, j.legL, j.shinL, j.footL, j.legR, j.shinR, j.footR);
+  } else {
+    j.pelvis.position.x = 0;
+    for (const [s, turn] of [["L", 0], ["R", Math.PI]] as const) {
+      const leg = j[("leg" + s) as HumanJointV1], shin = j[("shin" + s) as HumanJointV1], foot = j[("foot" + s) as HumanJointV1];
+      const step = Math.sin(phase + turn) * swingBy, lift = Math.max(0, -Math.cos(phase + turn)) * pace;
+      const hip = step * 0.95 - lift * 0.28 - crouch * 1.55 - limp * (s === "L" ? 0.35 : 0.08), knee = 0.05 * keep + lift * (0.55 + 0.75 * Math.max(0, pace - 0.35)) + crouch * 2.15 + limp * (s === "L" ? 0.7 : 0.15);
+      leg.rotation.set(hip, 0, (s === "L" ? -1 : 1) * (0.02 + crouch * 0.2 + limp * 0.12)); shin.rotation.set(knee, 0, 0); foot.rotation.set(-(hip + knee) * keep * (1 - 0.45 * lift) + Math.max(0, step) * 0.5 + limp * 0.4, 0, 0);
+    }
+    const thigh = j.shinL.position.length(), calf = j.footL.position.length();
+    // The pelvis comes down by what the bent legs no longer reach, and bobs twice a stride.
+    j.pelvis.position.y = rig.rest - (1 - Math.cos(crouch * 1.55)) * thigh - (1 - Math.cos(crouch * 0.6)) * calf - Math.abs(Math.sin(phase)) * 0.028 * pace;
+    j.pelvis.rotation.set(0, Math.sin(phase) * 0.09 * pace, 0);
   }
-  const thigh = j.shinL.position.length(), calf = j.footL.position.length();
-  // The pelvis comes down by what the bent legs no longer reach, and bobs twice a stride.
-  j.pelvis.position.y = rig.rest - (1 - Math.cos(crouch * 1.55)) * thigh - (1 - Math.cos(crouch * 0.6)) * calf - Math.abs(Math.sin(phase)) * 0.028 * pace;
-  j.pelvis.rotation.set(0, Math.sin(phase) * 0.09 * pace, 0);
   j.spine.rotation.set(0.05 * pace + crouch * 0.55 + breath, 0, 0); j.upper.rotation.set(crouch * 0.12 + breath - pose.kick * 0.12, -Math.sin(phase) * 0.17 * pace * (armed ? 0.35 : 1), 0);
   j.neck.rotation.set(-crouch * 0.3, pose.look * 0.4 * keep, 0); j.head.rotation.set(-crouch * 0.3 + pose.guard * 0.5 + limp * 0.2, pose.look * 0.6 * keep, limp * 0.35);
+  if (planted) {
+    // Brace a raised rifle. An unarmed runner can turn much farther into the step.
+    const turn = feet.lateral * (1 - pose.aim);
+    j.spine.rotation.x += pose.lean - 0.18 * pose.kick;
+    j.spine.rotation.z = pose.tilt * 0.65 - feet.lateral * 0.085;
+    j.upper.rotation.y += turn * 0.23;
+    j.head.rotation.y -= turn * 0.13;
+  }
   const guard = Math.max(0, Math.min(1, pose.guard)) * keep, aim = Math.max(0, Math.min(1, pose.aim)) * (1 - guard) * keep;
   if (rig.gun) rig.gun.visible = armed;
   if (armed && rig.gun && rig.fore && guard < 0.5 && keep > 0.5) {

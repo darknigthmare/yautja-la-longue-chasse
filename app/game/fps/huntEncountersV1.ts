@@ -1,6 +1,6 @@
 import { canUseHuntFixedPostV1, type HuntFirstPersonModeV1 } from "./huntFirstPersonV1.ts";
 import { huntAuthoredObjectiveAvailableV1, huntAuthoredSiteInReachV1,
-  type HuntAuthoredRuntimeV1 } from "../systems/huntAuthoredObjectivesV1.ts";
+  huntAuthoredSiteThreatenedV1, type HuntAuthoredSiteV1, type HuntAuthoredObjectiveV1, type HuntAuthoredRuntimeV1 } from "../systems/huntAuthoredObjectivesV1.ts";
 import type { HuntCustomLevelV1 } from "../systems/huntCustomLevelV1.ts";
 import type { HuntEscortStateV1 } from "../systems/huntCustomRuntimeV1.ts";
 import type { BossMechanicState } from "../systems/huntSystems.ts";
@@ -8,7 +8,7 @@ import type { BossMechanicState } from "../systems/huntSystems.ts";
 /** This director reads the running hunt. Only the host can validate an objective,
  * move a convoy, admit a kill, persist a checkpoint or distribute a reward. */
 interface Body { x: number; width: number }
-interface Contact extends Body { id: string; alive: boolean; active: boolean }
+interface Contact extends Body { y: number; height: number; id: string; alive: boolean; active: boolean }
 interface EncounterWorld {
   world: { missionId: string };
   customLevel: HuntCustomLevelV1 | null;
@@ -37,8 +37,11 @@ const authoredDuels = [
 type DuelId = typeof authoredDuels[number]["id"] | "forge-duel" | "alpha-duel";
 
 export interface HuntFpsOfferV1 {
-  id: "corniche-patrol" | "towpath-relay" | "brood-watch" | DuelId;
-  stage: "patrol" | "beacon" | "traces" | "relay" | "escort" | "swarm" | "approach" | "duel";
+  id: "corniche-patrol" | "towpath-relay" | "archive-relay" | "site-watch" | "brood-watch" | DuelId | typeof traversals[number]["id"];
+  site?: string;
+  pendingSites?: number;
+  goal?: string;
+  stage: "watch" | "traverse" | "patrol" | "beacon" | "traces" | "relay" | "escort" | "swarm" | "approach" | "duel";
   title: string;
   mode: "mobile" | "fixed";
   progress: string;
@@ -92,6 +95,56 @@ function duel(game: EncounterWorld, id: DuelId, title: string): HuntFpsOfferV1 |
       : "Rejoins le cercle du duel." };
 }
 
+// Short traversals end on a native objective receipt. These are branches
+// of the authored level. A checkpoint in the middle may resume any step.
+const traversals = [
+  { key: "AME-P-M02", id: "workshop-entry", title: "Les deux accès du cirque", steps: ["scan", "reach", "interact"] },
+  { key: "AME-P-M07", id: "statue-search", title: "Les traces du reliquaire", steps: ["scan", "scan"] },
+  { key: "AME-P-M08", id: "forge-supply", title: "Les relais de la forge", steps: ["scan", "interact"] },
+  { key: "AME-P-M09", id: "court-path", title: "Les trois voies de la cour", steps: ["reach"] },
+  { key: "AME-A-M01", id: "prison-relay", title: "Le relais d’entrave", steps: ["scan", "scan", "interact"] },
+  { key: "AME-A-M05", id: "cage-escape", title: "Les sorties des cages", steps: ["scan", "interact"] },
+] as const;
+const posts = new Set(["AME-P-M07-step-06", "AME-P-M09-step-05", "AME-A-M01-step-04", "AME-A-M02-step-02",
+  "AME-A-M04-step-03", "AME-A-M05-step-05", "AME-A-M06-step-05", "AME-A-M07-step-02", "AME-A-M07-step-05"]);
+
+function routeOffer(game: EncounterWorld, key: string, objective: HuntAuthoredObjectiveV1,
+  runtime: HuntAuthoredRuntimeV1): HuntFpsOfferV1 | null {
+  const post = posts.has(objective.id) && objective.action === "hold";
+  const path = traversals.find(route => route.key === key &&
+    route.steps.some((step, i) => objective.action === step && objective.id === key + "-step-0" + (i + 1)));
+  if ((!post && !path) || !objective.id.startsWith(key + "-step-")) return null;
+  const { player } = game;
+  const pending = objective.sites.filter(site => !runtime.completedSiteIds.includes(site.id));
+  const metric = (s: HuntAuthoredSiteV1) => Math.hypot(s.x - center(player), s.y - player.y - player.height);
+  const next = pending.find(s => huntAuthoredSiteInReachV1(s, player)) ?? pending.sort((a, b) => metric(a) - metric(b))[0];
+  if (!next) return null;
+  const atSite = player.grounded && huntAuthoredSiteInReachV1(next, player);
+  const count = objective.sites.length;
+  const step = count > 1 ? `${count - pending.length}/${count} · ` : "";
+  const direction = (next.x - center(player)) * player.facing < -next.radius ? "Demi-tour"
+    : next.y < player.y + player.height - 68 ? "Monte au palier"
+    : next.y > player.y + player.height + 68 ? "Rejoins le niveau inférieur" : "Avance jusqu’au repère";
+  const site = next.id;
+  if (post) {
+    const radius = objective.clearRadius;
+    const threats = atSite && radius ? game.enemies.filter(actor => huntAuthoredSiteThreatenedV1(next, radius, [actor])) : [];
+    const behind = threats.some(enemy => (center(enemy) - center(player)) * player.facing < 0);
+    const stable = atSite && !postBlock(game) && !behind;
+    const remaining = Math.max(0, Math.ceil((next.holdSeconds ?? 5) - (runtime.heldSeconds[site] ?? 0)));
+    const hint = !atSite ? direction : behind ? "Menace derrière toi · demi-tour" : threats.length ? "Dégage le poste"
+      : stable ? `Tiens encore ${remaining} s` : "Immobilise-toi sur l’appui";
+    return { id: "site-watch", stage: stable ? "watch" : "approach", mode: stable ? "fixed" : "mobile",
+      title: objective.label, progress: step + hint, site, pendingSites: pending.length, goal: objective.id };
+  }
+  if (!path) return null;
+  const hint = objective.sitePolicy === "any" ? "Choisis le sol, le premier ou le second palier"
+    : !atSite ? direction : objective.action === "scan" ? "Observe le repère"
+    : objective.action === "interact" ? "Actionne le dispositif" : "Rejoins le poste";
+  return { id: path.id, title: path.title, stage: "traverse", mode: "mobile", site, pendingSites: pending.length,
+    goal: path.key + "-step-0" + path.steps.length, progress: step + hint };
+}
+
 function relayOffer(game: EncounterWorld): HuntFpsOfferV1 | null {
   const convoy = game.customLevel?.escort?.convoy, escort = game.customRuntimeV1?.escort;
   if (!convoy || escort?.phase !== "convoy" || escort.integrity <= 0) return null;
@@ -99,7 +152,8 @@ function relayOffer(game: EncounterWorld): HuntFpsOfferV1 | null {
   // movement would also prevent the convoy from ever reaching that relay.
   const relay = convoy.checkpoints.findIndex((x, i) => i > escort.convoyStage &&
     escort.frontierX >= x && Math.abs(center(game.player) - x) <= 210);
-  return { id: "towpath-relay", title: "Guet du chemin de halage", mode: "fixed", stage: "relay", relay,
+  const archives = game.customLevel?.authoredScene?.missionKey === "AME-P-M06";
+  return { id: archives ? "archive-relay" : "towpath-relay", title: archives ? "Convoi des archives" : "Guet du chemin de halage", mode: "fixed", stage: "relay", relay,
     blocked: relay < 0 ? "Franchis un relais puis arrête-toi à proximité." : postBlock(game),
     progress: "Couvre le chargement jusqu’au relais puis reprends l’escorte en mouvement." };
 }
@@ -109,7 +163,7 @@ function relayOffer(game: EncounterWorld): HuntFpsOfferV1 | null {
 export function huntFpsRelayMarkerV1(game: EncounterWorld) {
   const scene = game.customLevel?.authoredScene, convoy = game.customLevel?.escort?.convoy;
   const escort = game.customRuntimeV1?.escort;
-  if (!inHunt(game) || scene?.missionKey !== "AME-P-M04" || !scene.escortStartsAfter ||
+  if (!inHunt(game) || (scene?.missionKey !== "AME-P-M04" && scene?.missionKey !== "AME-P-M06") || !scene.escortStartsAfter ||
     !game.completedObjectives.has(scene.escortStartsAfter) || !convoy || escort?.phase !== "convoy") return null;
   const index = convoy.checkpoints.findIndex((x, i) => i > 0 && x > escort.frontierX);
   if (index < 1) return null;
@@ -147,10 +201,12 @@ export function huntFpsOfferV1(game: EncounterWorld, held: ReadonlySet<string>):
       return { id: "corniche-patrol", stage: scan ? "traces" : "beacon", title: "Traque sur la corniche", mode: "mobile",
         progress: `${scan ? `Traces ${objective.sites.length - pending.length}/${objective.sites.length}` : "Borne"} · ${hint}` };
     }
-    case "AME-P-M04-step-04": return relayOffer(game);
+    case "AME-P-M04-step-04":
+    case "AME-P-M06-step-02": return relayOffer(game);
     default: {
       const match = authoredDuels.find(d => d.objective === objective.id);
-      if (!match || !objective.targetActorIds.includes(game.boss.id)) return null;
+      if (!match) return routeOffer(game, scene.missionKey, objective, game.authoredRuntimeV1);
+      if (!objective.targetActorIds.includes(game.boss.id)) return null;
       return duel(game, match.id, match.title);
     }
   }
@@ -160,7 +216,8 @@ export function startHuntFpsEncounterV1(game: EncounterWorld, held: ReadonlySet<
   origin: HuntFirstPersonModeV1, expected: HuntFpsOfferV1): HuntFpsSessionV1 | null {
   const offer = huntFpsOfferV1(game, held);
   if (!game.paused || !offer || offer.blocked || offer.id !== expected.id || offer.wave !== expected.wave ||
-      offer.relay !== expected.relay || offer.stage !== expected.stage) return null;
+      offer.site !== expected.site || offer.pendingSites !== expected.pendingSites ||
+      offer.goal !== expected.goal || offer.relay !== expected.relay || offer.stage !== expected.stage) return null;
   return { ...offer, origin, startedAt: game.elapsed };
 }
 
@@ -168,8 +225,11 @@ export function startHuntFpsEncounterV1(game: EncounterWorld, held: ReadonlySet<
  * follows simulated time only. The caller emits the cry on the first live tick. */
 export function stepHuntFpsEncounterV1(game: EncounterWorld, session: HuntFpsSessionV1,
   held: ReadonlySet<string>, mode: HuntFirstPersonModeV1): HuntFpsSessionV1 | "complete" | "interrupted" {
-  if (mode !== session.mode || !inHunt(game) || game.elapsed < session.startedAt) return "interrupted";
+  if (mode !== session.mode || game.player.health <= 0 || game.elapsed < session.startedAt) return "interrupted";
   if (game.paused) return session;
+  // A final watch and the extraction can be acknowledged on the same tick.
+  if (session.goal && (inHunt(game) || game.phase === "extraction") && game.completedObjectives.has(session.goal)) return "complete";
+  if (!inHunt(game)) return "interrupted";
   if (session.id === "brood-watch") {
     const group = session.targets?.map(id => game.enemies.find(enemy => enemy.id === id));
     if (!group?.length || group.some(enemy => !enemy)) return "interrupted";
@@ -178,7 +238,7 @@ export function stepHuntFpsEncounterV1(game: EncounterWorld, session: HuntFpsSes
     if (remaining <= 0 || alive === 0) return "complete";
     return { ...session, called: true, progress: `Tenir · ${remaining} s · ${alive} en vie` };
   }
-  if (session.id === "towpath-relay") {
+  if (session.id === "towpath-relay" || session.id === "archive-relay") {
     const escort = game.customRuntimeV1?.escort, convoy = game.customLevel?.escort?.convoy, index = session.relay;
     if (!convoy || !escort || index === undefined || escort.phase === "failed" || escort.integrity <= 0) return "interrupted";
     if (escort.phase === "complete") return "complete";

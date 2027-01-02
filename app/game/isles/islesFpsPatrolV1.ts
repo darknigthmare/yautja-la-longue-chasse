@@ -4,7 +4,7 @@ import {
   Color, DoubleSide, Float32BufferAttribute, Mesh, MeshLambertMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader,
   type Group, type Object3D, type Texture,
 } from "three";
-import {fpsEnemyCellV1, fpsEnemySheetV1} from "../fps/fpsEnemyFacingV1";
+import {fpsEnemyCellV1, fpsEnemyPivotV1, fpsEnemySheetV1} from "../fps/fpsEnemyFacingV1";
 import type {IslesViewEntityV1} from "./islesSceneV1";
 import type {IslesResourceScopeV270} from "./islesRenderResourcesV270";
 
@@ -77,12 +77,15 @@ type Frame = {x: number; y: number; width: number; height: number};
 function useFrame(mesh: PatrolMesh, source: {width: number; height: number}, rect: Frame, index: number, mirror: boolean) {
   if (mesh.userData.frame === index && mesh.userData.mirror === mirror) return;
   const position = mesh.geometry.getAttribute("position"), uv = mesh.geometry.getAttribute("uv");
+  // Sample only down to the actual sole. The padded border must not
+  // suspend the guard above the plane of the real 1.71 m body.
+  const sole = fpsEnemyPivotV1("common--colonial-patrol", index)?.[1] ?? rect.height;
   for (let i = 0; i < position.count; i++) {
     const u = 0.5 + (mirror ? -1 : 1) * position.getX(i), v = 0.5 - position.getY(i);
     // Rectangles use top-left coordinates. Three uploads image textures with
     // flipY, so the top of the original sheet samples v=1.
     uv.setXY(i, (rect.x + 0.5 + u * (rect.width - 1)) / source.width,
-      1 - (rect.y + 0.5 + v * (rect.height - 1)) / source.height);
+      1 - (rect.y + 0.5 + v * (sole - 1)) / source.height);
   }
   uv.needsUpdate = true;
   mesh.scale.set(HEIGHT * rect.width / rect.height, HEIGHT, 1);
@@ -115,8 +118,11 @@ export function createIslesFpsPatrolsV1(shared: IslesResourceScopeV270,
       // Isles yaw zero faces +Z. Positive relative yaw faces screen right
       // when the observer looks toward this actor. A pan alone never flips it.
       const bearing = Math.atan2(eye.x - entity.x, eye.z - entity.z);
-      const relative = entity.facing - bearing;
-      const {index, mirror} = fpsEnemyCellV1(Math.cos(relative), actor.step, Math.sin(relative) < -0.0001);
+      // During a search the patrol follows its own sweep. It never acquires
+      // an observer just because its detailed model is still loading.
+      const relative = entity.facing - bearing + (entity.pose?.look ?? 0) * .63;
+      const gesture = (entity.pose?.lunge ?? 0) > .42 ? 3 : actor.step;
+      const {index, mirror} = fpsEnemyCellV1(Math.cos(relative), gesture, Math.sin(relative) < -0.0001);
       const rect = source.frames[index];
       if (rect && rect.width > 0 && rect.height > 0) {
         if (!actor.mesh) {
@@ -126,7 +132,13 @@ export function createIslesFpsPatrolsV1(shared: IslesResourceScopeV270,
         useFrame(actor.mesh, source, rect, index, mirror);
         // Keep an upright camera-facing plane across the screen. Rotating
         // the card toward the eye would shear feet on a wide-angle lens.
-        actor.mesh.rotation.y = billboardYaw - entity.facing;
+        const yaw = billboardYaw - entity.facing;
+        actor.mesh.rotation.y = yaw;
+        const pivot = fpsEnemyPivotV1("common--colonial-patrol", index);
+        if (pivot) {
+          const offset = (rect.width / 2 - pivot[0]) * HEIGHT / rect.height * (mirror ? -1 : 1);
+          actor.mesh.position.set(offset * Math.cos(yaw), HEIGHT / 2, -offset * Math.sin(yaw));
+        }
         actor.mesh.visible = true; actor.body.visible = false;
         return;
       }

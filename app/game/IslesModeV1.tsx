@@ -1471,11 +1471,19 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       souterrainFade.style.opacity = String(Math.max(0, Math.min(1, left)));
     };
     const souterrainNote = (text: string) => { if (living) { living.log.push(text); if (living.log.length > 4) living.log.shift(); } };
+    let exitForPlace: {id: string; spawn: ReturnType<typeof islesUndergroundSpawnV1>} | undefined;
+    const undergroundExit = () => {
+      if (!inside || !archipelago?.underground) return null;
+      if (exitForPlace?.id !== inside.placeId) {
+        exitForPlace = {id: inside.placeId, spawn: islesUndergroundSpawnV1(archipelago.underground, inside.placeId, map.tileMeters)};
+      }
+      return exitForPlace.spawn;
+    };
     /** The entrance within reach of the hunter on the surface, or the way out within reach inside. */
     const doorway = () => {
       if (!archipelago?.underground) return null;
       if (inside) {
-        const spawn = islesUndergroundSpawnV1(archipelago.underground, inside.placeId, map.tileMeters);
+        const spawn = undergroundExit();
         if (!spawn || Math.hypot(actor.x - spawn.x, actor.z - spawn.z) > ISLES_UNDERGROUND_REACH_V1.exit) return null;
         // From alert 2, a place of a network V2 lets the hunter out by the way of the escape route.
         const escape = souterrainHere()?.escape;
@@ -2819,6 +2827,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         ?Math.max(0,1-(seconds-fpsFiredReceipt.startedAt)/.18):0;
       const lightning=living?.weather&&!inside&&islesLightningAtV1(living.weather,worldHour(),seed);
       return {appearance:hunter.appearance,weaponId,modelId,seconds,
+        shotAge:heldGear==="netgun"&&gearPose?.attack&&fpsGearReceipt?.id===heldGear
+          ?seconds-fpsGearReceipt.startedAt:!heldGear&&!swing&&rangedGesture?sinceRelease:undefined,
+        weaponHeat:heldGear||swing?0:islesWeaponModelIdV283(equipment,weaponId)
+          ?islesWeaponHeatV283(equipment,weaponId).heat/100:weaponId==="plasma-caster"?equipment.heat/freeRules.player.plasmaOverheat:0,
         surface:islesHandSurfaceV1({health:health(),maxHealth:armor.maxHealth,reducedMotion,reducedGore:hunter.settings.reducedGore,
           climate:living?.weather?.type??(match?.rain?"pluie":match?.fog?"brouillard":"clair"),sheltered:!!inside,
           swimming:actor.swimming,wading:actor.wading,secondsSinceContact:seconds-fpsHumanContactAt}),
@@ -6069,7 +6081,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         yaw, zoomHalfHeight: zoomShown, entities: list, thermal, vision, night, nightFactor, seconds, infestationResin: infestationResinView,
         firstPerson:fpsControl.mode==="isometric"?undefined:islesFpsViewV1(fpsControl,islesFpsEyeHeightV1(movement.bodyHeight,actor.diveDepth)),
         // Below or inside: dark background, a lamp on the hunter, walls cut 4 m above his floor (islesSceneV1).
-        underground: inside ? {kind: inside.kind, floor: heightAtV1(map, ...tileAtV1(map, actor.x, actor.z))} : null,
+        underground: inside ? {kind: inside.kind, floor: heightAtV1(map, ...tileAtV1(map, actor.x, actor.z)),
+          exit: fpsControl.mode === "isometric" ? undefined : undergroundExit()} : null,
         underwater: inside ? null : (() => { const reading = diveReading(); return reading ? {depth: reading.depth, light: reading.light, visibility: reading.visibilityMeters} : null; })()});
       const overlay=fpsOverlayRef.current,overlayContext=overlay?.getContext("2d");
       if(overlay&&overlayContext){

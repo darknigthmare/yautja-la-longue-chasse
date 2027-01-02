@@ -42,6 +42,7 @@ async function serve(page,host,body){
 const outputs=result=>new Map(result.outputFiles.map(f=>["/"+path.basename(f.path),Buffer.from(f.contents)]));
 
 const views={bureau:{width:1280,height:720},portrait:{width:390,height:844}};
+const fragments=process.argv.includes("--fragments");
 async function memory(){
   const host=outputs(await build({...shared,entryPoints:["tests/browser/fps-boss-encounters-20261222.fixture.tsx"],outfile:"host.js",
     format:"esm",loader:{".module.css":"local-css"},plugins:[{name:"qa",setup(builder){
@@ -58,43 +59,62 @@ async function memory(){
     await page.goto(origin+"/?scene=cinder");
     await page.getByRole("button",{name:"Commencer la chasse"}).click({timeout:110000});
     await page.waitForFunction(()=>window.hunt()?.elapsed>0);
-    // Beside the first mark, on the ground, away from the patrols.
-    const place=()=>page.evaluate(()=>{const g=window.hunt(),p=g.player,n=g.scanNodes[0];
+    for (const index of fragments?[0,1,2]:[0]) {
+    const fixed=fragments && (view==="portrait" ? index!==1 : index===1);
+    // Set up only the approach. The keyboard scan, reading and return go through the host.
+    const place=()=>page.evaluate(i=>{const g=window.hunt(),p=g.player,n=g.scanNodes[i];
       for(const e of g.enemies)if(Math.abs(e.x-n.x)<1500)e.active=false;
       const y=g.world.floorY-p.height;
-      Object.assign(p,{x:n.x-p.width/2-60,y,previousY:y,velocityX:0,velocityY:0,grounded:true,facing:1,health:p.maxHealth,maskOn:true,scanCooldown:0});});
-    const shot=async label=>writeFile(path.join(out,label+"-"+name+".jpg"),await page.screenshot({type:"jpeg",quality:72}));
+      Object.assign(p,{x:n.x-p.width/2-60,y,previousY:y,velocityX:0,velocityY:0,grounded:true,facing:1,health:p.maxHealth,maskOn:true,scanCooldown:0});},index);
+    const shot=async label=>writeFile(path.join(out,label+"-"+name+(fragments?"-"+(index+1)+(fixed?"-fixe":"-mobile"):"")+".jpg"),await page.screenshot({type:"jpeg",quality:fragments?90:72}));
     const open=page.locator("[data-hunt-fps-memory-open]"),screen=page.locator("[data-hunt-fps-memory]");
     await place();
     await page.getByRole("button",{name:"Mettre en pause, consulter la carte et le sac",exact:true}).click();
     const modal=page.getByRole("dialog",{name:"Chasse en pause · Carte et sac"});
-    await modal.getByRole("radio",{name:"Chasse subjective"}).check();
+    await modal.getByRole("radio",{name:fixed?"Poste d’affût":"Chasse subjective"}).check();
     await modal.getByRole("button",{name:"Reprendre",exact:true}).click();
     await page.waitForTimeout(500);
     assert.equal(await open.count(),0,"an unread mark stays silent");
     await place();
     await page.evaluate(()=>document.querySelector("canvas.hunt-canvas")?.focus());
     await page.keyboard.press("KeyV",{delay:120});
-    await page.waitForFunction(()=>window.hunt().scanNodes[0].scanned,undefined,{timeout:20000});
+    await page.waitForFunction(i=>window.hunt().scanNodes[i].scanned,index,{timeout:20000});
     await open.waitFor();
     const box=await open.boundingBox();
     assert.ok(box.height>=44&&box.x>=0&&box.x+box.width<=views[view].width,JSON.stringify(box));
-    await shot("marque");
+    if(!fragments)await shot("marque");
+    assert.equal(await open.getAttribute("data-hunt-fps-memory-open"),await page.evaluate(i=>window.hunt().scanNodes[i].id,index));
     const state=()=>page.evaluate(()=>{const g=window.hunt();return JSON.stringify([g.elapsed,g.player.health,g.player.energy,g.player.medicomps,g.scanNodes.map(n=>n.scanned)]);});
     await open.click();
     await screen.waitFor();
     assert.equal(await page.evaluate(()=>window.hunt().paused),true);
     const frozen=await state();
     const phase=p=>page.waitForFunction(p=>document.querySelector("[data-hunt-fps-memory]")?.dataset.phase===p,p,{timeout:30000});
-    await phase("echo");await page.waitForTimeout(1500);await shot("memoire");
-    await phase("end");await shot("memoire-fin");
+    await phase("echo");
+    if (fragments) {
+      for (const clue of [1,2,3]) {
+        const button=page.getByRole("button",{name:"Arrêt sur l’indice "+clue});
+        if(view==="portrait")await button.tap();else await button.press("Enter");
+        await phase("held");
+        await page.waitForFunction(i=>document.querySelector("[data-hunt-fps-memory]").dataset.clue===String(i),clue);
+        assert.equal(await button.getAttribute("aria-pressed"),"true");
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        await shot("indice"+clue);
+      }
+      await page.locator("[data-hunt-fps-replay]").click();
+      await phase("link");await phase("end");
+    }else{
+      await page.waitForTimeout(1500);await shot("memoire");
+      await phase("end");await shot("memoire-fin");
+    }
     assert.equal(await state(),frozen,"the memory changes nothing in the hunt");
     const back=page.locator("[data-hunt-fps-memory-return]"),b=await back.boundingBox();
     assert.ok(b.height>=44&&b.y+b.height<=views[view].height,JSON.stringify(b));
     await back.click();
     await screen.waitFor({state:"detached"});
     assert.equal(await page.evaluate(()=>window.hunt().paused),false);
-    console.log(name,"lecture, pause, retour OK");
+    console.log(name,index+1,fixed?"fixed":"mobile","lecture, pause, retour OK");
+    }
     await context.close();
   }
 }

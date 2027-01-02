@@ -6,6 +6,7 @@ import {clad} from "../spee/matter.ts";
 import {gearMaterial} from "../spee/yautjaForge.ts";
 import {linger, stride} from "../spee/yautjaGait.ts";
 import {skinMaterial, type SkinLook} from "../spee/yautjaBody.ts";
+import {plantIslesLegsV1, type IslesFootworkV1} from "./islesFootworkV1.ts";
 import type {IslesBodyPoseV1} from "./islesActorPoseV1";
 
 export interface YautjaLookV1 { id: string; height: number; eyes: string; skin: SkinLook; staff?: boolean; wrist?: string; locks: {band?: string; grain?: string} }
@@ -53,21 +54,37 @@ export function yautjaDetailV1(rig: YautjaRigV1, metres: number): void {
 }
 const REST = 0.965;
 /** The gait of the hunters over the pose of the islands: the legs keep its cadence, the arms its blows. */
-export function poseYautjaV1(rig: YautjaRigV1, pose: IslesBodyPoseV1 | null, cycle: number, seconds: number): void {
+export function poseYautjaV1(rig: YautjaRigV1, pose: IslesBodyPoseV1 | null, cycle: number, seconds: number, feet?: IslesFootworkV1): void {
   const j = (name: string) => rig.joints.get(name)!, {trunk, look} = rig, up = 1 - Math.min(1, Math.max(0, pose?.fall ?? 0)), crouch = (pose?.crouch ?? 0) * up;
   for (const joint of rig.joints.values()) joint.rotation.set(0, 0, 0);
   trunk.position.set(0, REST, 0); for (const s of [-1, 1]) { j("shoulder" + s).rotation.set(0.1, 0, s * 0.22); j("elbow" + s).rotation.x = 0.3; }
   // The cadence of the legs gives the pace whose steps are as long.
-  const beat = pose?.stride ?? 0, pace = Math.min(8, 1.24 * beat / Math.max(0.2, 1 - 0.38 * beat)), walk = Math.min(1, beat * 3) * up;
+  const planted = feet && pose && !look.staff && !pose.fall;
+  const beat = (pose?.stride ?? 0) * (planted ? feet.pace : 1), pace = Math.min(8, 1.24 * beat / Math.max(0.2, 1 - 0.38 * beat)), walk = Math.min(1, beat * 3) * up;
   if (walk > 0) stride(trunk, cycle * Math.PI * 2, pace, walk, crouch, seconds);
   if (walk < 1 && up > 0) linger(trunk, seconds, (1 - walk) * up, rig.seed);
   if (crouch > 0 && walk < 1) {
     const k = crouch * (1 - walk); trunk.position.y -= 0.3 * k; trunk.rotation.x -= 0.4 * k;
     for (const s of [-1, 1]) { j("hip" + s).rotation.x += 1.32 * k; j("knee" + s).rotation.x -= 1.62 * k; j("ankle" + s).rotation.x += 0.7 * k; }
   }
-  const blow = Math.max(pose?.lunge ?? 0, pose?.kick ?? 0) * up, aim = (pose?.aim ?? 0) * up, guard = (pose?.guard ?? 0) * up;
+  // The island AI reports a flinch and a strike through the same kick.
+  // On a hit the wrist comes back, the visor follows the neck, and the
+  // planted ankle stays level even as the armoured torso rolls away.
+  const flinch = planted && pose.lean < -0.05 ? pose.kick : 0;
+  if (planted) {
+    trunk.rotation.x += 0.38 * flinch;
+    trunk.rotation.z += feet.lateral * (0.10 + pose.tilt * 0.65);
+    const neck = j("planet-neck");
+    neck.rotation.z -= trunk.rotation.z * 0.72;
+    neck.rotation.x += flinch * 0.14;
+    if (pose.aim > 0) neck.rotation.y *= 1 - pose.aim;
+    plantIslesLegsV1(feet, pose, -1, trunk, REST, j("hip-1"), j("knee-1"), j("ankle-1"), j("hip1"), j("knee1"), j("ankle1"));
+  }
+  const blow = Math.max(pose?.lunge ?? 0, flinch ? 0 : pose?.kick ?? 0) * up, aim = (pose?.aim ?? 0) * up, guard = (pose?.guard ?? 0) * up;
   for (const s of [-1, 1]) {
     const arm = j("shoulder" + s), fore = j("elbow" + s), strike = s > 0 ? blow : blow * 0.35;
+    arm.rotation.x -= flinch * 0.46;
+    fore.rotation.x += flinch * 0.3;
     // Blades up when it faces its prey; the right arm goes first.
     arm.rotation.x += 0.62 * aim + 1.05 * strike + 1.5 * guard; arm.rotation.z += s * (0.22 * aim - 0.14 * strike); fore.rotation.x += 0.85 * aim * (1 - strike) + 0.9 * guard - 0.2 * strike;
   }

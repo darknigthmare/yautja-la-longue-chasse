@@ -353,9 +353,12 @@ export function layoutFpsReferenceViewmodelV1(entry: FpsReferenceViewmodelRegist
     const available = muzzle.x < 0 ? aim.x : 1 - aim.x;
     const space = available * width / Math.max(1, depth);
     const clearance = clamp(Math.max((space - .46) / .54, (available - .5) * 3.2), 0, 1);
-    base = height / ch * 1.08 * (1 - .045 * pulse);
+    base = height / ch * 1.08;
     if (distance > 0) {
-      const advance = Math.max(0, depth * (.355 + .025 * pulse) / distance - base) * clearance;
+      // Even a narrow gate can absorb part of the recoil along the bore.
+      // Let fitScale bound the travel while keeping the rear cut outside.
+      const recoil = Math.min(width, height) * .028 * pulse * (entry.mode === "rifle" ? 1 : entry.mode === "wrist-cannon" ? clearance : .42);
+      const advance = Math.max(0, depth * .355 / distance - base) * clearance + recoil / distance;
       anchorPixels = { x: aimPixels.x + muzzle.x * advance, y: aimPixels.y + muzzle.y * advance };
     }
   }

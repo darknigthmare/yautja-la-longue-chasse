@@ -61,7 +61,26 @@ try{
   const remoteId='remote:v270-audio-peer';
   await check('complete Isles observer renders the exact native remote equipped profile',async()=>{const s=await state();assert.equal(s.stats.hunterMissing,0);assert.equal(s.stats.nativeRemoteMissing,0);assert.equal(s.peers.peers[0].view.profile.appearance.bodyMorphId,'feral');assert.equal(s.audio.active,0);await shot('01-native-feral-rest',remoteId);return{stats:s.stats,peer:s.peers.peers[0].view.profile};});
   await check('real received voice drives the native composite and a separate spatial channel',async()=>{await start();await game.waitForFunction(()=>window.__islesV1.hunterVisuals().some(p=>p.id.startsWith('remote:')&&p.vocalCue==='roar'&&p.vocalAge>.15));const s=await state();assert.equal(s.audio.active,1);assert.ok(s.audio.peers[0].gain>0&&s.audio.peers[0].pan!==0);assert.notEqual(s.face.cue,'roar');await shot('02-native-feral-speaking',remoteId);return{audio:s.audio,visual:s.visuals.find(p=>p.id===remoteId)};});
-  await check('position updates pan a playing voice without restarting its audio age',async()=>{await peer.evaluate(()=>window.islesVocalPeerQA.stop());await idle();await peer.evaluate(p=>window.islesVocalPeerQA.place({x:p.x+5,y:p.y,z:p.z}),base);await game.waitForTimeout(200);await start();const before=(await state()).audio.peers[0];await peer.evaluate(p=>window.islesVocalPeerQA.place({x:p.x-5,y:p.y,z:p.z}),base);await game.waitForFunction(p=>window.__islesV1.remoteAudio().peers[0]?.pan*p<0,before.pan);const after=(await state()).audio.peers[0];assert.ok(after.age>before.age);assert.equal(after.sequence,before.sequence);return{before,after};});
+  await check('position updates pan a playing voice without restarting its audio age',async()=>{
+    await peer.evaluate(()=>window.islesVocalPeerQA.stop());await idle();
+    await peer.evaluate(p=>window.islesVocalPeerQA.place({x:p.x+5,y:p.y,z:p.z}),base);
+    await game.waitForTimeout(200);await start();
+    const before=(await state()).audio.peers[0];
+    assert.ok(Number.isFinite(before.age));
+    await peer.evaluate(p=>window.islesVocalPeerQA.place({x:p.x-5,y:p.y,z:p.z}),base);
+    // Keep the sample that crossed the centre. The next frame can follow the end of the clip.
+    const sample=await game.waitForFunction(pan=>{
+      const current=window.__islesV1.remoteAudio().peers[0];
+      return current?.pan*pan<0 ? current : null;
+    },before.pan);
+    const after=await sample.jsonValue();
+    await sample.dispose();
+    assert.ok(Number.isFinite(after.age)&&after.age>before.age);
+    assert.equal(after.id,before.id);
+    assert.equal(after.session,before.session);
+    assert.equal(after.sequence,before.sequence);
+    return{before,after};
+  });
   await check('local vocal input publishes a fresh event and does not preempt the remote channel',async()=>{await start();await key(game,'press','Quote');await game.waitForFunction(()=>window.__islesV1.face().cue==='growl'&&window.__islesV1.face().audioAge!==null);await peer.waitForFunction(()=>window.islesVocalPeerQA.state().remotes.some(p=>p.vocal?.voice?.cue==='growl'));const s=await state();assert.equal(s.audio.active,1);assert.equal(s.audio.peers[0].cue,'roar');return{local:s.face,remote:s.audio.peers[0]};});
   await check('explicit stop cancels audio and the native receipt despite an old visual cue',async()=>{assert.equal(await peer.evaluate(()=>window.islesVocalPeerQA.stop()),true);await peer.evaluate(()=>window.islesVocalPeerQA.pose({faceCue:{cue:'roar',seq:50}}));await idle();const s=await state();assert.equal(s.audio.active,0);assert.equal(s.visuals.find(p=>p.id===remoteId).vocalCue,null);return s.audio;});
   await check('out-of-range events are consumed and do not replay when the source returns',async()=>{await peer.evaluate(p=>window.islesVocalPeerQA.place({x:p.x+200,y:p.y,z:p.z}),base);await game.waitForTimeout(250);const before=(await state()).audio.started;assert.equal(await peer.evaluate(()=>window.islesVocalPeerQA.start('roar')),true);await game.waitForTimeout(200);await peer.evaluate(p=>window.islesVocalPeerQA.place({x:p.x+5,y:p.y,z:p.z}),base);await game.waitForTimeout(300);const s=await state();assert.equal(s.audio.started,before);assert.equal(s.audio.active,0);return s.audio;});

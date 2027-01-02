@@ -317,6 +317,7 @@ test("the actual native primary action uses held FPS gear while the classic prim
 test("the native FPS scene draws all nine roster sheets from the actor bank and keeps the foot anchor",async()=>{
   const r=await nativeRuntime();
   const sheets=JSON.parse(await readFile("app/game/data/fpsEnemyFacingV1.json","utf8"));
+  const pivots=JSON.parse(await readFile("app/game/data/fpsEnemyPivotsV1.json","utf8"));
   const f=nativeFixture(r);
   Object.assign(f.target,{boss:false,scanned:false,telegraph:0,velocityX:0,hitFlash:0,hitStunSeconds:0,pendingAttackId:null});
   const calls=[];
@@ -336,6 +337,9 @@ test("the native FPS scene draws all nine roster sheets from the actor bank and 
       assert.deepEqual(calls[0],[f.target.x+f.target.width/2,f.target.y+f.target.height]);
       assert.equal(calls[1][0],image);
       assert.deepEqual(calls[1].slice(1,5),[cell.x,cell.y,cell.width,cell.height]);
+      const [x,y,w,h]=calls[1].slice(5),[chest,ground]=pivots[sheet.id][index];
+      assert.ok(Math.abs(x+chest*w/cell.width)<1e-6,"the chest stays on the native aim ray");
+      assert.ok(Math.abs(y+ground*h/cell.height)<1e-6,"the measured sole stays on the native foot anchor");
       assert.equal(calls.length,2);
     }
   }

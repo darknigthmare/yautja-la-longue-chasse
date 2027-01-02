@@ -4,7 +4,7 @@ import { ENVIRONMENT_PROP_RUNTIME_ASSETS } from "../app/game/environmentPropRunt
 import { ENVIRONMENT_PROP_AVAILABLE_RUNTIME_IDS } from "../app/game/environmentPropAvailabilityData.ts";
 import { huntFirstPersonCameraV1, projectHuntFirstPersonPlatformV1, projectHuntFirstPersonV1 } from "../app/game/fps/huntFirstPersonV1.ts";
 import { drawHuntGroundV1, drawHuntLedgeGrainV1, huntSurfaceRowV1 } from "../app/game/fps/huntGroundV1.ts";
-import { drawHuntFpsLedgeV1, drawHuntFpsPlatformShadowV1, drawHuntFpsRockV1, loadHuntFpsReliefV1 } from "../app/game/fps/huntPassageReliefV1.ts";
+import { drawHuntFpsLedgeV1, drawHuntFpsPlatformShadowV1, drawHuntFpsRockV1, loadHuntFpsReliefV1, shadeHuntFpsPlatformV1 } from "../app/game/fps/huntPassageReliefV1.ts";
 
 const player = { x: 180, y: 508, width: 72, height: 116, facing: 1 };
 const camera = huntFirstPersonCameraV1(player, 1280, 648);
@@ -127,4 +127,35 @@ test("visible ledges borrow one cached pattern in bounded bands and rear ledges 
   assert.equal(shadows.length, 0);
   drawHuntFpsPlatformShadowV1(ctx, frame, slab, 80);
   assert.equal(shadows.length, 1);
+});
+
+test("the Cinder soffit samples the same stone at the same place after turning around, bounded to 96 bands", () => {
+  const platform = { x: 100, y: 424, width: 1800, height: 24, collision: "one-way" };
+  const draws = [], transforms = [];
+  const ctx = { beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, save() {}, restore() {}, translate() {},
+    scale(x, y) { transforms.push([x, y]); }, clip() {}, fillRect() {}, drawImage(...args) { draws.push(args); },
+    createLinearGradient() { return { addColorStop() {} }; } };
+  const plate = { naturalWidth: 768, naturalHeight: 210 };
+  const render = (x, facing) => {
+    draws.length = 0;
+    const c = { ...camera, x, facing };
+    const face = projectHuntFirstPersonPlatformV1(c, platform).find(f => f.kind === "underside");
+    assert.ok(face);
+    shadeHuntFpsPlatformV1(ctx, { camera: c, palette, relief: { basaltLip: plate }, scenery: {} }, platform, face);
+    assert.deepEqual(transforms.at(-1), [facing, 1]);
+    assert(draws.length > 10 && draws.length <= 96);
+    for (const [image, sx, sy, sw, sh, dx, dy, dw, dh] of draws) {
+      assert.equal(image, plate); assert.equal(sx, 24); assert.equal(sw, 720);
+      assert(sy >= 24 && sy + sh <= 186.001 && sh >= 1);
+      assert.equal(dx + dw / 2, 0); assert(dy < c.horizon && dh > 0);
+    }
+    return draws.map(([, , sy]) => sy);
+  };
+  const a = render(1000, 1), b = render(1000, -1);
+  // A platform centred under the eye is sampled in opposite directions.
+  assert.notDeepEqual(a, b);
+  assert.deepEqual(render(1000, 1), a);
+  // When both first bands look at the same spot the sampled row agrees.
+  const d = (camera.eyeY - platform.y - platform.height) * camera.focal / (camera.horizon - 1.5);
+  assert(Math.abs(render(1000 - d, 1)[0] - render(1000 + d, -1)[0]) < 1e-7);
 });

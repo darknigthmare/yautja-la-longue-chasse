@@ -1,0 +1,129 @@
+{
+  "chromium": "154.0.8037.57",
+  "width": 960,
+  "height": 540,
+  "scope": "Décors seuls, sans acteurs, mains ni marqueurs. Caméra positionnée pour le contrôle.",
+  "results": [
+    {
+      "file": "galerie.webp",
+      "sha256": "9ceaddcdf84c9d167ebd3de2be92a182b20e1d578376d8a1c244d2f7ba481ac4",
+      "world": "amengi-p-m05-native-v1",
+      "x": 140,
+      "mode": "mobile",
+      "habitat": "gallery",
+      "sites": 19
+    },
+    {
+      "file": "forge.webp",
+      "sha256": "671369a14b0f59a504556f76947900e634ab7d87bbb196149a93d69ce01d975b",
+      "world": "amengi-p-m08-native-v1",
+      "x": 144,
+      "mode": "mobile",
+      "habitat": "foundry",
+      "sites": 20
+    },
+    {
+      "file": "canopee.webp",
+      "sha256": "328ed860ac5988b8d2bbf9f9929d70f336336647497066d9f4474793cdc8b0b1",
+      "world": "jungle-vey",
+      "x": 200,
+      "mode": "fixed",
+      "habitat": "canopy",
+      "sites": 17
+    },
+    {
+      "file": "descente.webp",
+      "sha256": "22e3b5796ed4177e6f9244a37a8558bbad5e179e36cff11e7bca908002e12005",
+      "world": "queen-descent-action-7",
+      "x": 170,
+      "mode": "fixed",
+      "habitat": "frost",
+      "sites": 20
+    },
+    {
+      "file": "cinder.webp",
+      "sha256": "5e0bb15ee1b7f65bb013b5a193d1b40092d51a4d9e589fd703690638e9734ee1",
+      "world": "volcano-bad-blood",
+      "x": 190,
+      "mode": "mobile",
+      "habitat": "basalt",
+      "sites": 5
+    },
+    {
+      "file": "grotte.webp",
+      "sha256": "4267bf9a6958ab84324f07f5087ed6a3914a6cbab8e0a83c4246640156e90411",
+      "world": "verdant-caves",
+      "exit": {
+        "x": 81,
+        "z": 241
+      },
+      "feet": {
+        "x": 81,
+        "y": 8,
+        "z": 245.65
+      },
+      "calls": 8,
+      "meanChannelDelta": {
+        "change": 9.722468492798354,
+        "drift": 0
+      }
+    },
+    {
+      "file": "lave.webp",
+      "sha256": "44ad9a499abdb4b1782e0209f68fdd263af4b42fcfb8ee677b204d6602db8e0d",
+      "world": "ember-lava-tubes",
+      "exit": {
+        "x": 701,
+        "z": 601
+      },
+      "feet": {
+        "x": 701,
+        "y": 12,
+        "z": 605.65
+      },
+      "calls": 6,
+      "meanChannelDelta": {
+        "change": 8.088335905349794,
+        "drift": 0
+      }
+    },
+    {
+      "file": "metro.webp",
+      "sha256": "af63e6b77e86946ac7909ff353de59540b07d248db79a7dbcd36fed0ea61d4c9",
+      "world": "calder-metro-downtown",
+      "exit": {
+        "x": 201,
+        "z": 7
+      },
+      "feet": {
+        "x": 201,
+        "y": 0,
+        "z": 11.65
+      },
+      "calls": 5,
+      "meanChannelDelta": {
+        "change": 7.723228523662551,
+        "drift": 0.0008609825102880659
+      }
+    },
+    {
+      "file": "interieur.webp",
+      "sha256": "5400449a74d0dc5f5ac82b1c641547fe9c0f700b442f584257d80228842115ec",
+      "world": "halcyon-lodge",
+      "exit": {
+        "x": 81,
+        "z": 93
+      },
+      "feet": {
+        "x": 81,
+        "y": 0,
+        "z": 97.65
+      },
+      "calls": 12,
+      "meanChannelDelta": {
+        "change": 8.089578832304527,
+        "drift": 0.00010352366255144032
+      }
+    }
+  ]
+}
